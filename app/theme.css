@@ -1,0 +1,129 @@
+/**
+ * Design tokens — "trust-first" palette.
+ *
+ * Rationale: the previous palette mixed a navy/red brand gradient with stray
+ * indigo (#6366f1) on About/CTA sections, so the site read as two designs.
+ * This replaces both with one institutional system:
+ *
+ *   ink      — deep blue-slate, the primary voice. Authority without coldness.
+ *   trust    — the accredited-education blue used for links, CTAs, focus rings.
+ *   verify   — green, reserved EXCLUSIVELY for verified facts (UGC/NAAC/AICTE
+ *              badges). Never decorative, so a green badge always means
+ *              "independently accredited".
+ *   accent   — warm amber for emphasis and highlights. Replaces the red, which
+ *              read as urgency/error rather than trust.
+ *   danger   — red, now freed up to mean only errors.
+ *
+ * Tailwind v4 reads @theme to generate utilities (bg-trust-600, text-ink-900…).
+ */
+
+@theme {
+  /* Primary — deep institutional blue-slate */
+  --color-ink-50: #f4f7fb;
+  --color-ink-100: #e6edf6;
+  --color-ink-200: #c9d9ea;
+  --color-ink-300: #9bb8d6;
+  --color-ink-400: #6690bd;
+  --color-ink-500: #4471a3;
+  --color-ink-600: #345a89;
+  --color-ink-700: #2b486f;
+  --color-ink-800: #273d5d;
+  --color-ink-900: #14263d;
+  --color-ink-950: #0b1728;
+
+  /* Trust — accredited-education blue for CTAs, links, focus */
+  --color-trust-50: #eff8ff;
+  --color-trust-100: #dcefff;
+  --color-trust-200: #b8e0ff;
+  --color-trust-300: #7ac8ff;
+  --color-trust-400: #34abff;
+  --color-trust-500: #0a8ef0;
+  --color-trust-600: #0070cd;
+  --color-trust-700: #0059a6;
+  --color-trust-800: #054b89;
+  --color-trust-900: #0a3f71;
+  --color-trust-950: #07284b;
+
+  /* Verify — reserved for accreditation / verified facts only */
+  --color-verify-50: #ecfdf3;
+  --color-verify-100: #d1fae1;
+  --color-verify-200: #a7f3c9;
+  --color-verify-300: #6ee7ab;
+  --color-verify-400: #34d388;
+  --color-verify-500: #10b96d;
+  --color-verify-600: #059457;
+  --color-verify-700: #047748;
+  --color-verify-800: #065e3b;
+  --color-verify-900: #064e33;
+  --color-verify-950: #022c1c;
+
+  /* Accent — warm amber for emphasis */
+  --color-accent-50: #fffaeb;
+  --color-accent-100: #fef0c7;
+  --color-accent-200: #fedf89;
+  --color-accent-300: #fec84b;
+  --color-accent-400: #fdb022;
+  --color-accent-500: #f79009;
+  --color-accent-600: #dc6803;
+  --color-accent-700: #b54708;
+  --color-accent-800: #93370d;
+  --color-accent-900: #7a2e0e;
+
+  /* Danger — errors only */
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-brand), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Fluid display sizes */
+  --text-display-sm: clamp(1.75rem, 1.3rem + 2.2vw, 2.5rem);
+  --text-display-md: clamp(2.1rem, 1.4rem + 3.2vw, 3.25rem);
+  --text-display-lg: clamp(2.5rem, 1.5rem + 4.4vw, 4rem);
+
+  /* Elevation — tinted to the brand rather than neutral black */
+  --shadow-card: 0 1px 2px rgb(11 23 40 / 0.04), 0 4px 16px rgb(11 23 40 / 0.06);
+  --shadow-lifted: 0 2px 4px rgb(11 23 40 / 0.05), 0 12px 32px rgb(11 23 40 / 0.10);
+  --shadow-focus: 0 0 0 3px rgb(10 142 240 / 0.35);
+
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+}
+
+/* Semantic surface tokens — flip wholesale in dark mode. */
+:root {
+  --surface-page: var(--color-ink-50);
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--color-ink-100);
+  --border-subtle: var(--color-ink-200);
+  --text-primary: var(--color-ink-900);
+  --text-secondary: var(--color-ink-600);
+  --text-muted: var(--color-ink-500);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-page: var(--color-ink-950);
+    --surface-raised: var(--color-ink-900);
+    --surface-sunken: #0e1d31;
+    --border-subtle: var(--color-ink-800);
+    --text-primary: var(--color-ink-50);
+    --text-secondary: var(--color-ink-300);
+    --text-muted: var(--color-ink-400);
+  }
+}
+
+/* Accessibility: honour reduced-motion for the site's many transitions. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
