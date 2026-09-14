@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "react-toastify/dist/ReactToastify.css";
@@ -22,6 +22,13 @@ const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
 });
+
+// Light-only site: stops the browser auto-darkening native form controls,
+// scrollbars and the canvas when the OS is in dark mode.
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#17356b",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://successmentorix.com'),
@@ -70,8 +77,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Successmentorix - Top Universities & Online Courses',
-    description: 'Get admission in top universities like Amity, MUJ, SMU, Uttaranchal. Online MBA, MCA, BBA courses with UGC approval.',
+    title: 'SuccessMentorix — Compare UGC-Approved Online Degrees in India',
+    description: 'Published fees, accreditation and eligibility compared side by side across six UGC-DEB entitled universities. Free admission counselling.',
     images: ['/SMLogo.png'],
   },
   // No root `alternates.canonical`. A default here is inherited by any page

@@ -143,7 +143,7 @@ export default function ScrollLeadPopup() {
     >
       {/* Modal Container */}
       <div
-        className="relative w-full max-w-lg my-auto max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800 transition-all duration-300 transform scale-100 scrollbar-none"
+        className="relative w-full max-w-lg my-auto max-h-[92vh] overflow-y-auto bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-200 transition-all duration-300 transform scale-100 scrollbar-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow Ambient */}
@@ -152,7 +152,7 @@ export default function ScrollLeadPopup() {
         {/* High-Contrast Accessible Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all duration-200 border border-slate-200 dark:border-slate-700 shadow-sm z-20 group"
+          className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition-all duration-200 border border-slate-200 shadow-sm z-20 group"
           aria-label="Close Popup"
         >
           <span className="text-sm sm:text-base font-bold group-hover:scale-110 transition-transform">✕</span>
@@ -160,27 +160,27 @@ export default function ScrollLeadPopup() {
 
         {/* Header Content */}
         <div className="pr-8 mb-4">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-brand-950/60 border border-brand-200 dark:border-brand-800 text-[10px] sm:text-[11px] font-bold text-brand-700 dark:text-brand-300 mb-1.5 shadow-sm">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-[10px] sm:text-[11px] font-bold text-brand-700 mb-1.5 shadow-sm">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             Free 1-on-1 Admission Counseling
           </div>
-          <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug">
+          <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
             Compare Top Universities & Fees
           </h3>
-          <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
             Get personalized advice, 2026 fee structures & 0% No-Cost EMI assistance.
           </p>
         </div>
 
         {/* Trust Badges */}
-        <div className="flex flex-wrap gap-1.5 mb-4 text-[10px] sm:text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-          <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200/50 dark:border-emerald-800/50">
+        <div className="flex flex-wrap gap-1.5 mb-4 text-[10px] sm:text-[11px] font-semibold text-slate-700">
+          <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/50">
             ✓ 100% Free
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/60">
+          <span className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200/60">
             ✓ 0% Interest EMI
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-400 border border-purple-200/50 dark:border-purple-800/50">
+          <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/50">
             ✓ 15-Min Callback
           </span>
         </div>
@@ -188,7 +188,7 @@ export default function ScrollLeadPopup() {
         {/* Form Fields */}
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+            <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
               Full Name <span className="text-danger-600">*</span>
             </label>
             <input
@@ -198,13 +198,13 @@ export default function ScrollLeadPopup() {
               onChange={handleChange}
               placeholder="e.g. Rahul Sharma"
               required
-              className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"
+              className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <div>
-              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
                 Phone Number <span className="text-danger-600">*</span>
               </label>
               <input
@@ -214,11 +214,11 @@ export default function ScrollLeadPopup() {
                 onChange={handleChange}
                 placeholder="+91 Mobile Number"
                 required
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
               />
             </div>
             <div>
-              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
                 Email Address
               </label>
               <input
@@ -227,21 +227,21 @@ export default function ScrollLeadPopup() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="email@example.com"
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <div>
-              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
                 Interested Course
               </label>
               <select
                 name="course"
                 value={formData.course}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
               >
                 <option value="Online MBA">Online MBA</option>
                 <option value="Online MCA">Online MCA</option>
@@ -252,14 +252,14 @@ export default function ScrollLeadPopup() {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] sm:text-xs font-semibold text-slate-700 mb-1">
                 Preferred University
               </label>
               <select
                 name="university"
                 value={formData.university}
                 onChange={handleChange}
-                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900 dark:text-white"
+                className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
               >
                 <option value="Amity University Online">Amity University Online</option>
                 <option value="Manipal University Jaipur">Manipal University Jaipur</option>
@@ -282,7 +282,7 @@ export default function ScrollLeadPopup() {
             </button>
           </div>
 
-          <p className="text-[10px] text-center text-slate-400 dark:text-slate-500 pt-0.5">
+          <p className="text-[10px] text-center text-slate-400 pt-0.5">
             🔒 100% Privacy Protected. No Spam Calls.
           </p>
         </form>

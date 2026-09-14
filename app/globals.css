@@ -2,25 +2,15 @@
 @import "./theme.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   padding-top: 108px;
 }
 
@@ -181,18 +171,6 @@ body {
   }
 }
 
-.dark .brand-header-brand-name {
-  background: linear-gradient(135deg, #94b8e0 0%, #fcd34d 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
-}
-
-.dark .brand-header-tagline {
-  color: #94a3b8;
-}
 
 /* Slightly smaller wordmark in home enquiry modal */
 .enquiry-modal-brand .brand-header-brand-name {
@@ -589,80 +567,6 @@ body {
 }
 
 /* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  .modern-header {
-    background: rgba(15, 23, 42, 0.8);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .modern-header.scrolled {
-    background: rgba(15, 23, 42, 0.95);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
-  }
-
-  .brand-name-gradient {
-    background: linear-gradient(135deg, #94b8e0 0%, #94b8e0 35%, #f87171 70%, #fca5a5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .brand-tagline {
-    color: #94a3b8;
-  }
-
-  .brand-logo-wrapper {
-    background: linear-gradient(135deg, rgba(23, 53, 107, 0.25) 0%, rgba(217, 119, 6, 0.15) 100%);
-    border-color: rgba(148, 184, 224, 0.3);
-  }
-
-  .brand-link:hover .brand-logo-wrapper {
-    background: linear-gradient(135deg, rgba(23, 53, 107, 0.35) 0%, rgba(217, 119, 6, 0.2) 100%);
-    border-color: rgba(148, 184, 224, 0.5);
-  }
-
-  .nav-list li a {
-    color: #94b8e0;
-    font-weight: 600;
-  }
-
-  .nav-list li a:hover {
-    background: rgba(23, 53, 107, 0.15);
-    color: #c2d6ee;
-  }
-
-  .cta-link {
-    color: #94b8e0;
-    font-weight: 700;
-  }
-
-  .cta-link:hover {
-    background: rgba(23, 53, 107, 0.15);
-    color: #c2d6ee;
-  }
-
-  .mobile-menu-toggle span {
-    background: #f1f5f9;
-  }
-
-  .brand-header-brand-name {
-    background: linear-gradient(135deg, #94b8e0 0%, #fcd34d 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
-  }
-
-  .brand-header-tagline {
-    color: #94a3b8;
-  }
-
-  .header-nav {
-    background: #0f172a;
-    border-top-color: rgba(255, 255, 255, 0.1);
-  }
-}
 
 /* Hero Section Styles */
 
@@ -949,50 +853,6 @@ body {
 }
 
 /* Dark Mode Support */
-@media (prefers-color-scheme: dark) {
-  .hero-section {
-    background: linear-gradient(180deg, #0f172a 0%, #1a2436 100%);
-  }
-
-  .hero-headline {
-    color: #f1f5f9;
-  }
-
-  .hero-description {
-    color: #94a3b8;
-  }
-
-  .visual-card {
-    background: #1a2436;
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .card-title {
-    color: #f1f5f9;
-  }
-
-  .stat-label {
-    color: #94a3b8;
-  }
-
-  .stat-divider {
-    background: rgba(255, 255, 255, 0.1);
-  }
-
-  .hero-stats {
-    border-top-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .cta-secondary {
-    background: #1a2436;
-    border-color: rgba(23, 53, 107, 0.3);
-    color: #94b8e0;
-  }
-
-  .cta-secondary:hover {
-    background: rgba(23, 53, 107, 0.1);
-  }
-}
 
 /* About Us Page Styles */
 
@@ -1122,90 +982,6 @@ body {
 }
 
 /* Dark Mode Support for About Page */
-@media (prefers-color-scheme: dark) {
-  .about-page {
-    background: #0f172a;
-  }
-
-  .about-hero {
-    background: linear-gradient(180deg, #0f172a 0%, #1a2436 100%);
-  }
-
-  .about-title {
-    color: #f1f5f9;
-  }
-
-  .about-subtitle {
-    color: #94a3b8;
-  }
-
-  .mission-section {
-    background: #0f172a;
-  }
-
-  .section-title {
-    color: #f1f5f9;
-  }
-
-  .section-description {
-    color: #94a3b8;
-  }
-
-  .mission-stats {
-    border-top-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .stat-desc {
-    color: #94a3b8;
-  }
-
-  .visual-card-large {
-    background: #1a2436;
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .card-content-large h3 {
-    color: #f1f5f9;
-  }
-
-  .card-content-large p {
-    color: #94a3b8;
-  }
-
-  .values-section {
-    background: linear-gradient(180deg, #1a2436 0%, #0f172a 100%);
-  }
-
-  .value-card {
-    background: #1a2436;
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .value-title {
-    color: #f1f5f9;
-  }
-
-  .value-description {
-    color: #94a3b8;
-  }
-
-  .team-section {
-    background: #0f172a;
-  }
-
-  .team-card {
-    background: #1a2436;
-    border-color: rgba(255, 255, 255, 0.1);
-  }
-
-  .team-name {
-    color: #f1f5f9;
-  }
-
-  .team-bio {
-    color: #94a3b8;
-  }
-}
 
 /* Scrollable Universities Section Styles */
 .scrollbar-hide {
@@ -1257,11 +1033,6 @@ body {
   border-top: 1px solid #e2e8f0;
 }
 
-.dark .footer-edukyu {
-  background: #0f172a;
-  color: #f1f5f9;
-  border-top-color: #334155;
-}
 
 .footer-edukyu-container {
   max-width: 1280px;
@@ -1324,13 +1095,6 @@ body {
   color: #0f2d5c;
 }
 
-.dark .footer-edukyu-wa-link {
-  color: #94b8e0;
-}
-
-.dark .footer-edukyu-wa-link:hover {
-  color: #dde8f6;
-}
 
 .footer-edukyu-contact-address {
   align-items: flex-start;
@@ -1342,9 +1106,6 @@ body {
   line-height: 1.5;
 }
 
-.dark .footer-edukyu-address-text {
-  color: #94a3b8;
-}
 
 .footer-edukyu-desc {
   font-size: 14px;
@@ -1354,9 +1115,6 @@ body {
   margin: 0;
 }
 
-.dark .footer-edukyu-desc {
-  color: #94a3b8;
-}
 
 .footer-edukyu-heading {
   font-size: 16px;
@@ -1365,9 +1123,6 @@ body {
   margin: 16px 0 10px;
 }
 
-.dark .footer-edukyu-heading {
-  color: #f1f5f9;
-}
 
 .footer-edukyu-heading:first-of-type {
   margin-top: 8px;
@@ -1402,13 +1157,6 @@ body {
   color: #0f2d5c;
 }
 
-.dark .footer-edukyu-link {
-  color: #94b8e0;
-}
-
-.dark .footer-edukyu-link:hover {
-  color: #dde8f6;
-}
 
 .footer-edukyu-social {
   display: flex;
@@ -1464,13 +1212,6 @@ body {
   text-decoration: underline;
 }
 
-.dark .footer-edukyu-nav-link {
-  color: #94a3b8;
-}
-
-.dark .footer-edukyu-nav-link:hover {
-  color: #94b8e0;
-}
 
 .footer-edukyu-nav-link-arrow {
   max-width: 100%;
@@ -1487,9 +1228,6 @@ body {
   padding-top: 24px;
 }
 
-.dark .footer-edukyu-bottom {
-  border-top-color: #334155;
-}
 
 .footer-edukyu-copy {
   font-size: 13px;
@@ -1497,9 +1235,6 @@ body {
   margin: 0;
 }
 
-.dark .footer-edukyu-copy {
-  color: #94a3b8;
-}
 
 /* Floating action buttons */
 .footer-edukyu-fab-wrap {

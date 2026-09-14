@@ -102,6 +102,9 @@
 
 /* ── Semantic surfaces ─────────────────────────────────────── */
 :root {
+  /* Light-only site: tell the UA not to auto-invert native controls. */
+  color-scheme: light;
+
   --surface-page: #f8fafc;
   --surface-raised: #ffffff;
   --surface-sunken: #eef2f7;
@@ -112,21 +115,6 @@
   --text-secondary: var(--color-ink-600); /*  6.9:1 on page — AA  */
   --text-muted: var(--color-ink-500);
   --text-inverse: #ffffff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface-page: #0b1220;
-    --surface-raised: #131c2e;
-    --surface-sunken: #101828;
-    --surface-inverse: #060a12;
-    --border-subtle: #223047;
-    --border-strong: #2c3d59;
-    --text-primary: #eef3fa;
-    --text-secondary: var(--color-ink-300);
-    --text-muted: var(--color-ink-400);
-    --text-inverse: #ffffff;
-  }
 }
 
 /* ── Brand treatments ──────────────────────────────────────── */
@@ -152,19 +140,6 @@
     color: var(--color-brand-700);
     background: none;
   }
-}
-
-.dark .brand-gradient-text,
-:root:not([data-theme="light"]) .brand-gradient-text {
-  background: linear-gradient(
-    100deg,
-    var(--color-brand-300) 0%,
-    var(--color-brand-200) 55%,
-    var(--color-amber-300) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 /* Primary CTA — solid navy. Depth comes from elevation, not from a gradient,
