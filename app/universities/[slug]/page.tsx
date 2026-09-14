@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import JsonLd from "../../components/JsonLd";
 import EnquiryForm from "../../components/islands/EnquiryForm";
@@ -37,7 +37,10 @@ export async function generateMetadata({
   const u = getUniversityBySlug(slug);
   if (!u) return { title: "University not found" };
 
-  const title = `${u.name} Online — Fees, Courses & Admission ${new Date().getFullYear() + 1}`;
+  // Several names already end in "Online" (e.g. "Amity University Online") —
+  // don't produce "… Online Online".
+  const nameWithMode = /\bonline\b/i.test(u.name) ? u.name : `${u.name} Online`;
+  const title = `${nameWithMode} — Fees, Courses & Admission ${new Date().getFullYear() + 1}`;
   const description =
     `${u.name} online degrees: ${u.naacGrade}, UGC-DEB entitled. ` +
     `Fees from ${u.startingFee}, ${u.courses.length} programmes, ` +
@@ -68,6 +71,11 @@ export default async function UniversityPage({ params }: { params: Promise<Param
   const { slug } = await params;
   const u = getUniversityBySlug(slug);
   if (!u) notFound();
+
+  // getUniversityBySlug also resolves numeric ids and the "<slug>-online"
+  // form. Those are alternate spellings of the same page, so send them to the
+  // canonical URL rather than serving duplicate content at several paths.
+  if (slug !== u.slug) permanentRedirect(`/universities/${u.slug}`);
 
   // Real course pages we can link to for this university — no invented links.
   const offerings = allCourses.filter((c) => c.universitySlug === u.slug);
