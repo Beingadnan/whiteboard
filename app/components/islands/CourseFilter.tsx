@@ -172,7 +172,7 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
                 <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">
                   Total fee
                 </div>
-                <div className="text-base font-black text-gold-700">{c.fee}</div>
+                <div className="text-base font-black text-amber-700">{c.fee}</div>
                 <div className="text-[10px] text-verify-700 font-semibold">EMI {c.emi}</div>
               </div>
               <Link

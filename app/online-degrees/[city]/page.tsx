@@ -212,7 +212,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                           {u.naacGrade}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-bold text-gold-700">{u.startingFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-bold text-amber-700">{u.startingFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">
                         {u.courses.length}
                       </td>

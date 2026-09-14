@@ -195,7 +195,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                       className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-3"
                     >
                       <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">{k}</dt>
-                      <dd className={`mt-0.5 text-sm font-bold ${k === "Fees from" ? "text-gold-700" : "text-[color:var(--text-primary)]"}`}>{v}</dd>
+                      <dd className={`mt-0.5 text-sm font-bold ${k === "Fees from" ? "text-amber-700" : "text-[color:var(--text-primary)]"}`}>{v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -309,7 +309,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                       <dl className="mt-2 space-y-1 text-xs text-[color:var(--text-secondary)]">
                         <div className="flex gap-1">
                           <dt className="font-semibold text-[color:var(--text-primary)]">Total fee:</dt>
-                          <dd className="font-bold text-gold-700">{course.fullFee}</dd>
+                          <dd className="font-bold text-amber-700">{course.fullFee}</dd>
                         </div>
                         <div className="flex gap-1">
                           <dt className="font-semibold text-[color:var(--text-primary)]">Plan:</dt>
@@ -349,7 +349,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                 >
                   <span
                     aria-hidden
-                    className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-verify-600 text-white grid place-items-center text-xs font-bold"
+                    className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-verify-800 text-white grid place-items-center text-xs font-bold"
                   >
                     ✓
                   </span>

@@ -180,7 +180,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
             <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-4">
                 <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Lower starting fee</dt>
-                <dd className="mt-1 text-sm font-bold text-gold-700">{cheaper.shortName} · {cheaper.startingFee}</dd>
+                <dd className="mt-1 text-sm font-bold text-amber-700">{cheaper.shortName} · {cheaper.startingFee}</dd>
               </div>
               <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-4">
                 <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Higher NAAC grade</dt>

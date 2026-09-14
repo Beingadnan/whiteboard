@@ -150,7 +150,7 @@ export default function HomePage() {
 
                 <h1 className="mt-6 text-display-md font-extrabold tracking-tight leading-[1.06]">
                   Compare India&rsquo;s top{" "}
-                  <span className="bg-gradient-to-r from-brand-300 via-brand-200 to-gold-300 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-brand-300 via-brand-200 to-amber-300 bg-clip-text text-transparent">
                     UGC-approved online degrees
                   </span>
                 </h1>
@@ -209,7 +209,7 @@ export default function HomePage() {
                     <div key={k}>
                       <dd
                         className={`text-2xl sm:text-3xl font-black leading-none ${
-                          accent ? "text-verify-300" : "text-gold-300"
+                          accent ? "text-verify-300" : "text-amber-300"
                         }`}
                       >
                         {v}
@@ -270,7 +270,7 @@ export default function HomePage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-950)]/75 via-transparent to-transparent" />
                     <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                      <span className="px-2 py-0.5 rounded bg-verify-500 text-white text-[10px] font-bold shadow-sm">
+                      <span className="px-2 py-0.5 rounded bg-verify-800 text-white text-[10px] font-bold shadow-sm">
                         {u.naacGrade}
                       </span>
                       <span className="px-2 py-0.5 rounded bg-white/90 text-ink-900 text-[10px] font-bold shadow-sm">
@@ -292,7 +292,7 @@ export default function HomePage() {
                         <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">
                           Fees from
                         </div>
-                        <div className="text-lg font-black text-gold-700">{u.startingFee}</div>
+                        <div className="text-lg font-black text-amber-700">{u.startingFee}</div>
                       </div>
                       <Link
                         href={`/universities/${u.slug}`}
@@ -406,7 +406,7 @@ export default function HomePage() {
                   <div className="lg:col-span-8">
                     <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
                       Working to a budget? Start with{" "}
-                      <span className="text-gold-300">{cheapestMba.name}</span>
+                      <span className="text-amber-300">{cheapestMba.name}</span>
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-white/75 max-w-2xl">
                       At {cheapestMba.startingFee} it has the lowest published starting fee of
@@ -417,7 +417,7 @@ export default function HomePage() {
                   <div className="lg:col-span-4 flex lg:justify-end">
                     <Link
                       href={`/universities/${cheapestMba.slug}`}
-                      className="px-6 py-3.5 rounded-xl bg-white text-ink-900 text-sm font-bold hover:bg-gold-100 transition shadow-lg"
+                      className="px-6 py-3.5 rounded-xl bg-white text-ink-900 text-sm font-bold hover:bg-amber-100 transition shadow-lg"
                     >
                       See {cheapestMba.shortName} fees
                     </Link>

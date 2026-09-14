@@ -147,7 +147,7 @@ export default function ScrollLeadPopup() {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow Ambient */}
-        <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-br from-brand-500/20 to-gold-400/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
+        <div className="absolute top-0 right-0 w-44 h-44 bg-gradient-to-br from-brand-500/20 to-amber-400/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
 
         {/* High-Contrast Accessible Close Button */}
         <button

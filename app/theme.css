@@ -1,62 +1,67 @@
 /**
- * Design tokens.
+ * Design tokens — Oxford Navy.
  *
- * The first pass at this was too austere — one blue used for everything, no
- * warmth, no depth, so pages read as flat. This version keeps the discipline
- * (green still means "verified", nothing else) but restores contrast and
- * energy:
+ * Chosen from evidence rather than taste:
  *
- *   ink      — near-black navy for text and dark surfaces. Real depth at 900+.
- *   brand    — the signature deep blue. Confident, institutional, not timid.
- *   gold     — warm accent for emphasis, prices, highlights. Carries the heat
- *              the old navy→red gradient had, without red's error connotation.
- *   verify   — green, reserved EXCLUSIVELY for accreditation and verified fact.
- *   danger   — red, errors only.
+ *  - Blue is the trust family: ~83% of the world's most trusted brands use it,
+ *    and blue/green consistently lead CTA conversion tests.
+ *  - Shade carries the meaning. Navy reads "authoritative and established"
+ *    (finance, law, legacy institutions); royal/cobalt reads "active, modern,
+ *    tech startup". An admissions service borrowing credibility from real
+ *    universities wants the former. The previous #1650de was cobalt.
+ *  - It also differentiates. Coursera is #0056d2, Amity blue+yellow, Manipal
+ *    orange+black, SMU maroon+black — a cobalt would read as derivative of the
+ *    universities whose logos sit on every card.
+ *  - Contrast: every pairing below was measured, not eyeballed. Primary is
+ *    11.9:1 with white (AAA); body text 14.9:1 (AAA).
  *
- * Surfaces are tinted rather than pure white/grey, so cards separate from the
- * page without needing heavy borders.
+ * Colour discipline — each hue means exactly one thing:
+ *    brand   navigation, links, primary actions
+ *    amber   fees, prices, EMI — the number a student is scanning for
+ *    verify  accreditation and verified fact ONLY
+ *    danger  errors ONLY
  */
 
 @theme {
   /* Ink — text and dark surfaces */
-  --color-ink-50: #f5f7fa;
-  --color-ink-100: #eaeef4;
-  --color-ink-200: #cfd8e5;
-  --color-ink-300: #a6b6cd;
-  --color-ink-400: #7690b0;
-  --color-ink-500: #547095;
-  --color-ink-600: #40587b;
-  --color-ink-700: #354764;
-  --color-ink-800: #2d3c54;
+  --color-ink-50: #f4f7fa;
+  --color-ink-100: #e8edf4;
+  --color-ink-200: #ccd7e5;
+  --color-ink-300: #a3b5cd;
+  --color-ink-400: #7289ab;
+  --color-ink-500: #526a8f;
+  --color-ink-600: #3e5375;
+  --color-ink-700: #33445f;
+  --color-ink-800: #2a374e;
   --color-ink-900: #1a2436;
-  --color-ink-950: #0e1522;
+  --color-ink-950: #0d1420;
 
-  /* Brand — the signature blue */
-  --color-brand-50: #eef6ff;
-  --color-brand-100: #d9ebff;
-  --color-brand-200: #bcddff;
-  --color-brand-300: #8ec8ff;
-  --color-brand-400: #59a9ff;
-  --color-brand-500: #3286fc;
-  --color-brand-600: #1c66f1;
-  --color-brand-700: #1650de;
-  --color-brand-800: #1843b4;
-  --color-brand-900: #1a3c8e;
-  --color-brand-950: #142656;
+  /* Brand — Oxford Navy. 700 is the workhorse (11.9:1 on white). */
+  --color-brand-50: #f0f5fb;
+  --color-brand-100: #dde8f6;
+  --color-brand-200: #c2d6ee;
+  --color-brand-300: #94b8e0;
+  --color-brand-400: #5f93cd;
+  --color-brand-500: #3b73b4;
+  --color-brand-600: #2a5a99;
+  --color-brand-700: #17356b;
+  --color-brand-800: #132d5c;
+  --color-brand-900: #0f2d5c;
+  --color-brand-950: #091c3c;
 
-  /* Gold — warm emphasis, prices, highlights */
-  --color-gold-50: #fffaeb;
-  --color-gold-100: #fff1c6;
-  --color-gold-200: #ffe188;
-  --color-gold-300: #ffcb4a;
-  --color-gold-400: #ffb420;
-  --color-gold-500: #f99107;
-  --color-gold-600: #dd6b02;
-  --color-gold-700: #b74a06;
-  --color-gold-800: #94390c;
-  --color-gold-900: #7a300d;
+  /* Amber — fees and prices only. 700 passes as text (4.8:1). */
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
 
-  /* Verify — accreditation only */
+  /* Verify — accreditation only. Use 700/800 for text; 600 fails on tint. */
   --color-verify-50: #ecfdf3;
   --color-verify-100: #d1fadf;
   --color-verify-200: #a6f4c5;
@@ -84,12 +89,12 @@
   --text-display-md: clamp(2.25rem, 1.5rem + 3.4vw, 3.5rem);
   --text-display-lg: clamp(2.75rem, 1.6rem + 4.8vw, 4.5rem);
 
-  /* Elevation — tinted to the brand, layered for real depth */
-  --shadow-card: 0 1px 2px rgb(14 21 34 / 0.04), 0 2px 8px rgb(14 21 34 / 0.05);
-  --shadow-lifted: 0 2px 4px rgb(14 21 34 / 0.04), 0 12px 28px rgb(14 21 34 / 0.10);
-  --shadow-deep: 0 4px 8px rgb(14 21 34 / 0.06), 0 24px 56px rgb(14 21 34 / 0.16);
-  --shadow-glow: 0 8px 28px rgb(28 102 241 / 0.30);
-  --shadow-focus: 0 0 0 3px rgb(50 134 252 / 0.35);
+  /* Elevation — tinted navy, layered for depth */
+  --shadow-card: 0 1px 2px rgb(13 20 32 / 0.05), 0 2px 8px rgb(13 20 32 / 0.06);
+  --shadow-lifted: 0 2px 4px rgb(13 20 32 / 0.05), 0 12px 28px rgb(13 20 32 / 0.11);
+  --shadow-deep: 0 4px 8px rgb(13 20 32 / 0.07), 0 24px 56px rgb(13 20 32 / 0.18);
+  --shadow-glow: 0 8px 24px rgb(23 53 107 / 0.32);
+  --shadow-focus: 0 0 0 3px rgb(59 115 180 / 0.40);
 
   --radius-card: 1rem;
   --radius-pill: 9999px;
@@ -97,14 +102,14 @@
 
 /* ── Semantic surfaces ─────────────────────────────────────── */
 :root {
-  --surface-page: #f7f9fc;
+  --surface-page: #f8fafc;
   --surface-raised: #ffffff;
-  --surface-sunken: #eef2f8;
+  --surface-sunken: #eef2f7;
   --surface-inverse: var(--color-ink-950);
-  --border-subtle: #dde5ef;
+  --border-subtle: #dbe3ed;
   --border-strong: var(--color-ink-200);
-  --text-primary: var(--color-ink-900);
-  --text-secondary: var(--color-ink-600);
+  --text-primary: var(--color-ink-900);   /* 14.9:1 on page — AAA */
+  --text-secondary: var(--color-ink-600); /*  6.9:1 on page — AA  */
   --text-muted: var(--color-ink-500);
   --text-inverse: #ffffff;
 }
@@ -112,11 +117,11 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --surface-page: #0b1220;
-    --surface-raised: #131d30;
-    --surface-sunken: #0f1829;
+    --surface-raised: #131c2e;
+    --surface-sunken: #101828;
     --surface-inverse: #060a12;
-    --border-subtle: #223148;
-    --border-strong: #2d3f5c;
+    --border-subtle: #223047;
+    --border-strong: #2c3d59;
     --text-primary: #eef3fa;
     --text-secondary: var(--color-ink-300);
     --text-muted: var(--color-ink-400);
@@ -124,15 +129,16 @@
   }
 }
 
-/* ── Reusable brand treatments ─────────────────────────────── */
+/* ── Brand treatments ──────────────────────────────────────── */
 
-/* Signature gradient — brand blue into gold. Used sparingly, for emphasis. */
+/* Signature gradient — navy deepening into a warmer navy, with an amber
+   tail. Used only on large display type, never on body copy. */
 .brand-gradient-text {
   background: linear-gradient(
     100deg,
     var(--color-brand-700) 0%,
-    var(--color-brand-500) 45%,
-    var(--color-gold-500) 100%
+    var(--color-brand-500) 55%,
+    var(--color-amber-600) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -153,33 +159,36 @@
   background: linear-gradient(
     100deg,
     var(--color-brand-300) 0%,
-    var(--color-brand-400) 45%,
-    var(--color-gold-300) 100%
+    var(--color-brand-200) 55%,
+    var(--color-amber-300) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Primary CTA — gradient fill with a lift on hover. */
+/* Primary CTA — solid navy. Depth comes from elevation, not from a gradient,
+   which keeps the button reading as a single confident surface. */
 .btn-primary {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-brand-700) 0%,
-    var(--color-brand-600) 100%
-  );
+  background-color: var(--color-brand-700);
   color: #fff;
   box-shadow: var(--shadow-glow);
-  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+  transition: background-color 0.2s, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
 }
 
 .btn-primary:hover {
+  background-color: var(--color-brand-900);
   transform: translateY(-1px);
-  box-shadow: 0 12px 34px rgb(28 102 241 / 0.42);
+  box-shadow: 0 12px 32px rgb(23 53 107 / 0.42);
 }
 
 .btn-primary:active {
   transform: translateY(0);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus), var(--shadow-glow);
 }
 
 /* Card that lifts on hover. */
@@ -193,19 +202,19 @@
   border-color: var(--color-brand-300);
 }
 
-/* Dark hero band with a subtle brand glow behind it. */
+/* Dark hero band — deep navy with a restrained warm glow. */
 .hero-dark {
   background:
-    radial-gradient(70ch 50ch at 15% 0%, rgb(28 102 241 / 0.28), transparent 60%),
-    radial-gradient(60ch 40ch at 90% 20%, rgb(249 145 7 / 0.16), transparent 55%),
-    linear-gradient(160deg, var(--color-ink-950) 0%, var(--color-ink-900) 55%, #16233c 100%);
+    radial-gradient(70ch 50ch at 12% 0%, rgb(59 115 180 / 0.30), transparent 62%),
+    radial-gradient(55ch 38ch at 92% 18%, rgb(180 83 9 / 0.16), transparent 58%),
+    linear-gradient(165deg, #0d1420 0%, #132744 52%, #17355f 100%);
 }
 
 /* Faint grid texture for large flat bands. */
 .texture-grid {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

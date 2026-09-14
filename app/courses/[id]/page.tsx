@@ -251,7 +251,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                           {u.naacGrade}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-bold text-gold-700">{u.totalFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-bold text-amber-700">{u.totalFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.semesterFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-verify-700 font-semibold">{u.emiStarts}</td>
                     </tr>
@@ -282,7 +282,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                     <ul className="mt-3 space-y-1 list-none p-0 m-0">
                       {u.highlights.slice(0, 3).map((h) => (
                         <li key={h} className="flex gap-2 text-[11px] text-[color:var(--text-secondary)]">
-                          <span aria-hidden className="text-verify-600 shrink-0">✓</span>
+                          <span aria-hidden className="text-verify-700 shrink-0">✓</span>
                           <span>{h}</span>
                         </li>
                       ))}
@@ -290,7 +290,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                     <div className="mt-auto pt-4 mt-4 border-t border-[color:var(--border-subtle)] flex items-end justify-between gap-3">
                       <div>
                         <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">Total fee</div>
-                        <div className="text-base font-black text-gold-700">{u.totalFee}</div>
+                        <div className="text-base font-black text-amber-700">{u.totalFee}</div>
                       </div>
                       <Link
                         href={real ? `/courses/${real.slug}` : `/universities/${u.universitySlug}`}
@@ -517,7 +517,7 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
               <ul className="mt-6 space-y-3 list-none p-0 m-0">
                 {course.highlights.map((h) => (
                   <li key={h} className="flex items-start gap-3 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-4">
-                    <span aria-hidden className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-verify-600 text-white grid place-items-center text-xs font-bold">✓</span>
+                    <span aria-hidden className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-verify-800 text-white grid place-items-center text-xs font-bold">✓</span>
                     <span className="text-sm leading-relaxed text-[color:var(--text-secondary)]">{h}</span>
                   </li>
                 ))}
@@ -669,7 +669,7 @@ function Stat({ k, v }: { k: string; v: string }) {
   return (
     <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-3">
       <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">{k}</dt>
-      <dd className={`mt-0.5 text-sm font-bold ${/fee|EMI/i.test(k) ? "text-gold-700" : ""}`}>{v}</dd>
+      <dd className={`mt-0.5 text-sm font-bold ${/fee|EMI/i.test(k) ? "text-amber-700" : ""}`}>{v}</dd>
     </div>
   );
 }
@@ -678,7 +678,7 @@ function FeeRow({ k, v }: { k: string; v: string }) {
   return (
     <tr className="border-t border-[color:var(--border-subtle)] first:border-t-0">
       <th scope="row" className="px-4 py-3 text-left font-semibold">{k}</th>
-      <td className="px-4 py-3 text-right font-bold text-gold-700">{v}</td>
+      <td className="px-4 py-3 text-right font-bold text-amber-700">{v}</td>
     </tr>
   );
 }

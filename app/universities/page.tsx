@@ -170,7 +170,7 @@ export default function UniversitiesPage() {
                           {u.naacGrade}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-bold text-gold-700">{u.startingFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-bold text-amber-700">{u.startingFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.courses.length}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.established}</td>
                       <td className="px-4 py-3 text-[color:var(--text-secondary)]">{u.location}</td>
@@ -229,7 +229,7 @@ export default function UniversitiesPage() {
                     <ul className="mt-3 space-y-1 list-none p-0 m-0">
                       {u.keyHighlights.slice(0, 2).map((h) => (
                         <li key={h} className="flex gap-2 text-[11px] text-[color:var(--text-secondary)]">
-                          <span aria-hidden className="text-verify-600 shrink-0">✓</span>
+                          <span aria-hidden className="text-verify-700 shrink-0">✓</span>
                           <span>{h}</span>
                         </li>
                       ))}
@@ -238,7 +238,7 @@ export default function UniversitiesPage() {
                     <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-[color:var(--border-subtle)] mt-4">
                       <div>
                         <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">Fees from</div>
-                        <div className="text-base font-black text-gold-700">{u.startingFee}</div>
+                        <div className="text-base font-black text-amber-700">{u.startingFee}</div>
                       </div>
                       <Link
                         href={`/universities/${u.slug}`}
