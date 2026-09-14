@@ -1,0 +1,286 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import JsonLd from "../../components/JsonLd";
+import EnquiryForm from "../../components/islands/EnquiryForm";
+import FaqAccordion from "../../components/islands/FaqAccordion";
+import { universities } from "../../../lib/universitiesData";
+import { degreePrograms } from "../../../lib/coursesData";
+import { getCityBySlug, targetCities, whatsappLink } from "../../../lib/site";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  itemListSchema,
+  organizationSchema,
+  webPageSchema,
+} from "../../../lib/schema";
+
+type Params = { city: string };
+
+const YEAR = new Date().getFullYear() + 1;
+
+export function generateStaticParams(): Params[] {
+  return targetCities.map((c) => ({ city: c.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { city } = await params;
+  const c = getCityBySlug(city);
+  if (!c) return { title: "City not found" };
+
+  const title = `Online Degrees in ${c.name} ${YEAR} — UGC-Approved Universities & Fees`;
+  const description =
+    `Compare UGC-DEB entitled online MBA, MCA, BBA and BCA programmes available to students in ${c.name}, ${c.region}. ` +
+    `Published fees across ${universities.length} universities, eligibility and free admission counselling.`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/online-degrees/${c.slug}` },
+    openGraph: {
+      type: "website",
+      url: `/online-degrees/${c.slug}`,
+      title,
+      description,
+    },
+  };
+}
+
+export default async function CityPage({ params }: { params: Promise<Params> }) {
+  const { city } = await params;
+  const c = getCityBySlug(city);
+  if (!c) notFound();
+
+  // Cheapest-first, so the page leads with what matters most locally.
+  const byFee = [...universities].sort(
+    (a, b) =>
+      parseInt(a.startingFee.replace(/[^\d]/g, ""), 10) -
+      parseInt(b.startingFee.replace(/[^\d]/g, ""), 10)
+  );
+
+  const faqs = [
+    {
+      question: `Can I study an online degree from ${c.name}?`,
+      answer:
+        `Yes. Every programme listed here is delivered fully online, so your location in ${c.name} ` +
+        `places no restriction on admission. Lectures are streamed live and recorded, and examinations ` +
+        `are AI-proctored and taken from home — you never need to travel to the university campus.`,
+    },
+    {
+      question: `Is an online degree valid for government jobs in ${c.region}?`,
+      answer:
+        `Yes. A degree awarded through online mode by a UGC-DEB entitled university carries the same ` +
+        `standing as an on-campus degree for Central and ${c.region} State government recruitment, ` +
+        `as well as for higher study and private employment.`,
+    },
+    {
+      question: `Which university is cheapest for students in ${c.name}?`,
+      answer:
+        `On published fees, ${byFee[0].name} starts lowest at ${byFee[0].startingFee}, followed by ` +
+        `${byFee[1].name} at ${byFee[1].startingFee}. Because delivery is online, there are no ` +
+        `hostel, relocation or commuting costs on top of tuition regardless of where you live.`,
+    },
+    {
+      question: `Do I need to visit a centre in ${c.name}?`,
+      answer:
+        `No. Admission, document verification, classes and examinations are all handled online. ` +
+        `Our counsellors work with you over phone and WhatsApp, so nothing requires a physical visit.`,
+    },
+    {
+      question: "How do I verify a university is genuinely approved?",
+      answer:
+        "Check that the university appears on the UGC DEB list of institutions entitled to offer programmes " +
+        "in online mode — general UGC recognition of a university's on-campus programmes is not the same thing. " +
+        "Each university page on this site lists the accreditations that institution holds.",
+    },
+  ];
+
+  const jsonLd = graph(
+    organizationSchema(),
+    webPageSchema({
+      name: `Online degrees in ${c.name}`,
+      description: `UGC-DEB entitled online degree programmes available to students in ${c.name}, ${c.region}.`,
+      path: `/online-degrees/${c.slug}`,
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Universities", path: "/universities" },
+      { name: `Online degrees in ${c.name}`, path: `/online-degrees/${c.slug}` },
+    ]),
+    itemListSchema(
+      universities.map((u) => ({ name: u.name, url: `/universities/${u.slug}` })),
+      `Universities available to students in ${c.name}`
+    ),
+    faqSchema(faqs)
+  );
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+
+      <div className="bg-[color:var(--surface-page)] text-[color:var(--text-primary)]">
+        <header className="border-b border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
+                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li aria-hidden>/</li>
+                <li><Link href="/universities" className="hover:text-trust-600">Universities</Link></li>
+                <li aria-hidden>/</li>
+                <li aria-current="page" className="text-[color:var(--text-secondary)]">{c.name}</li>
+              </ol>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-7">
+                <h1 className="text-display-sm font-extrabold tracking-tight leading-tight">
+                  Online degrees in {c.name}
+                </h1>
+                <p className="mt-4 text-base sm:text-lg leading-relaxed text-[color:var(--text-secondary)]">
+                  Students in {c.name} can enrol in any of these {universities.length} UGC-DEB
+                  entitled universities. Delivery is fully online — no campus visit, no
+                  relocation — so the decision comes down to fee, accreditation and which
+                  degree fits your career.
+                </p>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                    Free counselling
+                  </a>
+                  <a
+                    href={whatsappLink(`Hi, I'm in ${c.name} and would like online degree guidance.`)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                  >
+                    Ask on WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <div id="enquire" className="lg:col-span-5 scroll-mt-24">
+                <EnquiryForm
+                  source={`City page — ${c.name}`}
+                  heading={`Counselling for ${c.name}`}
+                  subheading="Free guidance on eligibility, fees and the current intake."
+                  submitLabel="Request a callback"
+                  courseOptions={degreePrograms.map((d) => d.shortTitle)}
+                />
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Universities, cheapest first */}
+        <section className="py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Universities open to {c.name} students
+            </h2>
+            <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
+              Ordered by lowest published starting fee.
+            </p>
+
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-[color:var(--border-subtle)]">
+              <table className="w-full text-left text-sm border-collapse">
+                <caption className="sr-only">
+                  Online universities available to students in {c.name}, by fee
+                </caption>
+                <thead className="bg-[color:var(--surface-sunken)]">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">University</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">NAAC</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">Fees from</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">Programmes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {byFee.map((u) => (
+                    <tr key={u.slug} className="border-t border-[color:var(--border-subtle)]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold">
+                        <Link href={`/universities/${u.slug}`} className="text-trust-700 hover:underline">
+                          {u.name}
+                        </Link>
+                      </th>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span className="px-2 py-0.5 rounded bg-verify-50 text-verify-800 border border-verify-200 text-[11px] font-bold">
+                          {u.naacGrade}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap font-semibold">{u.startingFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">
+                        {u.courses.length}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Degrees */}
+        <section className="py-12 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Degrees you can study from {c.name}
+            </h2>
+            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">
+              {degreePrograms.map((d) => (
+                <li key={d.slug}>
+                  <Link
+                    href={`/courses/${d.slug}`}
+                    className="block h-full rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5 hover:border-trust-500 transition"
+                  >
+                    <h3 className="text-sm font-bold">{d.shortTitle}</h3>
+                    <p className="mt-1 text-[11px] text-[color:var(--text-secondary)]">
+                      {d.universities.length} universities · {d.duration}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-12 sm:py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Online degrees in {c.name} — FAQs
+            </h2>
+            <div className="mt-8">
+              <FaqAccordion faqs={faqs} />
+            </div>
+          </div>
+        </section>
+
+        {/* Other cities */}
+        <section className="py-12 sm:py-16 bg-[color:var(--surface-raised)] border-t border-[color:var(--border-subtle)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-xl font-bold tracking-tight">Other cities</h2>
+            <ul className="mt-4 flex flex-wrap gap-2 list-none p-0 m-0">
+              {targetCities
+                .filter((o) => o.slug !== c.slug)
+                .map((o) => (
+                  <li key={o.slug}>
+                    <Link
+                      href={`/online-degrees/${o.slug}`}
+                      className="inline-block px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] text-xs font-semibold hover:border-trust-500 transition"
+                    >
+                      {o.name}
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}

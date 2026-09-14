@@ -6,7 +6,8 @@ import JsonLd from "../components/JsonLd";
 import EnquiryForm from "../components/islands/EnquiryForm";
 import FaqAccordion from "../components/islands/FaqAccordion";
 import CourseFilter from "../components/islands/CourseFilter";
-import { allCourses, degreePrograms } from "../../lib/coursesData";
+import { degreePrograms } from "../../lib/coursesData";
+import { everyCourse } from "../../lib/derivedCourses";
 import {
   breadcrumbSchema,
   courseSchema,
@@ -183,7 +184,7 @@ export default function CoursesPage() {
         <section className="py-12 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              All {allCourses.length} programmes
+              All {everyCourse.length} programmes
             </h2>
             <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
               Every degree-and-university combination we handle admissions for.
@@ -195,7 +196,7 @@ export default function CoursesPage() {
               regardless of JavaScript.
             */}
             <CourseFilter
-              courses={allCourses.map((c) => ({
+              courses={everyCourse.map((c) => ({
                 slug: c.slug,
                 title: c.title,
                 shortTitle: c.shortTitle,

@@ -8,13 +8,12 @@ import EnquiryForm from "../../components/islands/EnquiryForm";
 import FaqAccordion from "../../components/islands/FaqAccordion";
 import SectionNav from "../../components/islands/SectionNav";
 import {
-  allCourses,
   degreePrograms,
-  getCourseBySlugOrId,
   getDegreeProgramBySlug,
   type CourseDetailItem,
   type DegreeProgram,
 } from "../../../lib/coursesData";
+import { everyCourse, getAnyCourseBySlugOrId } from "../../../lib/derivedCourses";
 import { getUniversityBySlug } from "../../../lib/universitiesData";
 import { SITE_NAME, whatsappLink } from "../../../lib/site";
 import {
@@ -41,7 +40,7 @@ const YEAR = new Date().getFullYear() + 1;
 export function generateStaticParams(): Params[] {
   return [
     ...degreePrograms.map((d) => ({ id: d.slug })),
-    ...allCourses.map((c) => ({ id: c.slug })),
+    ...everyCourse.map((c) => ({ id: c.slug })),
   ];
 }
 
@@ -52,7 +51,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const degree = getDegreeProgramBySlug(id);
-  const course = getCourseBySlugOrId(id);
+  const course = getAnyCourseBySlugOrId(id);
 
   if (degree) {
     const title = `${degree.shortTitle} ${YEAR} — Fees, Syllabus & Best Universities`;
@@ -100,7 +99,7 @@ export async function generateMetadata({
 export default async function CoursePage({ params }: { params: Promise<Params> }) {
   const { id } = await params;
   const degree = getDegreeProgramBySlug(id);
-  const course = getCourseBySlugOrId(id);
+  const course = getAnyCourseBySlugOrId(id);
 
   if (!degree && !course) notFound();
 
@@ -264,7 +263,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {degree.universities.map((u) => {
                 // Link to the individual course page only when it genuinely exists.
-                const real = allCourses.find((c) => c.slug === u.courseSlug);
+                const real = everyCourse.find((c) => c.slug === u.courseSlug);
                 const uni = getUniversityBySlug(u.universitySlug);
                 return (
                   <article key={u.universitySlug} className="flex flex-col rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 shadow-[var(--shadow-card)]">
