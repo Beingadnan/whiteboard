@@ -31,48 +31,14 @@ export const metadata: Metadata = {
     shortcut: "/SMLogo.png",
   },
   title: {
-    default: "Successmentorix - Top Universities & Online Courses | Amity, MUJ, SMU, Uttaranchal",
-    template: "%s | Successmentorix"
+    default: "SuccessMentorix — Compare UGC-Approved Online Degrees in India",
+    template: "%s | SuccessMentorix"
   },
-  description: "Get admission in top universities like Amity University, Manipal University Jaipur (MUJ), Sikkim Manipal University (SMU), Uttaranchal University, MIT University, Mangalayatan University. Online MBA, MCA, BBA courses with UGC approval. Free career counseling & admission guidance.",
-  keywords: [
-    "Amity University admission",
-    "Manipal University Jaipur admission",
-    "Sikkim Manipal University admission",
-    "university admission",
-    "Uttaranchal University admission",
-    "MIT University admission",
-    "Mangalayatan University admission",
-    "online MBA India",
-    "online MCA",
-    "online BBA",
-    "online BCA",
-    "UGC approved courses",
-    "UGC entitled programs",
-    "education counseling",
-    "career counseling",
-    "university admission",
-    "online degree programs",
-    "distance education",
-    "online learning",
-    "Amity University courses",
-    "MUJ courses",
-    "SMU courses",
-    "online university courses",
-    "Uttaranchal University courses",
-    "education consultant",
-    "admission guidance",
-    "online education India",
-    "best online universities",
-    "top private universities India",
-    "online degree India",
-    "UGC approved online courses",
-    "distance learning programs",
-    "online MBA admission",
-    "career guidance",
-    "education advisor"
-  ],
-  authors: [{ name: "Successmentorix" }],
+  description: "Compare UGC-DEB entitled online degrees from Amity, Manipal University Jaipur, Sikkim Manipal, Uttaranchal, MIT and Mangalayatan. Published fees, accreditation and eligibility side by side, with free admission counselling.",
+  // `keywords` is deliberately omitted: Google has ignored the meta keywords
+  // tag since 2009, and the previous 35-term list added weight to every page
+  // response for no ranking benefit.
+  authors: [{ name: "SuccessMentorix" }],
   creator: "Successmentorix",
   publisher: "Successmentorix",
   robots: {
@@ -108,9 +74,9 @@ export const metadata: Metadata = {
     description: 'Get admission in top universities like Amity, MUJ, SMU, Uttaranchal. Online MBA, MCA, BBA courses with UGC approval.',
     images: ['/SMLogo.png'],
   },
-  alternates: {
-    canonical: '/',
-  },
+  // No root `alternates.canonical`. A default here is inherited by any page
+  // that doesn't set its own, which silently declares that page a duplicate of
+  // the homepage. Every page sets its own canonical instead.
   category: 'Education',
 };
 

@@ -4,6 +4,7 @@ import { SITE_URL, targetCities } from "../lib/site";
 import { universities } from "../lib/universitiesData";
 import { degreePrograms } from "../lib/coursesData";
 import { everyCourse } from "../lib/derivedCourses";
+import { comparisonPairs } from "../lib/comparisons";
 
 /**
  * Generated from the data, not hand-maintained.
@@ -57,5 +58,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...universityPages, ...degreeHubs, ...coursePages, ...cityPages];
+  const comparisonPages: MetadataRoute.Sitemap = comparisonPairs.map((p) => ({
+    url: url(`/compare/${p.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [
+    ...staticPages,
+    ...universityPages,
+    ...degreeHubs,
+    ...coursePages,
+    ...cityPages,
+    ...comparisonPages,
+  ];
 }

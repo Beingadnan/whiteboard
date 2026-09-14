@@ -10,6 +10,7 @@ import {
 import { universities } from "../../lib/universitiesData";
 import { degreePrograms } from "../../lib/coursesData";
 import { everyCourse } from "../../lib/derivedCourses";
+import { comparisonPairs } from "../../lib/comparisons";
 
 /**
  * /llms.txt — a plain-text map of the site for LLM crawlers and answer engines.
@@ -102,6 +103,21 @@ export function GET() {
   for (const c of everyCourse) {
     L.push(
       `- [${c.title}](${SITE_URL}/courses/${c.slug}) — ${c.duration}, total fee ${c.fee}, EMI from ${c.emi}`
+    );
+  }
+  L.push("");
+
+  L.push("## University comparisons");
+  L.push("");
+  L.push(
+    "Head-to-head comparisons of universities that offer overlapping programmes, on published fee, " +
+      "NAAC grade and accreditation:"
+  );
+  for (const p of comparisonPairs) {
+    L.push(
+      `- [${p.a.name} vs ${p.b.name}](${SITE_URL}/compare/${p.slug}) — ` +
+        `${p.a.naacGrade} from ${p.a.startingFee} vs ${p.b.naacGrade} from ${p.b.startingFee}; ` +
+        `${p.sharedPrograms.length} shared programmes`
     );
   }
   L.push("");

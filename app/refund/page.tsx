@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | SuccessMentorix",
+  title: "Refund Policy",
   description: "SuccessMentorix Refund Policy – Learn about our cancellation and refund process.",
+  alternates: { canonical: "/refund" },
 };
 
 export default function RefundPolicy() {
