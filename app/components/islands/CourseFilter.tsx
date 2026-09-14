@@ -64,7 +64,7 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
 
   const controlBase =
     "px-3.5 py-2 rounded-xl text-xs font-semibold transition border " +
-    "focus:outline-none focus-visible:ring-2 focus-visible:ring-trust-400";
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400";
 
   return (
     <div className="mt-8">
@@ -83,7 +83,7 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
             className="w-full sm:max-w-md px-4 py-2.5 text-sm rounded-xl border border-[color:var(--border-subtle)]
                        bg-[color:var(--surface-page)] text-[color:var(--text-primary)]
                        placeholder:text-[color:var(--text-muted)]
-                       focus:outline-none focus:ring-2 focus:ring-trust-500/40 focus:border-trust-500"
+                       focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500"
           />
         </div>
 
@@ -98,8 +98,8 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
                 onClick={() => setCategory(c.id)}
                 className={`${controlBase} ${
                   category === c.id
-                    ? "bg-trust-700 text-white border-trust-700"
-                    : "bg-[color:var(--surface-page)] text-[color:var(--text-secondary)] border-[color:var(--border-subtle)] hover:border-trust-400"
+                    ? "bg-brand-700 text-white border-brand-700"
+                    : "bg-[color:var(--surface-page)] text-[color:var(--text-secondary)] border-[color:var(--border-subtle)] hover:border-brand-400"
                 }`}
               >
                 {c.label}
@@ -144,7 +144,7 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
                        bg-[color:var(--surface-page)] p-5 shadow-[var(--shadow-card)]"
           >
             <div className="flex items-center justify-between gap-2 mb-3">
-              <span className="px-2 py-0.5 rounded bg-trust-50 text-trust-800 text-[10px] font-bold">
+              <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-800 text-[10px] font-bold">
                 {c.categoryLabel}
               </span>
               <span className="text-[10px] font-semibold text-[color:var(--text-muted)]">
@@ -153,7 +153,7 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
             </div>
 
             <h3 className="text-sm font-bold leading-snug">
-              <Link href={`/courses/${c.slug}`} className="hover:text-trust-700">
+              <Link href={`/courses/${c.slug}`} className="hover:text-brand-700">
                 {c.title}
               </Link>
             </h3>
@@ -161,7 +161,7 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
             <p className="mt-1.5 text-xs text-[color:var(--text-secondary)]">
               <Link
                 href={`/universities/${c.universitySlug}`}
-                className="hover:text-trust-700 hover:underline"
+                className="hover:text-brand-700 hover:underline"
               >
                 {c.university}
               </Link>
@@ -172,12 +172,12 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
                 <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">
                   Total fee
                 </div>
-                <div className="text-sm font-bold">{c.fee}</div>
+                <div className="text-base font-black text-gold-700">{c.fee}</div>
                 <div className="text-[10px] text-verify-700 font-semibold">EMI {c.emi}</div>
               </div>
               <Link
                 href={`/courses/${c.slug}`}
-                className="px-3.5 py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition whitespace-nowrap"
+                className="px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition whitespace-nowrap"
               >
                 Details
               </Link>

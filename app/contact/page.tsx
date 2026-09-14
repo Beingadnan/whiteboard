@@ -107,7 +107,7 @@ export default function ContactPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">Contact</li>
               </ol>
@@ -129,7 +129,7 @@ export default function ContactPage() {
         {/* Contact channels */}
         <section className="py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="sr-only">Ways to contact us</h2>
+            <h2 className="sr-only">Ways to contact SuccessMentorix</h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 list-none p-0 m-0">
               {channels.map((c) => (
                 <li
@@ -148,7 +148,7 @@ export default function ContactPage() {
                     {...(c.action.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="mt-auto pt-4 text-xs font-semibold text-trust-700 hover:text-trust-800 hover:underline"
+                    className="mt-auto pt-4 text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline"
                   >
                     {c.action.label} →
                   </a>
@@ -185,7 +185,7 @@ export default function ContactPage() {
               </div>
               <div className="lg:col-span-7">
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                  Before you write in
+                  Admission counselling — frequently asked questions
                 </h2>
                 <div className="mt-6">
                   <FaqAccordion faqs={faqs} />

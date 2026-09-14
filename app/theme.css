@@ -1,122 +1,215 @@
 /**
- * Design tokens — "trust-first" palette.
+ * Design tokens.
  *
- * Rationale: the previous palette mixed a navy/red brand gradient with stray
- * indigo (#6366f1) on About/CTA sections, so the site read as two designs.
- * This replaces both with one institutional system:
+ * The first pass at this was too austere — one blue used for everything, no
+ * warmth, no depth, so pages read as flat. This version keeps the discipline
+ * (green still means "verified", nothing else) but restores contrast and
+ * energy:
  *
- *   ink      — deep blue-slate, the primary voice. Authority without coldness.
- *   trust    — the accredited-education blue used for links, CTAs, focus rings.
- *   verify   — green, reserved EXCLUSIVELY for verified facts (UGC/NAAC/AICTE
- *              badges). Never decorative, so a green badge always means
- *              "independently accredited".
- *   accent   — warm amber for emphasis and highlights. Replaces the red, which
- *              read as urgency/error rather than trust.
- *   danger   — red, now freed up to mean only errors.
+ *   ink      — near-black navy for text and dark surfaces. Real depth at 900+.
+ *   brand    — the signature deep blue. Confident, institutional, not timid.
+ *   gold     — warm accent for emphasis, prices, highlights. Carries the heat
+ *              the old navy→red gradient had, without red's error connotation.
+ *   verify   — green, reserved EXCLUSIVELY for accreditation and verified fact.
+ *   danger   — red, errors only.
  *
- * Tailwind v4 reads @theme to generate utilities (bg-trust-600, text-ink-900…).
+ * Surfaces are tinted rather than pure white/grey, so cards separate from the
+ * page without needing heavy borders.
  */
 
 @theme {
-  /* Primary — deep institutional blue-slate */
-  --color-ink-50: #f4f7fb;
-  --color-ink-100: #e6edf6;
-  --color-ink-200: #c9d9ea;
-  --color-ink-300: #9bb8d6;
-  --color-ink-400: #6690bd;
-  --color-ink-500: #4471a3;
-  --color-ink-600: #345a89;
-  --color-ink-700: #2b486f;
-  --color-ink-800: #273d5d;
-  --color-ink-900: #14263d;
-  --color-ink-950: #0b1728;
+  /* Ink — text and dark surfaces */
+  --color-ink-50: #f5f7fa;
+  --color-ink-100: #eaeef4;
+  --color-ink-200: #cfd8e5;
+  --color-ink-300: #a6b6cd;
+  --color-ink-400: #7690b0;
+  --color-ink-500: #547095;
+  --color-ink-600: #40587b;
+  --color-ink-700: #354764;
+  --color-ink-800: #2d3c54;
+  --color-ink-900: #1a2436;
+  --color-ink-950: #0e1522;
 
-  /* Trust — accredited-education blue for CTAs, links, focus */
-  --color-trust-50: #eff8ff;
-  --color-trust-100: #dcefff;
-  --color-trust-200: #b8e0ff;
-  --color-trust-300: #7ac8ff;
-  --color-trust-400: #34abff;
-  --color-trust-500: #0a8ef0;
-  --color-trust-600: #0070cd;
-  --color-trust-700: #0059a6;
-  --color-trust-800: #054b89;
-  --color-trust-900: #0a3f71;
-  --color-trust-950: #07284b;
+  /* Brand — the signature blue */
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #bcddff;
+  --color-brand-300: #8ec8ff;
+  --color-brand-400: #59a9ff;
+  --color-brand-500: #3286fc;
+  --color-brand-600: #1c66f1;
+  --color-brand-700: #1650de;
+  --color-brand-800: #1843b4;
+  --color-brand-900: #1a3c8e;
+  --color-brand-950: #142656;
 
-  /* Verify — reserved for accreditation / verified facts only */
+  /* Gold — warm emphasis, prices, highlights */
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fff1c6;
+  --color-gold-200: #ffe188;
+  --color-gold-300: #ffcb4a;
+  --color-gold-400: #ffb420;
+  --color-gold-500: #f99107;
+  --color-gold-600: #dd6b02;
+  --color-gold-700: #b74a06;
+  --color-gold-800: #94390c;
+  --color-gold-900: #7a300d;
+
+  /* Verify — accreditation only */
   --color-verify-50: #ecfdf3;
-  --color-verify-100: #d1fae1;
-  --color-verify-200: #a7f3c9;
-  --color-verify-300: #6ee7ab;
-  --color-verify-400: #34d388;
-  --color-verify-500: #10b96d;
-  --color-verify-600: #059457;
-  --color-verify-700: #047748;
-  --color-verify-800: #065e3b;
-  --color-verify-900: #064e33;
-  --color-verify-950: #022c1c;
-
-  /* Accent — warm amber for emphasis */
-  --color-accent-50: #fffaeb;
-  --color-accent-100: #fef0c7;
-  --color-accent-200: #fedf89;
-  --color-accent-300: #fec84b;
-  --color-accent-400: #fdb022;
-  --color-accent-500: #f79009;
-  --color-accent-600: #dc6803;
-  --color-accent-700: #b54708;
-  --color-accent-800: #93370d;
-  --color-accent-900: #7a2e0e;
+  --color-verify-100: #d1fadf;
+  --color-verify-200: #a6f4c5;
+  --color-verify-300: #6ce9a6;
+  --color-verify-400: #32d583;
+  --color-verify-500: #12b76a;
+  --color-verify-600: #039855;
+  --color-verify-700: #027a48;
+  --color-verify-800: #05603a;
+  --color-verify-900: #054f31;
 
   /* Danger — errors only */
-  --color-danger-500: #ef4444;
-  --color-danger-600: #dc2626;
-  --color-danger-700: #b91c1c;
+  --color-danger-50: #fef3f2;
+  --color-danger-200: #fecdca;
+  --color-danger-500: #f04438;
+  --color-danger-600: #d92d20;
+  --color-danger-700: #b42318;
 
   /* Typography */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-brand), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Fluid display sizes */
-  --text-display-sm: clamp(1.75rem, 1.3rem + 2.2vw, 2.5rem);
-  --text-display-md: clamp(2.1rem, 1.4rem + 3.2vw, 3.25rem);
-  --text-display-lg: clamp(2.5rem, 1.5rem + 4.4vw, 4rem);
+  --text-display-sm: clamp(1.875rem, 1.4rem + 2.3vw, 2.75rem);
+  --text-display-md: clamp(2.25rem, 1.5rem + 3.4vw, 3.5rem);
+  --text-display-lg: clamp(2.75rem, 1.6rem + 4.8vw, 4.5rem);
 
-  /* Elevation — tinted to the brand rather than neutral black */
-  --shadow-card: 0 1px 2px rgb(11 23 40 / 0.04), 0 4px 16px rgb(11 23 40 / 0.06);
-  --shadow-lifted: 0 2px 4px rgb(11 23 40 / 0.05), 0 12px 32px rgb(11 23 40 / 0.10);
-  --shadow-focus: 0 0 0 3px rgb(10 142 240 / 0.35);
+  /* Elevation — tinted to the brand, layered for real depth */
+  --shadow-card: 0 1px 2px rgb(14 21 34 / 0.04), 0 2px 8px rgb(14 21 34 / 0.05);
+  --shadow-lifted: 0 2px 4px rgb(14 21 34 / 0.04), 0 12px 28px rgb(14 21 34 / 0.10);
+  --shadow-deep: 0 4px 8px rgb(14 21 34 / 0.06), 0 24px 56px rgb(14 21 34 / 0.16);
+  --shadow-glow: 0 8px 28px rgb(28 102 241 / 0.30);
+  --shadow-focus: 0 0 0 3px rgb(50 134 252 / 0.35);
 
   --radius-card: 1rem;
   --radius-pill: 9999px;
 }
 
-/* Semantic surface tokens — flip wholesale in dark mode. */
+/* ── Semantic surfaces ─────────────────────────────────────── */
 :root {
-  --surface-page: var(--color-ink-50);
+  --surface-page: #f7f9fc;
   --surface-raised: #ffffff;
-  --surface-sunken: var(--color-ink-100);
-  --border-subtle: var(--color-ink-200);
+  --surface-sunken: #eef2f8;
+  --surface-inverse: var(--color-ink-950);
+  --border-subtle: #dde5ef;
+  --border-strong: var(--color-ink-200);
   --text-primary: var(--color-ink-900);
   --text-secondary: var(--color-ink-600);
   --text-muted: var(--color-ink-500);
+  --text-inverse: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-page: var(--color-ink-950);
-    --surface-raised: var(--color-ink-900);
-    --surface-sunken: #0e1d31;
-    --border-subtle: var(--color-ink-800);
-    --text-primary: var(--color-ink-50);
+    --surface-page: #0b1220;
+    --surface-raised: #131d30;
+    --surface-sunken: #0f1829;
+    --surface-inverse: #060a12;
+    --border-subtle: #223148;
+    --border-strong: #2d3f5c;
+    --text-primary: #eef3fa;
     --text-secondary: var(--color-ink-300);
     --text-muted: var(--color-ink-400);
+    --text-inverse: #ffffff;
   }
 }
 
-/* Accessibility: honour reduced-motion for the site's many transitions. */
+/* ── Reusable brand treatments ─────────────────────────────── */
+
+/* Signature gradient — brand blue into gold. Used sparingly, for emphasis. */
+.brand-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-brand-700) 0%,
+    var(--color-brand-500) 45%,
+    var(--color-gold-500) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .brand-gradient-text {
+    -webkit-text-fill-color: currentColor;
+    color: var(--color-brand-700);
+    background: none;
+  }
+}
+
+.dark .brand-gradient-text,
+:root:not([data-theme="light"]) .brand-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-brand-300) 0%,
+    var(--color-brand-400) 45%,
+    var(--color-gold-300) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary CTA — gradient fill with a lift on hover. */
+.btn-primary {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand-700) 0%,
+    var(--color-brand-600) 100%
+  );
+  color: #fff;
+  box-shadow: var(--shadow-glow);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 34px rgb(28 102 241 / 0.42);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Card that lifts on hover. */
+.card-interactive {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s, border-color 0.2s;
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lifted);
+  border-color: var(--color-brand-300);
+}
+
+/* Dark hero band with a subtle brand glow behind it. */
+.hero-dark {
+  background:
+    radial-gradient(70ch 50ch at 15% 0%, rgb(28 102 241 / 0.28), transparent 60%),
+    radial-gradient(60ch 40ch at 90% 20%, rgb(249 145 7 / 0.16), transparent 55%),
+    linear-gradient(160deg, var(--color-ink-950) 0%, var(--color-ink-900) 55%, #16233c 100%);
+}
+
+/* Faint grid texture for large flat bands. */
+.texture-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

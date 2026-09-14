@@ -47,10 +47,10 @@ export default function SectionNav({ sections }: SectionNavProps) {
                 href={`#${s.id}`}
                 aria-current={active === s.id ? "true" : undefined}
                 className={`inline-block px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-trust-400
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400
                   ${
                     active === s.id
-                      ? "bg-trust-700 text-white"
+                      ? "bg-brand-700 text-white"
                       : "bg-[color:var(--surface-sunken)] text-[color:var(--text-secondary)] hover:text-[color:var(--text-primary)]"
                   }`}
               >

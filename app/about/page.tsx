@@ -102,7 +102,7 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">About</li>
               </ol>
@@ -119,10 +119,10 @@ export default function AboutPage() {
                 actually fits — with free counselling throughout.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/universities" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold transition">
+                <Link href="/universities" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition">
                   Explore universities
                 </Link>
-                <Link href="/courses" className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition">
+                <Link href="/courses" className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition">
                   Browse degrees
                 </Link>
               </div>
@@ -149,7 +149,7 @@ export default function AboutPage() {
                 accreditation badge is one the university actually holds.
               </p>
 
-              <blockquote className="mt-8 border-l-4 border-trust-600 pl-5 text-base italic text-[color:var(--text-secondary)]">
+              <blockquote className="mt-8 border-l-4 border-brand-600 pl-5 text-base italic text-[color:var(--text-secondary)]">
                 &ldquo;Democratising access to prestigious higher education for everyone,
                 everywhere.&rdquo;
               </blockquote>
@@ -159,15 +159,15 @@ export default function AboutPage() {
               <dl className="grid grid-cols-2 gap-4">
                 <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5">
                   <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Founded</dt>
-                  <dd className="mt-1 text-2xl font-black text-trust-700">{org.foundingYear}</dd>
+                  <dd className="mt-1 text-2xl font-black text-brand-700">{org.foundingYear}</dd>
                 </div>
                 <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5">
                   <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Universities</dt>
-                  <dd className="mt-1 text-2xl font-black text-trust-700">{universities.length}</dd>
+                  <dd className="mt-1 text-2xl font-black text-brand-700">{universities.length}</dd>
                 </div>
                 <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5">
                   <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Students advised</dt>
-                  <dd className="mt-1 text-2xl font-black text-trust-700">
+                  <dd className="mt-1 text-2xl font-black text-brand-700">
                     {unverifiedMarketingClaims.studentsHelped}
                   </dd>
                 </div>

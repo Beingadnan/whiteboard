@@ -155,9 +155,9 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
-                <li><Link href="/universities" className="hover:text-trust-600">Universities</Link></li>
+                <li><Link href="/universities" className="hover:text-brand-600">Universities</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">
                   {a.shortName} vs {b.shortName}
@@ -180,7 +180,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
             <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-4">
                 <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Lower starting fee</dt>
-                <dd className="mt-1 text-sm font-bold">{cheaper.shortName} · {cheaper.startingFee}</dd>
+                <dd className="mt-1 text-sm font-bold text-gold-700">{cheaper.shortName} · {cheaper.startingFee}</dd>
               </div>
               <div className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-4">
                 <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">Higher NAAC grade</dt>
@@ -207,10 +207,10 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
                   <tr>
                     <th scope="col" className="px-4 py-3 font-semibold">&nbsp;</th>
                     <th scope="col" className="px-4 py-3 font-semibold">
-                      <Link href={`/universities/${a.slug}`} className="text-trust-700 hover:underline">{a.name}</Link>
+                      <Link href={`/universities/${a.slug}`} className="text-brand-700 hover:underline">{a.name}</Link>
                     </th>
                     <th scope="col" className="px-4 py-3 font-semibold">
-                      <Link href={`/universities/${b.slug}`} className="text-trust-700 hover:underline">{b.name}</Link>
+                      <Link href={`/universities/${b.slug}`} className="text-brand-700 hover:underline">{b.name}</Link>
                     </th>
                   </tr>
                 </thead>
@@ -250,13 +250,13 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
                 <Link
                   key={u.slug}
                   href={`/universities/${u.slug}`}
-                  className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5 hover:border-trust-500 transition"
+                  className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5 hover:border-brand-500 transition"
                 >
                   <h3 className="text-sm font-bold">{u.name}</h3>
                   <p className="mt-1 text-[11px] text-[color:var(--text-secondary)]">
                     {u.naacGrade} · fees from {u.startingFee} · {u.courses.length} programmes
                   </p>
-                  <span className="mt-3 inline-block text-xs font-semibold text-trust-700">
+                  <span className="mt-3 inline-block text-xs font-semibold text-brand-700">
                     See full fee structure →
                   </span>
                 </Link>
@@ -287,7 +287,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
               <a
                 href={whatsappLink(`Hi, I'm deciding between ${a.name} and ${b.name}.`)}
                 target="_blank" rel="noopener noreferrer"
-                className="mt-4 block text-center px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                className="mt-4 block text-center px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
               >
                 Ask on WhatsApp
               </a>
@@ -307,7 +307,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
                   <li key={p.slug}>
                     <Link
                       href={`/compare/${p.slug}`}
-                      className="inline-block px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] text-xs font-semibold hover:border-trust-500 transition"
+                      className="inline-block px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] text-xs font-semibold hover:border-brand-500 transition"
                     >
                       {p.a.shortName} vs {p.b.shortName}
                     </Link>

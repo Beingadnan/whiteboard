@@ -123,7 +123,7 @@ export default function CollaboratePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">Partner with us</li>
               </ol>
@@ -144,13 +144,13 @@ export default function CollaboratePage() {
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#apply" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                  <a href="#apply" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Apply to partner
                   </a>
                   <a
                     href={whatsappLink("Hi, I'd like to know more about the partner programme.")}
                     target="_blank" rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                   >
                     Ask on WhatsApp
                   </a>
@@ -201,7 +201,7 @@ export default function CollaboratePage() {
                   className="flex items-center justify-between gap-3 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-4"
                 >
                   <div className="min-w-0">
-                    <Link href={`/universities/${u.slug}`} className="text-sm font-bold hover:text-trust-700">
+                    <Link href={`/universities/${u.slug}`} className="text-sm font-bold hover:text-brand-700">
                       {u.name}
                     </Link>
                     <p className="text-[11px] text-[color:var(--text-secondary)]">{u.location}</p>
@@ -225,7 +225,7 @@ export default function CollaboratePage() {
                   key={s}
                   className="flex gap-4 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-4"
                 >
-                  <span aria-hidden className="shrink-0 text-lg font-black text-trust-600">
+                  <span aria-hidden className="shrink-0 text-lg font-black text-brand-600">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-sm leading-relaxed text-[color:var(--text-secondary)]">

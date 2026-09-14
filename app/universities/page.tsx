@@ -112,7 +112,7 @@ export default function UniversitiesPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">Universities</li>
               </ol>
@@ -161,7 +161,7 @@ export default function UniversitiesPage() {
                   {universities.map((u) => (
                     <tr key={u.slug} className="border-t border-[color:var(--border-subtle)]">
                       <th scope="row" className="px-4 py-3 font-semibold text-left">
-                        <Link href={`/universities/${u.slug}`} className="text-trust-700 hover:text-trust-800 hover:underline">
+                        <Link href={`/universities/${u.slug}`} className="text-brand-700 hover:text-brand-800 hover:underline">
                           {u.name}
                         </Link>
                       </th>
@@ -170,7 +170,7 @@ export default function UniversitiesPage() {
                           {u.naacGrade}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-semibold">{u.startingFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-bold text-gold-700">{u.startingFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.courses.length}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.established}</td>
                       <td className="px-4 py-3 text-[color:var(--text-secondary)]">{u.location}</td>
@@ -218,7 +218,7 @@ export default function UniversitiesPage() {
                     </div>
 
                     <h3 className="text-base font-bold leading-snug">
-                      <Link href={`/universities/${u.slug}`} className="hover:text-trust-700">
+                      <Link href={`/universities/${u.slug}`} className="hover:text-brand-700">
                         {u.name}
                       </Link>
                     </h3>
@@ -238,11 +238,11 @@ export default function UniversitiesPage() {
                     <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-[color:var(--border-subtle)] mt-4">
                       <div>
                         <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">Fees from</div>
-                        <div className="text-sm font-bold">{u.startingFee}</div>
+                        <div className="text-base font-black text-gold-700">{u.startingFee}</div>
                       </div>
                       <Link
                         href={`/universities/${u.slug}`}
-                        className="px-4 py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition"
+                        className="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition"
                       >
                         View details
                       </Link>

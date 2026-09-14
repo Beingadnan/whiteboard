@@ -104,7 +104,7 @@ export default function CoursesPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">Courses</li>
               </ol>
@@ -127,7 +127,7 @@ export default function CoursesPage() {
         <section className="py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Choose your degree
+              Choose your online degree
             </h2>
             <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
               Each degree page compares every university offering it, with fees side by side.
@@ -140,7 +140,7 @@ export default function CoursesPage() {
                   className="flex flex-col rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 shadow-[var(--shadow-card)]"
                 >
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2 py-0.5 rounded bg-trust-50 text-trust-800 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-800 text-[10px] font-bold">
                       {d.categoryLabel}
                     </span>
                     <span className="text-[10px] font-semibold text-[color:var(--text-muted)]">
@@ -149,7 +149,7 @@ export default function CoursesPage() {
                   </div>
 
                   <h3 className="text-base font-bold leading-snug">
-                    <Link href={`/courses/${d.slug}`} className="hover:text-trust-700">
+                    <Link href={`/courses/${d.slug}`} className="hover:text-brand-700">
                       {d.shortTitle}
                     </Link>
                   </h3>
@@ -170,7 +170,7 @@ export default function CoursesPage() {
 
                   <Link
                     href={`/courses/${d.slug}`}
-                    className="mt-4 inline-block text-center w-full py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition"
+                    className="mt-4 inline-block text-center w-full py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition"
                   >
                     Compare universities
                   </Link>
@@ -184,7 +184,7 @@ export default function CoursesPage() {
         <section className="py-12 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              All {everyCourse.length} programmes
+              All {everyCourse.length} online degree programmes & fees
             </h2>
             <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
               Every degree-and-university combination we handle admissions for.
@@ -220,7 +220,7 @@ export default function CoursesPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
               <div className="lg:col-span-7">
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                  Choosing a course — common questions
+                  Online degree courses — frequently asked questions
                 </h2>
                 <div className="mt-6">
                   <FaqAccordion faqs={faqs} />

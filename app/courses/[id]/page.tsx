@@ -188,13 +188,13 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                 </dl>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Get free counselling
                   </a>
                   <a
                     href={whatsappLink(`Hi, I'd like details about the ${degree.shortTitle} programme.`)}
                     target="_blank" rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                   >
                     Ask on WhatsApp
                   </a>
@@ -242,7 +242,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                   {degree.universities.map((u) => (
                     <tr key={u.universitySlug} className="border-t border-[color:var(--border-subtle)]">
                       <th scope="row" className="px-4 py-3 text-left font-semibold">
-                        <Link href={`/universities/${u.universitySlug}`} className="text-trust-700 hover:text-trust-800 hover:underline">
+                        <Link href={`/universities/${u.universitySlug}`} className="text-brand-700 hover:text-brand-800 hover:underline">
                           {u.university}
                         </Link>
                       </th>
@@ -251,7 +251,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                           {u.naacGrade}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-semibold">{u.totalFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-bold text-gold-700">{u.totalFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.semesterFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-verify-700 font-semibold">{u.emiStarts}</td>
                     </tr>
@@ -268,7 +268,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                 return (
                   <article key={u.universitySlug} className="flex flex-col rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 shadow-[var(--shadow-card)]">
                     <h3 className="text-base font-bold leading-snug">
-                      <Link href={`/universities/${u.universitySlug}`} className="hover:text-trust-700">
+                      <Link href={`/universities/${u.universitySlug}`} className="hover:text-brand-700">
                         {u.university}
                       </Link>
                     </h3>
@@ -290,11 +290,11 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
                     <div className="mt-auto pt-4 mt-4 border-t border-[color:var(--border-subtle)] flex items-end justify-between gap-3">
                       <div>
                         <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">Total fee</div>
-                        <div className="text-sm font-bold">{u.totalFee}</div>
+                        <div className="text-base font-black text-gold-700">{u.totalFee}</div>
                       </div>
                       <Link
                         href={real ? `/courses/${real.slug}` : `/universities/${u.universitySlug}`}
-                        className="px-3.5 py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition whitespace-nowrap"
+                        className="px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition whitespace-nowrap"
                       >
                         {real ? "Syllabus" : `View ${uni?.shortName ?? "university"}`}
                       </Link>
@@ -318,7 +318,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
               {degree.curriculumSemesters.map((sem) => (
                 <div key={sem.semester} className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5">
-                  <h3 className="text-sm font-bold text-trust-700">{sem.semester}</h3>
+                  <h3 className="text-sm font-bold text-brand-700">{sem.semester}</h3>
                   <ul className="mt-3 space-y-1.5 list-none p-0 m-0">
                     {sem.subjects.map((s) => (
                       <li key={s} className="flex gap-2 text-xs text-[color:var(--text-secondary)]">
@@ -465,7 +465,7 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
                 </h1>
                 <p className="mt-3 text-sm text-[color:var(--text-secondary)]">
                   Offered by{" "}
-                  <Link href={`/universities/${course.universitySlug}`} className="text-trust-700 hover:underline font-semibold">
+                  <Link href={`/universities/${course.universitySlug}`} className="text-brand-700 hover:underline font-semibold">
                     {course.university}
                   </Link>
                 </p>
@@ -481,13 +481,13 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
                 </dl>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Apply with free guidance
                   </a>
                   <a
                     href={whatsappLink(`Hi, I'm interested in ${course.title}.`)}
                     target="_blank" rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                   >
                     Ask on WhatsApp
                   </a>
@@ -542,7 +542,7 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
             <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
               {course.programStructure.map((sem) => (
                 <div key={sem.semester} className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5">
-                  <h3 className="text-sm font-bold text-trust-700">{sem.semester}</h3>
+                  <h3 className="text-sm font-bold text-brand-700">{sem.semester}</h3>
                   <ul className="mt-3 space-y-1.5 list-none p-0 m-0">
                     {sem.subjects.map((s) => (
                       <li key={s.name} className="flex justify-between gap-3 text-xs text-[color:var(--text-secondary)]">
@@ -594,7 +594,7 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
                 <ol className="mt-4 space-y-3 list-none p-0 m-0">
                   {uni.admissionProcess.map((step, i) => (
                     <li key={step} className="flex gap-3 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-4">
-                      <span aria-hidden className="shrink-0 text-lg font-black text-trust-600">
+                      <span aria-hidden className="shrink-0 text-lg font-black text-brand-600">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span className="text-sm leading-relaxed text-[color:var(--text-secondary)]">
@@ -617,7 +617,7 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
               </div>
               <p className="mt-8 text-sm text-[color:var(--text-secondary)]">
                 Comparing options?{" "}
-                <Link href={`/courses/${degree.slug}`} className="text-trust-700 font-semibold hover:underline">
+                <Link href={`/courses/${degree.slug}`} className="text-brand-700 font-semibold hover:underline">
                   See every university offering {degree.shortTitle}
                 </Link>
                 .
@@ -639,7 +639,7 @@ function Breadcrumb({ items }: { items: { name: string; href?: string }[] }) {
         {items.map((it, i) => (
           <li key={it.name} className="flex items-center gap-2">
             {it.href ? (
-              <Link href={it.href} className="hover:text-trust-600">{it.name}</Link>
+              <Link href={it.href} className="hover:text-brand-600">{it.name}</Link>
             ) : (
               <span aria-current="page" className="text-[color:var(--text-secondary)]">{it.name}</span>
             )}
@@ -669,7 +669,7 @@ function Stat({ k, v }: { k: string; v: string }) {
   return (
     <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-3">
       <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">{k}</dt>
-      <dd className="mt-0.5 text-sm font-bold">{v}</dd>
+      <dd className={`mt-0.5 text-sm font-bold ${/fee|EMI/i.test(k) ? "text-gold-700" : ""}`}>{v}</dd>
     </div>
   );
 }
@@ -678,7 +678,7 @@ function FeeRow({ k, v }: { k: string; v: string }) {
   return (
     <tr className="border-t border-[color:var(--border-subtle)] first:border-t-0">
       <th scope="row" className="px-4 py-3 text-left font-semibold">{k}</th>
-      <td className="px-4 py-3 text-right font-bold">{v}</td>
+      <td className="px-4 py-3 text-right font-bold text-gold-700">{v}</td>
     </tr>
   );
 }

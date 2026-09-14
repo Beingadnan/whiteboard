@@ -121,7 +121,7 @@ export default function CareerCounsellingPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">Career counselling</li>
               </ol>
@@ -159,13 +159,13 @@ export default function CareerCounsellingPage() {
                 </dl>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#book" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                  <a href="#book" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Book a free session
                   </a>
                   <a
                     href={whatsappLink("Hi, I'd like a free career counselling session.")}
                     target="_blank" rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                   >
                     Chat on WhatsApp
                   </a>
@@ -211,7 +211,7 @@ export default function CareerCounsellingPage() {
             <ol className="mt-8 space-y-3 list-none p-0 m-0">
               {steps.map((s, i) => (
                 <li key={s} className="flex gap-4 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-4">
-                  <span aria-hidden className="shrink-0 text-lg font-black text-trust-600">
+                  <span aria-hidden className="shrink-0 text-lg font-black text-brand-600">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-sm leading-relaxed text-[color:var(--text-secondary)]">
@@ -239,7 +239,7 @@ export default function CareerCounsellingPage() {
                 <Link
                   key={d.slug}
                   href={`/courses/${d.slug}`}
-                  className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 hover:border-trust-500 transition"
+                  className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 hover:border-brand-500 transition"
                 >
                   <h3 className="text-sm font-bold">{d.shortTitle}</h3>
                   <p className="mt-1 text-[11px] text-[color:var(--text-secondary)]">

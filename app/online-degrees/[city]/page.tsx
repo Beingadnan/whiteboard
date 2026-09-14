@@ -129,9 +129,9 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
-                <li><Link href="/universities" className="hover:text-trust-600">Universities</Link></li>
+                <li><Link href="/universities" className="hover:text-brand-600">Universities</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">{c.name}</li>
               </ol>
@@ -150,13 +150,13 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Free counselling
                   </a>
                   <a
                     href={whatsappLink(`Hi, I'm in ${c.name} and would like online degree guidance.`)}
                     target="_blank" rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                   >
                     Ask on WhatsApp
                   </a>
@@ -203,7 +203,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                   {byFee.map((u) => (
                     <tr key={u.slug} className="border-t border-[color:var(--border-subtle)]">
                       <th scope="row" className="px-4 py-3 text-left font-semibold">
-                        <Link href={`/universities/${u.slug}`} className="text-trust-700 hover:underline">
+                        <Link href={`/universities/${u.slug}`} className="text-brand-700 hover:underline">
                           {u.name}
                         </Link>
                       </th>
@@ -212,7 +212,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                           {u.naacGrade}
                         </span>
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap font-semibold">{u.startingFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap font-bold text-gold-700">{u.startingFee}</td>
                       <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">
                         {u.courses.length}
                       </td>
@@ -235,7 +235,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                 <li key={d.slug}>
                   <Link
                     href={`/courses/${d.slug}`}
-                    className="block h-full rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5 hover:border-trust-500 transition"
+                    className="block h-full rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5 hover:border-brand-500 transition"
                   >
                     <h3 className="text-sm font-bold">{d.shortTitle}</h3>
                     <p className="mt-1 text-[11px] text-[color:var(--text-secondary)]">
@@ -271,7 +271,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                   <li key={o.slug}>
                     <Link
                       href={`/online-degrees/${o.slug}`}
-                      className="inline-block px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] text-xs font-semibold hover:border-trust-500 transition"
+                      className="inline-block px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] text-xs font-semibold hover:border-brand-500 transition"
                     >
                       {o.name}
                     </Link>

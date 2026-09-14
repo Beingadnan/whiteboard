@@ -24,7 +24,7 @@ const FIELD =
   "w-full px-3.5 py-2.5 text-sm rounded-xl border border-[color:var(--border-subtle)] " +
   "bg-[color:var(--surface-sunken)] text-[color:var(--text-primary)] " +
   "placeholder:text-[color:var(--text-muted)] " +
-  "focus:outline-none focus:ring-2 focus:ring-trust-500/40 focus:border-trust-500 transition";
+  "focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition";
 
 export default function EnquiryForm({
   source,
@@ -123,9 +123,9 @@ export default function EnquiryForm({
         <button
           type="submit"
           disabled={busy}
-          className="w-full py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white font-semibold text-sm
+          className="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm
                      shadow-[var(--shadow-card)] transition disabled:opacity-60 disabled:cursor-not-allowed
-                     focus:outline-none focus-visible:ring-2 focus-visible:ring-trust-400 focus-visible:ring-offset-2"
+                     focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2"
         >
           {busy ? "Submitting…" : submitLabel}
         </button>

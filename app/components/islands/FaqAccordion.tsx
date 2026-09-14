@@ -41,14 +41,14 @@ export default function FaqAccordion({ faqs, defaultOpen = 0 }: FaqAccordionProp
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 className="w-full px-5 py-4 text-left flex items-start justify-between gap-4
                            hover:bg-[color:var(--surface-sunken)] transition
-                           focus:outline-none focus-visible:ring-2 focus-visible:ring-trust-400 focus-visible:ring-inset"
+                           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-inset"
               >
                 <span className="text-sm font-semibold text-[color:var(--text-primary)]">
                   {faq.question}
                 </span>
                 <span
                   aria-hidden
-                  className={`mt-0.5 shrink-0 text-trust-600 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                  className={`mt-0.5 shrink-0 text-brand-600 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                 >
                   ▾
                 </span>

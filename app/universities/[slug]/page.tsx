@@ -136,9 +136,9 @@ export default async function UniversityPage({ params }: { params: Promise<Param
             {/* Breadcrumb — real links, crawlable, matches BreadcrumbList */}
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
-                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li><Link href="/" className="hover:text-brand-600">Home</Link></li>
                 <li aria-hidden>/</li>
-                <li><Link href="/universities" className="hover:text-trust-600">Universities</Link></li>
+                <li><Link href="/universities" className="hover:text-brand-600">Universities</Link></li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-[color:var(--text-secondary)]">{u.name}</li>
               </ol>
@@ -195,7 +195,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                       className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-3"
                     >
                       <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">{k}</dt>
-                      <dd className="mt-0.5 text-sm font-bold text-[color:var(--text-primary)]">{v}</dd>
+                      <dd className={`mt-0.5 text-sm font-bold ${k === "Fees from" ? "text-gold-700" : "text-[color:var(--text-primary)]"}`}>{v}</dd>
                     </div>
                   ))}
                 </dl>
@@ -203,7 +203,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                 <div className="mt-7 flex flex-wrap gap-3">
                   <a
                     href="#enquire"
-                    className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition"
+                    className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition"
                   >
                     Get free counselling
                   </a>
@@ -211,7 +211,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                     href={whatsappLink(`Hi, I'd like fees and admission details for ${u.name}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                   >
                     Ask on WhatsApp
                   </a>
@@ -300,7 +300,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="px-2 py-0.5 rounded bg-trust-50 text-trust-800 text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-brand-50 text-brand-800 text-[10px] font-bold">
                           {course.duration}
                         </span>
                         <span className="text-[11px] font-bold text-verify-700">✓ UGC entitled</span>
@@ -309,7 +309,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                       <dl className="mt-2 space-y-1 text-xs text-[color:var(--text-secondary)]">
                         <div className="flex gap-1">
                           <dt className="font-semibold text-[color:var(--text-primary)]">Total fee:</dt>
-                          <dd>{course.fullFee}</dd>
+                          <dd className="font-bold text-gold-700">{course.fullFee}</dd>
                         </div>
                         <div className="flex gap-1">
                           <dt className="font-semibold text-[color:var(--text-primary)]">Plan:</dt>
@@ -320,7 +320,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                     {match && (
                       <Link
                         href={`/courses/${match.slug}`}
-                        className="mt-4 inline-block text-center w-full py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition"
+                        className="mt-4 inline-block text-center w-full py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold transition"
                       >
                         Syllabus &amp; details
                       </Link>
@@ -399,7 +399,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                     key={step}
                     className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-5"
                   >
-                    <span className="block text-2xl font-black text-trust-600" aria-hidden>
+                    <span className="block text-2xl font-black text-brand-600" aria-hidden>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <p className="mt-2 text-sm leading-relaxed text-[color:var(--text-secondary)]">
@@ -453,7 +453,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
               <div className="mt-3 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/universities"
-                  className="px-5 py-2.5 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold transition"
+                  className="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold transition"
                 >
                   Compare all universities
                 </Link>
@@ -461,7 +461,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                   href={`https://wa.me/${PRIMARY_WHATSAPP}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-2.5 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                  className="px-5 py-2.5 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-brand-500 transition"
                 >
                   Talk to a counsellor
                 </a>
