@@ -56,37 +56,27 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async rewrites() {
-    return [
-      {
-        source: '/amity-university-online',
-        destination: '/universities/amity-university',
-      },
-      {
-        source: '/amity-univeristy-online',
-        destination: '/universities/amity-university',
-      },
-      {
-        source: '/uttaranchal-university-online',
-        destination: '/universities/uttaranchal-university',
-      },
-      {
-        source: '/sikkim-manipal-university-online',
-        destination: '/universities/sikkim-manipal-university',
-      },
-      {
-        source: '/manipal-university-jaipur-online',
-        destination: '/universities/manipal-university-jaipur',
-      },
-      {
-        source: '/mit-university-online',
-        destination: '/universities/mit-university',
-      },
-      {
-        source: '/mangalayatan-university-online',
-        destination: '/universities/mangalayatan-university',
-      },
-    ];
+  /**
+   * These were previously `rewrites`, which served identical content at two
+   * URLs with no canonical distinction — splitting authority across duplicates.
+   * As permanent redirects, /universities/[slug] is the single canonical page
+   * and any link equity on the flat URLs consolidates into it.
+   */
+  async redirects() {
+    const map: Record<string, string> = {
+      '/amity-university-online': 'amity-university',
+      '/amity-univeristy-online': 'amity-university', // known misspelling in the wild
+      '/uttaranchal-university-online': 'uttaranchal-university',
+      '/sikkim-manipal-university-online': 'sikkim-manipal-university',
+      '/manipal-university-jaipur-online': 'manipal-university-jaipur',
+      '/mit-university-online': 'mit-university',
+      '/mangalayatan-university-online': 'mangalayatan-university',
+    };
+    return Object.entries(map).map(([source, slug]) => ({
+      source,
+      destination: `/universities/${slug}`,
+      permanent: true,
+    }));
   },
 };
 
