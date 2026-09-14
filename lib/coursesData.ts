@@ -299,7 +299,7 @@ export const degreePrograms: DegreeProgram[] = [
         emiStarts: "₹2,450/mo",
         rating: 4.8,
         reviewsCount: 710,
-        image: "/university/%20MITUniversity.jpeg",
+        image: "/university/MITUniversity.jpeg",
         highlights: [
           "Prestigious engineering & technology institute legacy",
           "Curriculum curated by premier corporate and academic veterans",
@@ -694,7 +694,7 @@ export const degreePrograms: DegreeProgram[] = [
         emiStarts: "₹3,020/mo",
         rating: 4.8,
         reviewsCount: 540,
-        image: "/university/%20MITUniversity.jpeg",
+        image: "/university/MITUniversity.jpeg",
         highlights: [
           "Prestigious MIT engineering institute pedigree",
           "Live software capstones mentored by tech leads",

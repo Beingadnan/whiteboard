@@ -1,469 +1,244 @@
-"use client";
-
-import { useEffect, useState, useMemo, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import StructuredData from "../components/StructuredData";
-import { courseImages } from "../../lib/courseImages";
-import { toast } from "react-toastify";
+import Link from "next/link";
 
-import { allCourses } from "../../lib/coursesData";
+import JsonLd from "../components/JsonLd";
+import EnquiryForm from "../components/islands/EnquiryForm";
+import FaqAccordion from "../components/islands/FaqAccordion";
+import CourseFilter from "../components/islands/CourseFilter";
+import { allCourses, degreePrograms } from "../../lib/coursesData";
+import {
+  breadcrumbSchema,
+  courseSchema,
+  faqSchema,
+  graph,
+  itemListSchema,
+  parseInr,
+  webPageSchema,
+} from "../../lib/schema";
 
-function CoursesContent() {
-  const searchParams = useSearchParams();
-  const [isVisible, setIsVisible] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedLevel, setSelectedLevel] = useState<string>("all");
-  const [searchQuery, setSearchQuery] = useState<string>("");
+const YEAR = new Date().getFullYear() + 1;
 
-  useEffect(() => {
-    const search = searchParams.get("search");
-    const category = searchParams.get("category");
-    const level = searchParams.get("level");
+export const metadata: Metadata = {
+  title: `Online Degree Courses ${YEAR} — MBA, MCA, BBA, BCA Fees & Syllabus`,
+  description:
+    "Compare UGC-DEB entitled online degrees — MBA, MCA, BBA, BCA, B.Com, M.Com, BA and MA — across six Indian universities. " +
+    "Published fees, curriculum, eligibility and EMI options. Free admission counselling.",
+  alternates: { canonical: "/courses" },
+  openGraph: {
+    type: "website",
+    url: "/courses",
+    title: `Online Degree Courses ${YEAR} — Compare Fees & Syllabus`,
+    description:
+      "UGC-DEB entitled online degrees across six universities, compared on published fees, curriculum and eligibility.",
+  },
+};
 
-    if (search !== null) {
-      setSearchQuery(search);
-    }
-    if (category !== null) {
-      setSelectedCategory(category);
-    }
-    if (level !== null) {
-      setSelectedLevel(level);
-    }
-  }, [searchParams]);
+const faqs = [
+  {
+    question: "Which online degree should I choose?",
+    answer:
+      "Match the degree to the role you want. An MBA suits management and leadership tracks; MCA and BCA suit software, cloud and data roles; B.Com and M.Com suit finance, accounting and audit; BA and MA suit civil services preparation, teaching and communications. Every programme listed here is UGC-DEB entitled, so the difference is subject fit rather than validity.",
+  },
+  {
+    question: "Is an online degree treated the same as a regular degree?",
+    answer:
+      "Yes, provided the university is UGC-DEB entitled for online or distance mode. Under UGC rules the degree carries the same status as an on-campus degree for government recruitment, higher study and private employment.",
+  },
+  {
+    question: "How long do these programmes take?",
+    answer:
+      "Undergraduate programmes (BBA, BCA, B.Com, BA) run three years across six semesters. Postgraduate programmes (MBA, MCA, M.Com, MA) run two years across four semesters.",
+  },
+  {
+    question: "What are the minimum eligibility requirements?",
+    answer:
+      "Undergraduate programmes require a 10+2 pass from a recognised board. Postgraduate programmes require a bachelor's degree, typically with at least 50% marks (45% for reserved categories). Some technical programmes expect mathematics at 10+2 level.",
+  },
+  {
+    question: "Can I pay the fee in installments?",
+    answer:
+      "Yes. Every university here offers semester-wise payment, and most offer 0% interest no-cost EMI. Paying the full fee upfront usually attracts a discount, which is shown on each university page.",
+  },
+];
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    course: "",
-    state: ""
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const categories = [
-    { id: "all", name: "All Programs", icon: "🎓" },
-    { id: "business", name: "Management (MBA / BBA)", icon: "💼" },
-    { id: "technology", name: "Computer & IT (MCA / BCA)", icon: "💻" },
-    { id: "commerce", name: "Commerce (M.Com / B.Com)", icon: "📊" },
-    { id: "arts", name: "Arts & Humanities (MA / BA)", icon: "📚" }
-  ];
-
-  const courses = allCourses;
-
-  const filteredCourses = useMemo(() => {
-    return courses.filter((course) => {
-      const matchesCategory = selectedCategory === "all" || course.category === selectedCategory;
-      const matchesLevel = selectedLevel === "all" || course.level === selectedLevel;
-
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return matchesCategory && matchesLevel;
-
-      const cleanQ = q.replace(/[\.\s]/g, "");
-      const cleanTitle = course.title.toLowerCase().replace(/[\.\s]/g, "");
-      const cleanShortTitle = course.shortTitle.toLowerCase().replace(/[\.\s]/g, "");
-
-      const escapedQ = q.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-      const wordBoundaryRegex = new RegExp(`(^|[^a-zA-Z0-9])${escapedQ}([^a-zA-Z0-9]|$)`, 'i');
-
-      const isKeywordMatch =
-        wordBoundaryRegex.test(course.title) ||
-        wordBoundaryRegex.test(course.shortTitle) ||
-        cleanTitle.includes(cleanQ) ||
-        cleanShortTitle.includes(cleanQ) ||
-        course.university.toLowerCase().includes(q) ||
-        course.description.toLowerCase().includes(q) ||
-        course.highlights.some(h => h.toLowerCase().includes(q));
-
-      return matchesCategory && matchesLevel && isKeywordMatch;
-    });
-  }, [courses, selectedCategory, selectedLevel, searchQuery]);
-
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      const res = await fetch("/api/submit-lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          source: "Course Catalog Directory"
-        })
-      });
-      const data = await res.json();
-      if (data.success) {
-        toast.success("🎉 Consultation booked! Our counselor will reach out shortly.", { icon: false });
-        setFormData({ name: "", email: "", phone: "", course: "", state: "" });
-      } else {
-        toast.error("❌ Something went wrong. Please try again.", { icon: false });
-      }
-    } catch {
-      toast.error("❌ Submission failed. Please try again.", { icon: false });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const coursesSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "UGC Approved Online Degree Programs - MBA, MCA, BBA, BCA, M.Com, B.Com",
-    "description": "Explore and compare top UGC-approved online degree programs from recognized universities with updated fee structures, syllabus, and 0% EMI.",
-    "itemListElement": courses.map((c, i) => ({
-      "@type": "ListItem",
-      "position": i + 1,
-      "item": {
-        "@type": "Course",
-        "name": c.title,
-        "description": c.description,
-        "provider": { "@type": "EducationalOrganization", "name": c.university },
-        "educationalLevel": c.level,
-        "timeRequired": c.duration
-      }
-    }))
-  };
+export default function CoursesPage() {
+  const jsonLd = graph(
+    webPageSchema({
+      name: `Online Degree Courses ${YEAR}`,
+      description:
+        "Compare UGC-DEB entitled online degree programmes across Indian universities by fee, curriculum and eligibility.",
+      path: "/courses",
+      type: "CollectionPage",
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Courses", path: "/courses" },
+    ]),
+    itemListSchema(
+      degreePrograms.map((d) => ({ name: d.title, url: `/courses/${d.slug}` })),
+      "Online degree programmes"
+    ),
+    ...degreePrograms.map((d) =>
+      courseSchema({
+        name: d.title,
+        description: d.description,
+        url: `/courses/${d.slug}`,
+        providerName: "SuccessMentorix",
+        educationalLevel: d.degreeType,
+        duration: d.duration,
+        image: d.image,
+      })
+    ),
+    faqSchema(faqs)
+  );
 
   return (
     <>
-      <StructuredData data={coursesSchema} />
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-[#0f4c75] selection:text-white">
-        {/* Header Hero Section */}
-        <section className="relative pt-28 pb-16 md:pt-32 md:pb-20 overflow-hidden bg-gradient-to-b from-blue-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border-b border-slate-200/80 dark:border-slate-800">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-r from-blue-400/10 via-indigo-400/10 to-rose-400/10 blur-3xl pointer-events-none -z-10"></div>
+      <JsonLd data={jsonLd} />
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className={`text-center max-w-3xl mx-auto transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/80 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm font-semibold text-[#0f4c75] dark:text-[#38bdf8] mb-4 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                UGC-DEB Approved Degree Programs (2026-2027)
-              </div>
+      <div className="bg-[color:var(--surface-page)] text-[color:var(--text-primary)]">
+        {/* ── Hero ─────────────────────────────────────────────── */}
+        <header className="border-b border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+            <nav aria-label="Breadcrumb" className="mb-6">
+              <ol className="flex items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
+                <li><Link href="/" className="hover:text-trust-600">Home</Link></li>
+                <li aria-hidden>/</li>
+                <li aria-current="page" className="text-[color:var(--text-secondary)]">Courses</li>
+              </ol>
+            </nav>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.2]">
-                Explore Verified Online &{" "}
-                <span className="bg-gradient-to-r from-[#0f4c75] via-[#1e7aa8] to-[#dc2626] bg-clip-text text-transparent">
-                  Distance Degrees
-                </span>
+            <div className="max-w-3xl">
+              <h1 className="text-display-sm font-extrabold tracking-tight leading-tight">
+                Online degree courses in India
               </h1>
-
-              <p className="mt-3.5 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-                Choose from over 50+ government-approved undergraduate and postgraduate courses. Compare semester fees, specializations, and career pathways.
+              <p className="mt-4 text-base sm:text-lg leading-relaxed text-[color:var(--text-secondary)]">
+                Eight UGC-DEB entitled degrees, offered across six universities. Start with
+                the degree, then compare which university offers it best — on published fee,
+                curriculum and accreditation.
               </p>
-
-              {/* Search Bar */}
-              <div className="mt-8 relative max-w-xl mx-auto">
-                <span className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </span>
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search courses by degree name, university, or subject (e.g. MBA, Data Science)..."
-                  className="w-full pl-11 pr-4 py-3.5 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-md focus:outline-none focus:ring-2 focus:ring-[#0f4c75] text-sm sm:text-base placeholder:text-slate-400"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery("")}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-xs font-semibold text-slate-400 hover:text-slate-600"
-                  >
-                    Clear
-                  </button>
-                )}
-              </div>
-
-              {/* Degree Level Filter Tabs */}
-              <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
-                {[
-                  { id: "all", label: "All Levels" },
-                  { id: "Postgraduate", label: "🎓 Master's / PG" },
-                  { id: "Undergraduate", label: "📘 Bachelor's / UG" }
-                ].map((lvl) => (
-                  <button
-                    key={lvl.id}
-                    onClick={() => setSelectedLevel(lvl.id)}
-                    className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                      selectedLevel === lvl.id
-                        ? "bg-[#0f4c75] text-white"
-                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200"
-                    }`}
-                  >
-                    {lvl.label}
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
-        </section>
+        </header>
 
-        {/* Categories Navigation Filter Bar */}
-        <section className="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        {/* ── Degree hubs ──────────────────────────────────────── */}
+        <section className="py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2 overflow-x-auto py-3 scrollbar-none">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
-                    selectedCategory === cat.id
-                      ? "bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white shadow-md shadow-blue-900/20"
-                      : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
-                  }`}
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Choose your degree
+            </h2>
+            <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
+              Each degree page compares every university offering it, with fees side by side.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {degreePrograms.map((d) => (
+                <article
+                  key={d.slug}
+                  className="flex flex-col rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 shadow-[var(--shadow-card)]"
                 >
-                  <span>{cat.icon}</span>
-                  <span>{cat.name}</span>
-                </button>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="px-2 py-0.5 rounded bg-trust-50 text-trust-800 text-[10px] font-bold">
+                      {d.categoryLabel}
+                    </span>
+                    <span className="text-[10px] font-semibold text-[color:var(--text-muted)]">
+                      {d.duration}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base font-bold leading-snug">
+                    <Link href={`/courses/${d.slug}`} className="hover:text-trust-700">
+                      {d.shortTitle}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[color:var(--text-secondary)] line-clamp-3">
+                    {d.description}
+                  </p>
+
+                  <dl className="mt-3 text-[11px] text-[color:var(--text-secondary)]">
+                    <div className="flex gap-1">
+                      <dt className="font-semibold text-[color:var(--text-primary)]">Universities:</dt>
+                      <dd>{d.universities.length}</dd>
+                    </div>
+                    <div className="flex gap-1">
+                      <dt className="font-semibold text-[color:var(--text-primary)]">Level:</dt>
+                      <dd>{d.degreeType}</dd>
+                    </div>
+                  </dl>
+
+                  <Link
+                    href={`/courses/${d.slug}`}
+                    className="mt-4 inline-block text-center w-full py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition"
+                  >
+                    Compare universities
+                  </Link>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Courses Listing Grid */}
-        <section className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                Available Degree Programs
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Showing {filteredCourses.length} {filteredCourses.length === 1 ? "program" : "programs"} with verified syllabus & UGC equivalence
-              </p>
-            </div>
-            <a
-              href="https://wa.me/919335512881?text=Hi%2C%20I%20need%20counseling%20regarding%20course%20admissions."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
-            >
-              <span>💬 Need help choosing? Chat with counselor</span>
-              <span>→</span>
-            </a>
+        {/* ── All offerings, filterable ────────────────────────── */}
+        <section className="py-12 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              All {allCourses.length} programmes
+            </h2>
+            <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
+              Every degree-and-university combination we handle admissions for.
+            </p>
+
+            {/*
+              The full list is rendered server-side below; the filter island only
+              toggles visibility, so crawlers see all programmes and their links
+              regardless of JavaScript.
+            */}
+            <CourseFilter
+              courses={allCourses.map((c) => ({
+                slug: c.slug,
+                title: c.title,
+                shortTitle: c.shortTitle,
+                category: c.category,
+                categoryLabel: c.categoryLabel,
+                level: c.level,
+                university: c.university,
+                universitySlug: c.universitySlug,
+                duration: c.duration,
+                fee: c.fee,
+                emi: c.emi,
+                tag: c.tag,
+              }))}
+            />
           </div>
-
-          {filteredCourses.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center border border-slate-200 dark:border-slate-800">
-              <div className="text-4xl mb-3">🔍</div>
-              <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200">No courses match your criteria</h3>
-              <p className="text-sm text-slate-500 mt-1">Try selecting a different category or clearing search filters.</p>
-              <button
-                onClick={() => { setSelectedCategory("all"); setSelectedLevel("all"); setSearchQuery(""); }}
-                className="mt-4 px-4 py-2 bg-[#0f4c75] text-white text-xs font-semibold rounded-lg"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {filteredCourses.map((course) => (
-                <div
-                  key={course.id}
-                  className="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
-                >
-                  {/* Image & Header */}
-                  <div>
-                    <div className="relative w-full h-44 sm:h-48 bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                      <Image
-                        src={course.image}
-                        alt={course.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent"></div>
-
-                      {/* Pill Badges on Top */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
-                        <span className="px-2.5 py-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-full text-[11px] font-bold text-[#0f4c75] dark:text-[#38bdf8] shadow-sm">
-                          {course.categoryLabel}
-                        </span>
-                        <span className="px-2.5 py-1 bg-amber-500 text-slate-950 font-bold text-[11px] rounded-full shadow-sm">
-                          {course.tag}
-                        </span>
-                      </div>
-
-                      {/* Bottom Banner Info */}
-                      <div className="absolute bottom-3 left-3 right-3 z-10 text-white">
-                        <div className="flex items-center gap-2 text-xs">
-                          <span className="text-amber-300 font-bold">★ {course.rating}</span>
-                          <span className="text-slate-300 text-[11px]">({course.reviewsCount})</span>
-                          <span className="text-slate-400">•</span>
-                          <span className="text-slate-200 font-medium text-[11px]">{course.duration}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="p-5 sm:p-6 space-y-3.5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                          {course.university}
-                        </span>
-                        <span className="text-slate-300 dark:text-slate-700">•</span>
-                        <span className="text-xs text-slate-500 font-medium">
-                          {course.level}
-                        </span>
-                      </div>
-
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#0f4c75] dark:group-hover:text-[#38bdf8] transition-colors leading-snug">
-                        <Link href={`/courses/${course.slug}`}>
-                          {course.title}
-                        </Link>
-                      </h3>
-
-                      <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                        {course.description}
-                      </p>
-
-                      {/* Highlights */}
-                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
-                        {course.highlights.map((h, hi) => (
-                          <div key={hi} className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
-                            <span className="text-emerald-500 font-bold">✓</span>
-                            <span className="line-clamp-1">{h}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Pricing and Action Footer */}
-                  <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                    <div className="flex items-center justify-between mb-3.5">
-                      <div>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">Total Program Fee</span>
-                        <span className="text-base font-bold text-slate-900 dark:text-white">
-                          {course.fee}
-                        </span>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">No-Cost EMI</span>
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                          Starts {course.emi}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <Link
-                        href={`/courses/${course.slug}`}
-                        className="w-full text-center px-3 py-2.5 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white text-xs font-semibold rounded-xl hover:shadow-md hover:opacity-95 transition-all"
-                      >
-                        Syllabus & Fees
-                      </Link>
-                      <a
-                        href={`https://wa.me/919335512881?text=Hi%2C%20I%20want%20to%20apply%20for%20${encodeURIComponent(course.title)}%20at%20${encodeURIComponent(course.university)}.`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full text-center px-3 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-1"
-                      >
-                        <span>WhatsApp</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </section>
 
-        {/* Career Support Banner & Lead Form */}
-        <section className="py-16 bg-gradient-to-br from-slate-900 via-[#0f4c75] to-[#1e7aa8] text-white relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-amber-300">
-                  Career Counseling Assistance
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-                  Need Personalized Course Recommendations?
+        {/* ── FAQ + enquiry ────────────────────────────────────── */}
+        <section className="py-12 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-7">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                  Choosing a course — common questions
                 </h2>
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
-                  Get in touch with an expert academic counselor to compare course curriculums, eligibility requirements, and placement statistics across all top online universities.
-                </p>
-                <div className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-slate-200">
-                  <span className="flex items-center gap-1.5">✓ 100% Free Consultation</span>
-                  <span className="flex items-center gap-1.5">✓ Zero Application Assistance Fee</span>
-                  <span className="flex items-center gap-1.5">✓ Loan & EMI Assistance</span>
+                <div className="mt-6">
+                  <FaqAccordion faqs={faqs} />
                 </div>
               </div>
-
-              <div className="lg:col-span-5 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-6 sm:p-8 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800">
-                <h3 className="text-lg font-bold mb-1 text-slate-900 dark:text-white">Get Instant Course Guidance</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">Leave your details and our counselor will call you.</p>
-
-                <form onSubmit={handleFormSubmit} className="space-y-3">
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Full Name *"
-                    required
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                  />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="Phone (+91) *"
-                      required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                    />
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="Email Address *"
-                      required
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                    />
-                  </div>
-                  <select
-                    name="course"
-                    value={formData.course}
-                    onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                    required
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                  >
-                    <option value="">Select Interested Course *</option>
-                    <option value="Online MBA">Online MBA</option>
-                    <option value="Online MCA">Online MCA</option>
-                    <option value="Online BBA">Online BBA</option>
-                    <option value="Online BCA">Online BCA</option>
-                    <option value="Online B.Com / M.Com">Commerce (B.Com / M.Com)</option>
-                    <option value="Online BA / MA">Arts (BA / MA)</option>
-                  </select>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-lg hover:opacity-95 transition-all disabled:opacity-50"
-                  >
-                    {isSubmitting ? "Submitting..." : "Get Free Expert Guidance"}
-                  </button>
-                </form>
+              <div className="lg:col-span-5">
+                <EnquiryForm
+                  source="Courses listing page"
+                  heading="Which degree fits your goal?"
+                  subheading="Tell us where you want to be in three years. Free, no obligation."
+                  submitLabel="Get a recommendation"
+                  courseOptions={degreePrograms.map((d) => d.shortTitle)}
+                  withMessage
+                />
               </div>
             </div>
           </div>
         </section>
       </div>
     </>
-  );
-}
-
-export default function Courses() {
-  return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-slate-500">Loading courses...</div>}>
-      <CoursesContent />
-    </Suspense>
   );
 }

@@ -1,936 +1,685 @@
-"use client";
-
-import { useEffect, useState, useMemo, useRef } from "react";
-import { useParams } from "next/navigation";
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { toast } from "react-toastify";
-import StructuredData from "../../components/StructuredData";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+
+import JsonLd from "../../components/JsonLd";
+import EnquiryForm from "../../components/islands/EnquiryForm";
+import FaqAccordion from "../../components/islands/FaqAccordion";
+import SectionNav from "../../components/islands/SectionNav";
 import {
-  getDegreeProgramBySlug,
+  allCourses,
+  degreePrograms,
   getCourseBySlugOrId,
-  DegreeProgram,
-  CourseDetailItem
+  getDegreeProgramBySlug,
+  type CourseDetailItem,
+  type DegreeProgram,
 } from "../../../lib/coursesData";
+import { getUniversityBySlug } from "../../../lib/universitiesData";
+import { SITE_NAME, whatsappLink } from "../../../lib/site";
+import {
+  breadcrumbSchema,
+  courseSchema,
+  faqSchema,
+  graph,
+  howToSchema,
+  itemListSchema,
+  parseInr,
+  webPageSchema,
+} from "../../../lib/schema";
 
-export default function CourseDetailPage() {
-  const params = useParams();
-  const idParam = (params?.id as string) || "";
+type Params = { id: string };
 
-  const [isVisible, setIsVisible] = useState(false);
-  const [activeTab, setActiveTab] = useState<"overview" | "universities" | "curriculum" | "fees" | "eligibility">("overview");
-  const [openFAQ, setOpenFAQ] = useState<number | null>(null);
+const YEAR = new Date().getFullYear() + 1;
 
-  // Check if param matches a Degree Program (e.g., /courses/mba-online, /courses/bca-online)
-  const degreeProgram = useMemo(() => getDegreeProgramBySlug(idParam), [idParam]);
+/**
+ * Prerender both shapes this route serves:
+ *   - degree hubs      /courses/mba-online
+ *   - single offerings /courses/online-mba-uttaranchal-university
+ * Aliases are deliberately excluded — they redirect to the canonical slug.
+ */
+export function generateStaticParams(): Params[] {
+  return [
+    ...degreePrograms.map((d) => ({ id: d.slug })),
+    ...allCourses.map((c) => ({ id: c.slug })),
+  ];
+}
 
-  // Check if param matches an individual university course (e.g., /courses/mba-amity-university)
-  const individualCourse = useMemo(() => getCourseBySlugOrId(idParam), [idParam]);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const degree = getDegreeProgramBySlug(id);
+  const course = getCourseBySlugOrId(id);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    university: "",
-    course: "",
-    message: ""
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  const hasInitialized = useRef<string | null>(null);
-  useEffect(() => {
-    if (degreeProgram && hasInitialized.current !== idParam) {
-      setFormData((prev) => ({
-        ...prev,
-        course: degreeProgram.shortTitle,
-        university: degreeProgram.universities[0]?.university || ""
-      }));
-      hasInitialized.current = idParam;
-    } else if (individualCourse && hasInitialized.current !== idParam) {
-      setFormData((prev) => ({
-        ...prev,
-        course: individualCourse.title,
-        university: individualCourse.university
-      }));
-      hasInitialized.current = idParam;
-    }
-  }, [idParam, degreeProgram, individualCourse]);
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    const sourceContext = degreeProgram
-      ? `Degree Program Page - ${degreeProgram.shortTitle}`
-      : individualCourse
-      ? `Course Page - ${individualCourse.title}`
-      : "Course Page";
-
-    try {
-      const response = await fetch("/api/submit-lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          source: sourceContext
-        })
-      });
-
-      const data = await response.json();
-      if (data.success) {
-        toast.success("🎉 Consultation booked! Our academic counselor will contact you shortly.", {
-          icon: false
-        });
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          university: degreeProgram?.universities[0]?.university || individualCourse?.university || "",
-          course: degreeProgram?.shortTitle || individualCourse?.title || "",
-          message: ""
-        });
-      } else {
-        toast.error("❌ Something went wrong. Please try again.", { icon: false });
-      }
-    } catch {
-      toast.error("❌ Submission failed. Please try again.", { icon: false });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  // -------------------------------------------------------------
-  // VIEW 1: DEGREE PROGRAM HUB (e.g. /courses/mba-online, /courses/bca-online)
-  // -------------------------------------------------------------
-  if (degreeProgram) {
-    const degreeSchema = {
-      "@context": "https://schema.org",
-      "@type": "Course",
-      name: degreeProgram.title,
-      description: degreeProgram.description,
-      provider: {
-        "@type": "EducationalOrganization",
-        name: "SuccessMentorix",
-        sameAs: "https://successmentorix.com"
+  if (degree) {
+    const title = `${degree.shortTitle} ${YEAR} — Fees, Syllabus & Best Universities`;
+    const description =
+      `Compare ${degree.shortTitle} across ${degree.universities.length} UGC-DEB entitled universities. ` +
+      `${degree.duration}, published fees, semester-wise syllabus and eligibility. Free counselling.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/courses/${degree.slug}` },
+      openGraph: {
+        type: "article",
+        url: `/courses/${degree.slug}`,
+        title,
+        description,
+        images: [{ url: degree.image, width: 1200, height: 630, alt: degree.shortTitle }],
       },
-      educationalLevel: degreeProgram.degreeType,
-      timeRequired: degreeProgram.duration,
-      hasCourseInstance: degreeProgram.universities.map((uni) => ({
-        "@type": "CourseInstance",
-        courseMode: "Online",
-        instructor: {
-          "@type": "CollegeOrUniversity",
-          name: uni.university
-        }
-      }))
+      twitter: { card: "summary_large_image", title, description, images: [degree.image] },
     };
-
-    return (
-      <>
-        <StructuredData data={degreeSchema} />
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-[#0f4c75] selection:text-white">
-          {/* Hero Section */}
-          <section className="relative pt-28 pb-14 md:pt-32 md:pb-16 overflow-hidden bg-gradient-to-b from-blue-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border-b border-slate-200/80 dark:border-slate-800">
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-[#0f4c75]/10 to-[#dc2626]/10 blur-3xl pointer-events-none -z-10"></div>
-
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                {/* Left Info Column */}
-                <div
-                  className={`lg:col-span-8 space-y-4 transition-all duration-700 ${
-                    isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-                  }`}
-                >
-                  {/* Breadcrumb & Pills */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link
-                      href="/courses"
-                      className="text-xs font-semibold text-[#0f4c75] dark:text-[#38bdf8] hover:underline"
-                    >
-                      ← All Courses
-                    </Link>
-                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[11px] font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                      {degreeProgram.categoryLabel}
-                    </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
-                      ✓ UGC-DEB & AICTE Approved
-                    </span>
-                  </div>
-
-                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white leading-tight">
-                    {degreeProgram.title}
-                  </h1>
-
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                    {degreeProgram.fullDescription}
-                  </p>
-
-                  {/* Highlights Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                      <div className="text-base font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                        {degreeProgram.duration}
-                      </div>
-                      <div className="text-[11px] text-slate-500">Duration</div>
-                    </div>
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                      <div className="text-base font-bold text-slate-900 dark:text-white">
-                        {degreeProgram.universities.length} Universities
-                      </div>
-                      <div className="text-[11px] text-slate-500">Offering Options</div>
-                    </div>
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                      <div className="text-base font-bold text-[#dc2626] dark:text-rose-400">
-                        {degreeProgram.averageSalary}
-                      </div>
-                      <div className="text-[11px] text-slate-500">Avg Package</div>
-                    </div>
-                    <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                      <div className="text-base font-bold text-emerald-600 dark:text-emerald-400">
-                        0% EMI
-                      </div>
-                      <div className="text-[11px] text-slate-500">Installments Available</div>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap gap-3 pt-3">
-                    <button
-                      onClick={() => {
-                        const el = document.getElementById("degree-universities-list");
-                        el?.scrollIntoView({ behavior: "smooth" });
-                      }}
-                      className="px-6 py-3 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white font-semibold rounded-xl text-xs sm:text-sm shadow-md hover:opacity-95 transition-all"
-                    >
-                      Compare All {degreeProgram.universities.length} Universities ↓
-                    </button>
-                    <a
-                      href={`https://wa.me/919335512881?text=Hi%2C%20I%20want%20to%20know%20more%20about%20${encodeURIComponent(
-                        degreeProgram.title
-                      )}%20admissions%2C%20fees%2C%20and%20university%20options.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl text-xs sm:text-sm shadow-md hover:bg-emerald-700 transition-all flex items-center gap-2"
-                    >
-                      <span>💬 Chat with Counselor on WhatsApp</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Right Quick Consultation Form */}
-                <div
-                  id="degree-lead-form"
-                  className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 shadow-xl border border-slate-200 dark:border-slate-800"
-                >
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 rounded-lg text-amber-800 dark:text-amber-300 text-[11px] font-bold mb-2">
-                    <span>⚡ Free Admission Guidance</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-                    Get {degreeProgram.shortTitle} Fee Comparison
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                    Compare syllabus, scholarship discounts, and semester fee installment schedules.
-                  </p>
-
-                  <form onSubmit={handleSubmit} className="space-y-3">
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                      placeholder="Full Name *"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                    />
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                      placeholder="Email Address *"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                    />
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                      placeholder="Phone (+91) *"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                    />
-                    <select
-                      name="university"
-                      value={formData.university}
-                      onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                    >
-                      <option value="">Select Preferred University</option>
-                      {degreeProgram.universities.map((u, i) => (
-                        <option key={i} value={u.university}>
-                          {u.university}
-                        </option>
-                      ))}
-                    </select>
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-3 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-md hover:opacity-95 transition-all disabled:opacity-50"
-                    >
-                      {isSubmitting ? "Submitting..." : "Get Free Expert Guidance"}
-                    </button>
-                  </form>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION: ALL OFFERING UNIVERSITIES (The Core User Request) */}
-          <section
-            id="degree-universities-list"
-            className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-          >
-            <div className="mb-10 text-center max-w-3xl mx-auto">
-              <span className="text-xs font-bold text-[#0f4c75] dark:text-[#38bdf8] uppercase tracking-wider">
-                Compare All Partner Institutions
-              </span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">
-                Universities Offering {degreeProgram.shortTitle} (2026-2027)
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
-                All {degreeProgram.universities.length} universities are recognized by UGC-DEB with equal degree validity. Compare fees, semester installments, and specializations.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {degreeProgram.universities.map((uni, idx) => (
-                <div
-                  key={idx}
-                  className="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
-                >
-                  {/* Image & Header */}
-                  <div>
-                    <div className="relative w-full h-44 sm:h-48 bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                        style={{
-                          backgroundImage: `url(${uni.image})`,
-                          backgroundSize: "cover",
-                          backgroundPosition: "center"
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent"></div>
-
-                      {/* Top Badges */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 z-10">
-                        <span className="px-2.5 py-1 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-full text-[11px] font-bold text-[#0f4c75] dark:text-[#38bdf8] shadow-sm">
-                          {uni.naacGrade}
-                        </span>
-                        <span className="px-2.5 py-1 bg-emerald-500 text-slate-950 font-bold text-[11px] rounded-full shadow-sm">
-                          ✓ UGC-DEB Approved
-                        </span>
-                      </div>
-
-                      {/* Bottom Info in Image */}
-                      <div className="absolute bottom-3 left-3 right-3 z-10 text-white">
-                        <div className="flex items-center gap-2 text-xs">
-                          <span className="text-amber-300 font-bold">★ {uni.rating}</span>
-                          <span className="text-slate-300 text-[11px]">({uni.reviewsCount} reviews)</span>
-                          <span className="text-slate-400">•</span>
-                          <span className="text-slate-200 font-medium text-[11px]">{uni.duration}</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="p-5 sm:p-6 space-y-3.5">
-                      <div>
-                        <div className="text-xs font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                          {uni.university}
-                        </div>
-                        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-1 group-hover:text-[#0f4c75] dark:group-hover:text-[#38bdf8] transition-colors leading-snug">
-                          <Link href={`/courses/${uni.courseSlug}`}>
-                            {uni.courseTitle}
-                          </Link>
-                        </h3>
-                      </div>
-
-                      {/* Approvals pills */}
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {uni.approvals.map((app, ai) => (
-                          <span
-                            key={ai}
-                            className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-medium border border-slate-200/50 dark:border-slate-700/50"
-                          >
-                            {app}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Highlights */}
-                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
-                        {uni.highlights.slice(0, 3).map((hl, hli) => (
-                          <div
-                            key={hli}
-                            className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300"
-                          >
-                            <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                            <span className="line-clamp-1">{hl}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Pricing and Action Footer */}
-                  <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                    <div className="flex items-center justify-between mb-3.5">
-                      <div>
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">
-                          Semester Fee
-                        </span>
-                        <span className="text-base font-bold text-slate-900 dark:text-white">
-                          {uni.semesterFee}
-                        </span>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 block font-medium">
-                          No-Cost EMI
-                        </span>
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                          Starts {uni.emiStarts}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <Link
-                        href={`/courses/${uni.courseSlug}`}
-                        className="w-full text-center px-3 py-2.5 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white text-xs font-semibold rounded-xl hover:shadow-md hover:opacity-95 transition-all"
-                      >
-                        Syllabus & Details
-                      </Link>
-                      <a
-                        href={`https://wa.me/919335512881?text=Hi%2C%20I%20want%20to%20apply%20for%20${encodeURIComponent(
-                          uni.courseTitle
-                        )}%20at%20${encodeURIComponent(uni.university)}.`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full text-center px-3 py-2.5 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-1"
-                      >
-                        <span>WhatsApp</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Program Curriculum and Specializations */}
-          <section className="py-14 sm:py-16 bg-white dark:bg-slate-900 border-y border-slate-200/80 dark:border-slate-800">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                {/* Left: Curriculum structure */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div>
-                    <span className="text-xs font-bold text-[#0f4c75] dark:text-[#38bdf8] uppercase tracking-wider">
-                      Academic Roadmap
-                    </span>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
-                      {degreeProgram.shortTitle} Curriculum & Subjects
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                      Designed to meet modern industry demands with live case studies and digital capstone projects.
-                    </p>
-                  </div>
-
-                  <div className="space-y-3">
-                    {degreeProgram.curriculumSemesters.map((sem, sIdx) => (
-                      <div
-                        key={sIdx}
-                        className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70"
-                      >
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-2">
-                          {sem.semester}
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {sem.subjects.map((sub, subIdx) => (
-                            <div
-                              key={subIdx}
-                              className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300"
-                            >
-                              <span className="text-[#0f4c75] dark:text-[#38bdf8] font-bold">•</span>
-                              <span>{sub}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right: Career Roles & Specializations */}
-                <div className="lg:col-span-5 space-y-6">
-                  <div className="p-6 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/50 dark:from-slate-800/80 dark:to-slate-900/80 border border-blue-200/60 dark:border-slate-700">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
-                      Top In-Demand Specializations
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {degreeProgram.specializations.map((spec, si) => (
-                        <span
-                          key={si}
-                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-sm border border-slate-200/70 dark:border-slate-700"
-                        >
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3">
-                      Career Pathways & Target Roles
-                    </h3>
-                    <div className="space-y-2">
-                      {degreeProgram.careerRoles.map((role, ri) => (
-                        <div
-                          key={ri}
-                          className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
-                        >
-                          <span className="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-[10px]">
-                            ✓
-                          </span>
-                          <span>{role}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Admission Roadmap Section */}
-          <section className="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="text-xs font-bold text-[#0f4c75] dark:text-[#38bdf8] uppercase tracking-wider">
-                Simple Admission Process
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
-                How to Enroll in 4 Easy Steps
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                {
-                  step: "01",
-                  title: "Free Counseling",
-                  desc: "Connect with our certified academic advisors to evaluate university choices and fees."
-                },
-                {
-                  step: "02",
-                  title: "Document Upload",
-                  desc: "Submit your academic marksheets and government ID proofs digitally."
-                },
-                {
-                  step: "03",
-                  title: "Fee Payment & EMI",
-                  desc: "Pay semester installment or choose 0% interest No-Cost EMI via banking partners."
-                },
-                {
-                  step: "04",
-                  title: "LMS Access",
-                  desc: "Receive university registration number, student ID, and full access to learning portal."
-                }
-              ].map((st, i) => (
-                <div
-                  key={i}
-                  className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
-                >
-                  <div className="text-2xl font-black text-[#0f4c75] dark:text-[#38bdf8] mb-2">
-                    {st.step}
-                  </div>
-                  <h4 className="text-base font-bold text-slate-900 dark:text-white mb-1">{st.title}</h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{st.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* FAQs Accordion */}
-          <section className="py-14 sm:py-16 bg-slate-100/60 dark:bg-slate-900/60 border-t border-slate-200/80 dark:border-slate-800">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6">
-              <div className="text-center mb-10">
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                  Frequently Asked Questions
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  Everything you need to know about {degreeProgram.shortTitle} admissions
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                {degreeProgram.faqs.map((faq, index) => (
-                  <div
-                    key={index}
-                    className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm"
-                  >
-                    <button
-                      onClick={() => setOpenFAQ(openFAQ === index ? null : index)}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
-                    >
-                      <span className="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 pr-4">
-                        {faq.question}
-                      </span>
-                      <span
-                        className={`text-lg font-bold text-[#0f4c75] dark:text-[#38bdf8] transition-transform duration-200 ${
-                          openFAQ === index ? "rotate-180" : ""
-                        }`}
-                      >
-                        ▾
-                      </span>
-                    </button>
-                    {openFAQ === index && (
-                      <div className="px-5 pb-4 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-100 dark:border-slate-800">
-                        {faq.answer}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        </div>
-      </>
-    );
   }
 
-  // -------------------------------------------------------------
-  // VIEW 2: INDIVIDUAL UNIVERSITY COURSE DETAIL (e.g. /courses/online-mba-uttaranchal-university)
-  // -------------------------------------------------------------
-  if (individualCourse) {
-    const course = individualCourse;
-    return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-[#0f4c75] selection:text-white">
-        {/* Course Hero Banner */}
-        <section className="relative pt-28 pb-14 md:pt-32 md:pb-16 overflow-hidden bg-gradient-to-b from-blue-50/60 via-white to-slate-50 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950 border-b border-slate-200/80 dark:border-slate-800">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-[#0f4c75]/10 to-[#dc2626]/10 blur-3xl pointer-events-none -z-10"></div>
+  if (course) {
+    const title = `${course.title} — Fees ${course.fee}, Syllabus & Admission`;
+    const description =
+      `${course.title}: ${course.duration}, total fee ${course.fee}, EMI from ${course.emi}. ` +
+      `${course.level} programme at ${course.university}. Eligibility, curriculum and admission process.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/courses/${course.slug}` },
+      openGraph: {
+        type: "article",
+        url: `/courses/${course.slug}`,
+        title,
+        description,
+        images: [{ url: course.image, width: 1200, height: 630, alt: course.title }],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [course.image] },
+    };
+  }
 
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Content */}
-              <div
-                className={`lg:col-span-8 space-y-4 transition-all duration-700 ${
-                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-                }`}
-              >
-                {/* Badges */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    href={`/courses/${course.degreeSlug || "mba-online"}`}
-                    className="text-xs font-semibold text-[#0f4c75] dark:text-[#38bdf8] hover:underline"
-                  >
-                    ← Back to {course.shortTitle}
-                  </Link>
-                  <span className="text-slate-300 dark:text-slate-700">•</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[11px] font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                    {course.categoryLabel}
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
-                    ✓ UGC-DEB Approved
-                  </span>
+  return { title: "Course not found" };
+}
+
+export default async function CoursePage({ params }: { params: Promise<Params> }) {
+  const { id } = await params;
+  const degree = getDegreeProgramBySlug(id);
+  const course = getCourseBySlugOrId(id);
+
+  if (!degree && !course) notFound();
+
+  // Aliases and numeric ids are alternate spellings — send them to the canonical URL.
+  if (degree && id !== degree.slug) permanentRedirect(`/courses/${degree.slug}`);
+  if (!degree && course && id !== course.slug) permanentRedirect(`/courses/${course.slug}`);
+
+  return degree ? <DegreeHub degree={degree} /> : <SingleCourse course={course!} />;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   View 1 — degree hub: one degree, every university offering it
+   ══════════════════════════════════════════════════════════════ */
+function DegreeHub({ degree }: { degree: DegreeProgram }) {
+  const sections = [
+    { id: "universities", label: "Universities & fees" },
+    { id: "curriculum", label: "Syllabus" },
+    { id: "careers", label: "Careers" },
+    { id: "eligibility", label: "Eligibility" },
+    { id: "faqs", label: "FAQs" },
+  ];
+
+  const jsonLd = graph(
+    webPageSchema({
+      name: `${degree.shortTitle} — fees, syllabus and universities`,
+      description: degree.description,
+      path: `/courses/${degree.slug}`,
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Courses", path: "/courses" },
+      { name: degree.shortTitle, path: `/courses/${degree.slug}` },
+    ]),
+    courseSchema({
+      name: degree.title,
+      description: degree.fullDescription,
+      url: `/courses/${degree.slug}`,
+      providerName: SITE_NAME,
+      educationalLevel: degree.degreeType,
+      duration: degree.duration,
+      image: degree.image,
+    }),
+    itemListSchema(
+      degree.universities.map((u) => ({
+        name: `${degree.shortTitle} at ${u.university}`,
+        url: `/universities/${u.universitySlug}`,
+      })),
+      `Universities offering ${degree.shortTitle}`
+    ),
+    faqSchema(degree.faqs)
+  );
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <article className="bg-[color:var(--surface-page)] text-[color:var(--text-primary)]">
+        <header className="border-b border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+            <Breadcrumb items={[
+              { name: "Home", href: "/" },
+              { name: "Courses", href: "/courses" },
+              { name: degree.shortTitle },
+            ]} />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-7 xl:col-span-8">
+                <div className="flex flex-wrap gap-2 mb-5">
+                  <Badge tone="verify">UGC-DEB entitled</Badge>
+                  <Badge>{degree.categoryLabel}</Badge>
+                  <Badge>{degree.duration}</Badge>
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
-                  {course.title}
+                <h1 className="text-display-sm font-extrabold tracking-tight leading-tight">
+                  {degree.title}
                 </h1>
-
-                <div className="flex items-center gap-3 text-sm">
-                  <span className="font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                    Offered by {course.university}
-                  </span>
-                  <span className="text-slate-300 dark:text-slate-700">•</span>
-                  <span className="text-amber-500 font-bold">
-                    ★ {course.rating} ({course.reviewsCount} reviews)
-                  </span>
-                </div>
-
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                  {course.description}
+                <p className="mt-3 text-sm text-[color:var(--text-secondary)]">{degree.tagline}</p>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[color:var(--text-secondary)]">
+                  {degree.fullDescription}
                 </p>
 
-                {/* Meta Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div className="text-base font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                      {course.duration}
-                    </div>
-                    <div className="text-[11px] text-slate-500">Duration</div>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div className="text-base font-bold text-slate-900 dark:text-white">
-                      {course.level}
-                    </div>
-                    <div className="text-[11px] text-slate-500">Program Level</div>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div className="text-base font-bold text-[#dc2626] dark:text-rose-400">
-                      100% Online
-                    </div>
-                    <div className="text-[11px] text-slate-500">Study Mode</div>
-                  </div>
-                  <div className="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                    <div className="text-base font-bold text-emerald-600 dark:text-emerald-400">
-                      {course.fee}
-                    </div>
-                    <div className="text-[11px] text-slate-500">Total Program Fee</div>
-                  </div>
-                </div>
+                <dl className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <Stat k="Duration" v={degree.duration} />
+                  <Stat k="Level" v={degree.degreeType} />
+                  <Stat k="Universities" v={String(degree.universities.length)} />
+                  <Stat k="Mode" v="100% Online" />
+                </dl>
 
-                {/* Action Buttons */}
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <button
-                    onClick={() => {
-                      const el = document.getElementById("course-lead-form");
-                      el?.scrollIntoView({ behavior: "smooth" });
-                    }}
-                    className="px-6 py-3 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white font-semibold rounded-xl text-xs sm:text-sm shadow-md hover:opacity-95 transition-all"
-                  >
-                    Apply & Talk to Counselor
-                  </button>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                    Get free counselling
+                  </a>
                   <a
-                    href={`https://wa.me/919335512881?text=Hi%2C%20I%20want%20to%20know%20the%20complete%20syllabus%20and%20fee%20structure%20for%20${encodeURIComponent(
-                      course.title
-                    )}%20at%20${encodeURIComponent(course.university)}.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl text-xs sm:text-sm shadow-md hover:bg-emerald-700 transition-all flex items-center gap-2"
+                    href={whatsappLink(`Hi, I'd like details about the ${degree.shortTitle} programme.`)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
                   >
-                    <span>💬 Enquire on WhatsApp</span>
+                    Ask on WhatsApp
                   </a>
                 </div>
               </div>
 
-              {/* Right Course Form Box */}
-              <div
-                id="course-lead-form"
-                className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 shadow-xl border border-slate-200 dark:border-slate-800"
-              >
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
-                  Download Brochure & Syllabus
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
-                  Get full syllabus, fee installment breakdown, and admission guidance for {course.university}.
-                </p>
-
-                <form onSubmit={handleSubmit} className="space-y-3">
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    placeholder="Full Name *"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                  />
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    placeholder="Email Address *"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                  />
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    required
-                    placeholder="Phone (+91) *"
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0f4c75]"
-                  />
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full py-3 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white font-semibold text-xs sm:text-sm rounded-xl shadow-md hover:opacity-95 transition-all disabled:opacity-50"
-                  >
-                    {isSubmitting ? "Submitting..." : "Get Free Course Brochure"}
-                  </button>
-                </form>
+              <div id="enquire" className="lg:col-span-5 xl:col-span-4 scroll-mt-24">
+                <EnquiryForm
+                  source={`Degree hub — ${degree.shortTitle}`}
+                  course={degree.shortTitle}
+                  heading={`Enquire about ${degree.shortTitle}`}
+                  subheading="Compare fees across universities. Free, no obligation."
+                  submitLabel="Request a callback"
+                />
               </div>
+            </div>
+          </div>
+        </header>
+
+        <SectionNav sections={sections} />
+
+        {/* Universities offering this degree */}
+        <section id="universities" className="scroll-mt-20 py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Universities offering {degree.shortTitle}
+            </h2>
+            <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
+              Published fees, compared side by side.
+            </p>
+
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-[color:var(--border-subtle)]">
+              <table className="w-full text-left text-sm border-collapse">
+                <caption className="sr-only">{degree.shortTitle} fees by university</caption>
+                <thead className="bg-[color:var(--surface-sunken)]">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">University</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">NAAC</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">Total fee</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">Semester fee</th>
+                    <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">EMI from</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {degree.universities.map((u) => (
+                    <tr key={u.universitySlug} className="border-t border-[color:var(--border-subtle)]">
+                      <th scope="row" className="px-4 py-3 text-left font-semibold">
+                        <Link href={`/universities/${u.universitySlug}`} className="text-trust-700 hover:text-trust-800 hover:underline">
+                          {u.university}
+                        </Link>
+                      </th>
+                      <td className="px-4 py-3 whitespace-nowrap">
+                        <span className="px-2 py-0.5 rounded bg-verify-50 text-verify-800 border border-verify-200 text-[11px] font-bold">
+                          {u.naacGrade}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 whitespace-nowrap font-semibold">{u.totalFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-[color:var(--text-secondary)]">{u.semesterFee}</td>
+                      <td className="px-4 py-3 whitespace-nowrap text-verify-700 font-semibold">{u.emiStarts}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {degree.universities.map((u) => {
+                // Link to the individual course page only when it genuinely exists.
+                const real = allCourses.find((c) => c.slug === u.courseSlug);
+                const uni = getUniversityBySlug(u.universitySlug);
+                return (
+                  <article key={u.universitySlug} className="flex flex-col rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-5 shadow-[var(--shadow-card)]">
+                    <h3 className="text-base font-bold leading-snug">
+                      <Link href={`/universities/${u.universitySlug}`} className="hover:text-trust-700">
+                        {u.university}
+                      </Link>
+                    </h3>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {u.approvals.slice(0, 4).map((a) => (
+                        <span key={a} className="px-2 py-0.5 rounded bg-verify-50 text-verify-800 border border-verify-200 text-[10px] font-bold">
+                          {a}
+                        </span>
+                      ))}
+                    </div>
+                    <ul className="mt-3 space-y-1 list-none p-0 m-0">
+                      {u.highlights.slice(0, 3).map((h) => (
+                        <li key={h} className="flex gap-2 text-[11px] text-[color:var(--text-secondary)]">
+                          <span aria-hidden className="text-verify-600 shrink-0">✓</span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-4 mt-4 border-t border-[color:var(--border-subtle)] flex items-end justify-between gap-3">
+                      <div>
+                        <div className="text-[10px] uppercase tracking-wide text-[color:var(--text-muted)]">Total fee</div>
+                        <div className="text-sm font-bold">{u.totalFee}</div>
+                      </div>
+                      <Link
+                        href={real ? `/courses/${real.slug}` : `/universities/${u.universitySlug}`}
+                        className="px-3.5 py-2 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-xs font-semibold transition whitespace-nowrap"
+                      >
+                        {real ? "Syllabus" : `View ${uni?.shortName ?? "university"}`}
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* Course Details Sections */}
-        <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-8 space-y-8">
-              {/* Overview */}
-              <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
-                  About {course.title}
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        {/* Curriculum */}
+        <section id="curriculum" className="scroll-mt-20 py-14 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              {degree.shortTitle} syllabus
+            </h2>
+            <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
+              Semester-by-semester structure. Exact subjects vary slightly by university.
+            </p>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {degree.curriculumSemesters.map((sem) => (
+                <div key={sem.semester} className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5">
+                  <h3 className="text-sm font-bold text-trust-700">{sem.semester}</h3>
+                  <ul className="mt-3 space-y-1.5 list-none p-0 m-0">
+                    {sem.subjects.map((s) => (
+                      <li key={s} className="flex gap-2 text-xs text-[color:var(--text-secondary)]">
+                        <span aria-hidden className="text-[color:var(--text-muted)] shrink-0">•</span>
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            {degree.specializations.length > 0 && (
+              <div className="mt-10">
+                <h3 className="text-lg font-bold">Specialisations</h3>
+                <ul className="mt-4 flex flex-wrap gap-2 list-none p-0 m-0">
+                  {degree.specializations.map((s) => (
+                    <li key={s} className="px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] text-xs font-semibold">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Careers */}
+        <section id="careers" className="scroll-mt-20 py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              Careers after {degree.shortTitle}
+            </h2>
+            <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
+              Typical roles this degree prepares you for. Reported salary range: {degree.averageSalary}.
+            </p>
+            <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0 m-0">
+              {degree.careerRoles.map((r) => (
+                <li key={r} className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-4 text-sm font-semibold">
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Eligibility */}
+        <section id="eligibility" className="scroll-mt-20 py-14 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Who can apply</h2>
+            <p className="mt-4 text-base leading-relaxed text-[color:var(--text-secondary)]">
+              {degree.eligibility}
+            </p>
+          </div>
+        </section>
+
+        {/* FAQs */}
+        <section id="faqs" className="scroll-mt-20 py-14 sm:py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+              {degree.shortTitle} — frequently asked questions
+            </h2>
+            <div className="mt-8">
+              <FaqAccordion faqs={degree.faqs} />
+            </div>
+          </div>
+        </section>
+      </article>
+    </>
+  );
+}
+
+/* ══════════════════════════════════════════════════════════════
+   View 2 — a single university's offering of a degree
+   ══════════════════════════════════════════════════════════════ */
+function SingleCourse({ course }: { course: CourseDetailItem }) {
+  const uni = getUniversityBySlug(course.universitySlug);
+  const degree = getDegreeProgramBySlug(course.degreeSlug);
+
+  const sections = [
+    { id: "overview", label: "Overview" },
+    { id: "curriculum", label: "Syllabus" },
+    { id: "fees", label: "Fees & EMI" },
+    { id: "eligibility", label: "Eligibility" },
+    ...(degree?.faqs.length ? [{ id: "faqs", label: "FAQs" }] : []),
+  ];
+
+  const jsonLd = graph(
+    webPageSchema({
+      name: course.title,
+      description: course.description,
+      path: `/courses/${course.slug}`,
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Courses", path: "/courses" },
+      ...(degree ? [{ name: degree.shortTitle, path: `/courses/${degree.slug}` }] : []),
+      { name: course.shortTitle, path: `/courses/${course.slug}` },
+    ]),
+    courseSchema({
+      name: course.title,
+      description: course.fullDescription,
+      url: `/courses/${course.slug}`,
+      providerName: course.university,
+      providerUrl: `/universities/${course.universitySlug}`,
+      educationalLevel: course.level,
+      duration: course.duration,
+      image: course.image,
+      feeInr: parseInr(course.fee),
+    }),
+    uni?.admissionProcess
+      ? howToSchema({
+          name: `How to apply for ${course.title}`,
+          description: `Admission steps for ${course.title}.`,
+          steps: uni.admissionProcess,
+        })
+      : null,
+    degree?.faqs.length ? faqSchema(degree.faqs) : null
+  );
+
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <article className="bg-[color:var(--surface-page)] text-[color:var(--text-primary)]">
+        <header className="border-b border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+            <Breadcrumb items={[
+              { name: "Home", href: "/" },
+              { name: "Courses", href: "/courses" },
+              ...(degree ? [{ name: degree.shortTitle, href: `/courses/${degree.slug}` }] : []),
+              { name: course.shortTitle },
+            ]} />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-7 xl:col-span-8">
+                <div className="flex flex-wrap gap-2 mb-5">
+                  <Badge tone="verify">UGC-DEB entitled</Badge>
+                  <Badge>{course.tag}</Badge>
+                  <Badge>{course.duration}</Badge>
+                </div>
+
+                <h1 className="text-display-sm font-extrabold tracking-tight leading-tight">
+                  {course.title}
+                </h1>
+                <p className="mt-3 text-sm text-[color:var(--text-secondary)]">
+                  Offered by{" "}
+                  <Link href={`/universities/${course.universitySlug}`} className="text-trust-700 hover:underline font-semibold">
+                    {course.university}
+                  </Link>
+                </p>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-[color:var(--text-secondary)]">
                   {course.fullDescription}
                 </p>
 
-                <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
-                    Program Key Highlights
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {course.highlights.map((h, hi) => (
-                      <div
-                        key={hi}
-                        className="flex items-center gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
-                      >
-                        <span className="text-emerald-500 font-bold">✓</span>
-                        <span>{h}</span>
-                      </div>
-                    ))}
-                  </div>
+                <dl className="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <Stat k="Total fee" v={course.fee} />
+                  <Stat k="EMI from" v={course.emi} />
+                  <Stat k="Duration" v={course.duration} />
+                  <Stat k="Level" v={course.level} />
+                </dl>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href="#enquire" className="px-5 py-3 rounded-xl bg-trust-700 hover:bg-trust-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
+                    Apply with free guidance
+                  </a>
+                  <a
+                    href={whatsappLink(`Hi, I'm interested in ${course.title}.`)}
+                    target="_blank" rel="noopener noreferrer"
+                    className="px-5 py-3 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-sm font-semibold hover:border-trust-500 transition"
+                  >
+                    Ask on WhatsApp
+                  </a>
                 </div>
               </div>
 
-              {/* Curriculum Breakdown */}
-              <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
-                  Syllabus & Semester Structure
-                </h3>
-                <div className="space-y-4">
-                  {course.programStructure.map((sem, si) => (
-                    <div
-                      key={si}
-                      className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70"
-                    >
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-2">
-                        {sem.semester}
-                      </h4>
-                      <div className="space-y-1.5">
-                        {sem.subjects.map((sub, sbi) => (
-                          <div
-                            key={sbi}
-                            className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300"
-                          >
-                            <span>{sub.name}</span>
-                            {sub.credits && (
-                              <span className="text-slate-400 text-[11px] font-medium">
-                                {sub.credits} Credits
-                              </span>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Fee & EMI Breakdown */}
-              <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
-                  Fee Structure & Installment Plans
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500">Semester Fee</div>
-                    <div className="text-base font-bold text-slate-900 dark:text-white">
-                      {course.feeStructure.semesterFee.prime}
-                    </div>
-                  </div>
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500">Total Program Fee</div>
-                    <div className="text-base font-bold text-[#0f4c75] dark:text-[#38bdf8]">
-                      {course.feeStructure.fullFee.prime}
-                    </div>
-                  </div>
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200/80 dark:border-slate-700">
-                    <div className="text-[11px] text-slate-500">0% Interest EMI</div>
-                    <div className="text-base font-bold text-emerald-600 dark:text-emerald-400">
-                      Starts {course.emi}
-                    </div>
-                  </div>
-                </div>
-                {course.feeStructure.note && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 italic">
-                    Note: {course.feeStructure.note}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Right Sticky Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
-              <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2">
-                  Eligibility Criteria
-                </h4>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {course.eligibility}
-                </p>
-              </div>
-
-              <div className="p-6 bg-gradient-to-br from-[#0f4c75] to-[#1e7aa8] text-white rounded-2xl shadow-lg space-y-3">
-                <h4 className="text-base font-bold">Need Help with Admission?</h4>
-                <p className="text-xs text-slate-200 leading-relaxed">
-                  Speak directly with an authorized counselor for {course.university}. 100% Free guidance.
-                </p>
-                <a
-                  href={`https://wa.me/919335512881?text=Hi%2C%20I%20need%20admission%20guidance%20for%20${encodeURIComponent(
-                    course.title
-                  )}.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full text-center py-2.5 bg-white text-[#0f4c75] font-bold text-xs rounded-xl shadow hover:bg-slate-50 transition-all"
-                >
-                  Chat with Counselor
-                </a>
+              <div id="enquire" className="lg:col-span-5 xl:col-span-4 scroll-mt-24">
+                <EnquiryForm
+                  source={`Course page — ${course.title}`}
+                  university={course.university}
+                  course={course.title}
+                  heading="Admission enquiry"
+                  subheading={`Fees, documents and the current intake for ${course.shortTitle}.`}
+                  submitLabel="Request a callback"
+                />
               </div>
             </div>
           </div>
-        </section>
-      </div>
-    );
-  }
+        </header>
 
-  // -------------------------------------------------------------
-  // VIEW 3: NOT FOUND
-  // -------------------------------------------------------------
+        <SectionNav sections={sections} />
+
+        <section id="overview" className="scroll-mt-20 py-14 sm:py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-7">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Programme highlights</h2>
+              <ul className="mt-6 space-y-3 list-none p-0 m-0">
+                {course.highlights.map((h) => (
+                  <li key={h} className="flex items-start gap-3 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] p-4">
+                    <span aria-hidden className="mt-0.5 shrink-0 w-6 h-6 rounded-full bg-verify-600 text-white grid place-items-center text-xs font-bold">✓</span>
+                    <span className="text-sm leading-relaxed text-[color:var(--text-secondary)]">{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-5">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Career roles</h2>
+              <ul className="mt-6 flex flex-wrap gap-2 list-none p-0 m-0">
+                {course.careerRoles.map((r) => (
+                  <li key={r} className="px-3.5 py-2 rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] text-xs font-semibold">
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="curriculum" className="scroll-mt-20 py-14 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Syllabus</h2>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+              {course.programStructure.map((sem) => (
+                <div key={sem.semester} className="rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-5">
+                  <h3 className="text-sm font-bold text-trust-700">{sem.semester}</h3>
+                  <ul className="mt-3 space-y-1.5 list-none p-0 m-0">
+                    {sem.subjects.map((s) => (
+                      <li key={s.name} className="flex justify-between gap-3 text-xs text-[color:var(--text-secondary)]">
+                        <span>{s.name}</span>
+                        {s.credits ? <span className="shrink-0 text-[color:var(--text-muted)]">{s.credits} cr</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="fees" className="scroll-mt-20 py-14 sm:py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Fees &amp; payment options</h2>
+            <div className="mt-6 overflow-x-auto rounded-2xl border border-[color:var(--border-subtle)]">
+              <table className="w-full text-left text-sm border-collapse">
+                <caption className="sr-only">{course.title} fee structure</caption>
+                <tbody>
+                  <FeeRow k="Admission fee" v={course.feeStructure.admissionFee} />
+                  <FeeRow k="Full programme fee" v={course.feeStructure.fullFee.prime} />
+                  {course.feeStructure.annualFee?.prime && (
+                    <FeeRow k="Annual" v={course.feeStructure.annualFee.prime} />
+                  )}
+                  <FeeRow k="Per semester" v={course.feeStructure.semesterFee.prime} />
+                  <FeeRow k="Number of semesters" v={String(course.feeStructure.semesters)} />
+                  <FeeRow k="EMI from" v={course.emi} />
+                </tbody>
+              </table>
+            </div>
+            {course.feeStructure.note && (
+              <p className="mt-3 text-xs text-[color:var(--text-muted)]">{course.feeStructure.note}</p>
+            )}
+          </div>
+        </section>
+
+        <section id="eligibility" className="scroll-mt-20 py-14 sm:py-16 bg-[color:var(--surface-raised)] border-y border-[color:var(--border-subtle)]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Eligibility</h2>
+            <p className="mt-4 text-base leading-relaxed text-[color:var(--text-secondary)]">
+              {course.eligibility}
+            </p>
+
+            {uni?.admissionProcess && (
+              <>
+                <h3 className="mt-10 text-lg font-bold">Admission process</h3>
+                <ol className="mt-4 space-y-3 list-none p-0 m-0">
+                  {uni.admissionProcess.map((step, i) => (
+                    <li key={step} className="flex gap-3 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-page)] p-4">
+                      <span aria-hidden className="shrink-0 text-lg font-black text-trust-600">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-sm leading-relaxed text-[color:var(--text-secondary)]">
+                        {step.replace(/^step\s*\d+\s*[:.-]\s*/i, "")}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+          </div>
+        </section>
+
+        {degree?.faqs.length ? (
+          <section id="faqs" className="scroll-mt-20 py-14 sm:py-16">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Frequently asked questions</h2>
+              <div className="mt-8">
+                <FaqAccordion faqs={degree.faqs} />
+              </div>
+              <p className="mt-8 text-sm text-[color:var(--text-secondary)]">
+                Comparing options?{" "}
+                <Link href={`/courses/${degree.slug}`} className="text-trust-700 font-semibold hover:underline">
+                  See every university offering {degree.shortTitle}
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
+        ) : null}
+      </article>
+    </>
+  );
+}
+
+/* ── small shared pieces ─────────────────────────────────────── */
+
+function Breadcrumb({ items }: { items: { name: string; href?: string }[] }) {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-6">
-      <div className="text-center max-w-md bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700">
-        <div className="text-4xl mb-4">📚</div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Course Not Found</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-          The degree or course you are looking for might have been moved or updated.
-        </p>
-        <Link
-          href="/courses"
-          className="inline-block px-6 py-3 bg-gradient-to-r from-[#0f4c75] to-[#dc2626] text-white font-semibold rounded-xl text-sm shadow-md"
-        >
-          Browse All Courses
-        </Link>
-      </div>
+    <nav aria-label="Breadcrumb" className="mb-6">
+      <ol className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--text-muted)] list-none m-0 p-0">
+        {items.map((it, i) => (
+          <li key={it.name} className="flex items-center gap-2">
+            {it.href ? (
+              <Link href={it.href} className="hover:text-trust-600">{it.name}</Link>
+            ) : (
+              <span aria-current="page" className="text-[color:var(--text-secondary)]">{it.name}</span>
+            )}
+            {i < items.length - 1 && <span aria-hidden>/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function Badge({ children, tone }: { children: React.ReactNode; tone?: "verify" }) {
+  return (
+    <span
+      className={
+        tone === "verify"
+          ? "px-2.5 py-1 rounded-full bg-verify-50 text-verify-800 border border-verify-200 text-[11px] font-bold"
+          : "px-2.5 py-1 rounded-full bg-[color:var(--surface-sunken)] border border-[color:var(--border-subtle)] text-[11px] font-semibold text-[color:var(--text-secondary)]"
+      }
+    >
+      {children}
+    </span>
+  );
+}
+
+function Stat({ k, v }: { k: string; v: string }) {
+  return (
+    <div className="rounded-xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-3">
+      <dt className="text-[11px] uppercase tracking-wide text-[color:var(--text-muted)]">{k}</dt>
+      <dd className="mt-0.5 text-sm font-bold">{v}</dd>
     </div>
+  );
+}
+
+function FeeRow({ k, v }: { k: string; v: string }) {
+  return (
+    <tr className="border-t border-[color:var(--border-subtle)] first:border-t-0">
+      <th scope="row" className="px-4 py-3 text-left font-semibold">{k}</th>
+      <td className="px-4 py-3 text-right font-bold">{v}</td>
+    </tr>
   );
 }
