@@ -1401,3 +1401,38 @@ body {
     max-width: 300px;
   }
 }
+/* Footer discovery blocks — comparison and city links.
+   These two routes families appear in no navigation menu, so the footer is
+   their only internal discovery path. Chips keep ~18 extra links compact. */
+.footer-edukyu-extra {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+  margin-top: 24px;
+}
+
+.footer-edukyu-chip-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-edukyu-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-edukyu-chip:hover {
+  border-color: #3b73b4;
+  color: #17356b;
+}

@@ -7,8 +7,8 @@ import { universities } from "../../lib/universitiesData";
 import { SITE_NAME, org, unverifiedMarketingClaims } from "../../lib/site";
 import {
   breadcrumbSchema,
-  graph,
-  organizationSchema,
+  siteGraph,
+
   webPageSchema,
 } from "../../lib/schema";
 
@@ -78,8 +78,7 @@ const functions = [
 ];
 
 export default function AboutPage() {
-  const jsonLd = graph(
-    organizationSchema(),
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `About ${SITE_NAME}`,
       description:

@@ -289,3 +289,28 @@ export function graph(...nodes: (Json | null | undefined)[]): Json {
     "@graph": nodes.filter(Boolean) as Json[],
   };
 }
+
+/**
+ * Every page's graph, with the publishing identity attached.
+ *
+ * `webPageSchema` and friends reference the organisation and website by @id
+ * (`isPartOf`, `about`, `publisher`). Those references only resolve if the
+ * nodes they point at are actually present in the document — otherwise each
+ * page declares two dangling identifiers and a consuming engine cannot
+ * traverse from the page to the entity that publishes it.
+ *
+ * Previously only 6 of 14 routes emitted Organization and only the homepage
+ * emitted WebSite, so most pages shipped unresolvable @id references. Use this
+ * instead of `graph()` for any indexable page: it prepends both identity nodes
+ * exactly once, and de-duplicates if a caller also passes its own copy.
+ */
+export function siteGraph(...nodes: (Json | null | undefined)[]): Json {
+  const present = nodes.filter(Boolean) as Json[];
+  const hasId = (id: string) => present.some((n) => n["@id"] === id);
+
+  return graph(
+    hasId(ORG_ID) ? null : organizationSchema(),
+    hasId(WEBSITE_ID) ? null : websiteSchema(),
+    ...present
+  );
+}

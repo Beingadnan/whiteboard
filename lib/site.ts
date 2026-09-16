@@ -54,6 +54,18 @@ export function whatsappLink(message?: string): string {
 }
 
 /**
+ * "+919335512881" -> "+91 93355 12881" for display.
+ *
+ * The digits stay in one place (`org.phones`) and the presentation is derived,
+ * so a corrected number can never end up formatted one way in the footer and
+ * another way on the contact page.
+ */
+export function formatPhone(e164: string): string {
+  const m = /^\+91(\d{5})(\d{5})$/.exec(e164);
+  return m ? `+91 ${m[1]} ${m[2]}` : e164;
+}
+
+/**
  * Claims shown in the UI as marketing copy but NOT eligible for structured
  * data. Kept here so it is obvious to future maintainers why they are excluded.
  */

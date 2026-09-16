@@ -15,7 +15,8 @@ import {
   breadcrumbSchema,
   collegeSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   howToSchema,
   itemListSchema,
   webPageSchema,
@@ -89,7 +90,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
     { id: "faqs", label: "FAQs" },
   ];
 
-  const jsonLd = graph(
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `${u.name} — Fees, Courses & Admission`,
       description: u.description,

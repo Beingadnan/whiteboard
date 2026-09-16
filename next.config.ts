@@ -1,6 +1,42 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Removes the `X-Powered-By: Next.js` response header, which advertises the
+  // framework and version to anyone fingerprinting the stack for known CVEs.
+  poweredByHeader: false,
+
+  /**
+   * Baseline security headers.
+   *
+   * No Content-Security-Policy yet: this site inlines JSON-LD and uses styled
+   * third-party toasts, so a policy strict enough to be worth having needs a
+   * nonce pipeline. Adding a permissive one here would be security theatre.
+   * The headers below are the ones that are unambiguously safe to set.
+   */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          {
+            // 2 years, subdomains included — matches the preload-list criteria.
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          // Stop browsers MIME-sniffing a response into something executable.
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Send the full referrer within the site, origin-only cross-site.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+          },
+        ],
+      },
+    ];
+  },
+
   images: {
     qualities: [75, 100],
     remotePatterns: [

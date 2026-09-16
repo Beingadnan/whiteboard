@@ -1,9 +1,32 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+
 import WhatsAppIcon from "./WhatsAppIcon";
+import FooterWelcomePopup from "./FooterWelcomePopup";
+import {
+  PRIMARY_PHONE,
+  SITE_NAME,
+  SITE_TAGLINE,
+  formatPhone,
+  org,
+  targetCities,
+  whatsappLink,
+} from "../../lib/site";
+import { comparisonPairs } from "../../lib/comparisons";
+
+/**
+ * Site footer — a server component.
+ *
+ * It was previously "use client" purely to drive a sessionStorage welcome
+ * popup, which meant the NAP block and every link below only existed after
+ * hydration. AI crawlers largely don't execute JavaScript, so the site's
+ * contact details and a third of its internal link graph were invisible to
+ * them. The popup now lives in its own island (FooterWelcomePopup).
+ *
+ * Contact details are read from lib/site.ts rather than hardcoded. The previous
+ * version carried three separate copies of one WhatsApp number plus the address
+ * and email as literals, so correcting a number meant finding every copy.
+ */
 
 // Link straight at the canonical /universities/[slug] pages. The flat
 // /<name>-online URLs now 301 here, so linking to them would waste a hop.
@@ -15,7 +38,6 @@ const FOOTER_UNIVERSITIES = [
   { name: "MIT University", href: "/universities/mit-university" },
   { name: "Mangalayatan University", href: "/universities/mangalayatan-university" },
 ];
-
 
 const FOOTER_COURSES = [
   { name: "MBA", href: "/courses/mba-online" },
@@ -31,6 +53,7 @@ const FOOTER_COURSES = [
 const FOOTER_QUICK_LINKS = [
   { name: "About Us", href: "/about" },
   { name: "Partner with Us", href: "/collaborate" },
+  { name: "Career Counselling", href: "/career-counselling" },
   { name: "Courses", href: "/courses" },
   { name: "Universities", href: "/universities" },
   { name: "Contact Us", href: "/contact" },
@@ -41,19 +64,11 @@ const FOOTER_QUICK_LINKS = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const [showWelcomePopup, setShowWelcomePopup] = useState(false);
 
-  useEffect(() => {
-    const closed = sessionStorage.getItem("footer-welcome-closed");
-    if (!closed) setShowWelcomePopup(true);
-  }, []);
-
-  const closePopup = () => {
-    setShowWelcomePopup(false);
-    if (typeof sessionStorage !== "undefined") {
-      sessionStorage.setItem("footer-welcome-closed", "true");
-    }
-  };
+  // The comparison and city routes appear in no navigation menu. Without these
+  // two blocks they are orphans — 25 indexable pages reachable only from the
+  // sitemap, which passes no internal link equity.
+  const footerComparisons = comparisonPairs.slice(0, 8);
 
   return (
     <footer className="footer-edukyu">
@@ -64,7 +79,7 @@ export default function Footer() {
             <Link href="/" className="footer-edukyu-logo footer-edukyu-logo-img-wrap">
               <Image
                 src="/SMLogo.png"
-                alt="SuccessMentorix"
+                alt={SITE_NAME}
                 width={440}
                 height={140}
                 className="footer-edukyu-logo-img"
@@ -73,74 +88,53 @@ export default function Footer() {
               />
             </Link>
             <p className="footer-edukyu-desc">
-              SuccessMentorix – Your Path to Extraordinary Success.
+              {SITE_NAME} – {SITE_TAGLINE}
             </p>
             <h3 className="footer-edukyu-heading">Contact Us</h3>
             <ul className="footer-edukyu-contact-list">
               <li className="footer-edukyu-contact-address">
                 <span className="footer-edukyu-contact-icon" aria-hidden>📍</span>
                 <span className="footer-edukyu-address-text">
-                  12/279 Gandhi Nagar, Shukla Ganj, Unnao
+                  {org.address.street}, {org.address.locality}
                 </span>
               </li>
-              <li>
-                <a
-                  href="https://wa.me/919335512881"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-edukyu-wa-link"
-                  aria-label="WhatsApp +91 93355 12881"
-                >
-                  <WhatsAppIcon className="w-5 h-5 flex-shrink-0" />
-                  <span>+91 93355 12881</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/918112592546"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-edukyu-wa-link"
-                  aria-label="WhatsApp +91 81125 92546"
-                >
-                  <WhatsAppIcon className="w-5 h-5 flex-shrink-0" />
-                  <span>+91 81125 92546</span>
-                </a>
-              </li>
+              {org.whatsapp.map((number) => (
+                <li key={number}>
+                  <a
+                    href={`https://wa.me/${number}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-edukyu-wa-link"
+                    aria-label={`WhatsApp ${formatPhone(`+${number}`)}`}
+                  >
+                    <WhatsAppIcon className="w-5 h-5 flex-shrink-0" />
+                    <span>{formatPhone(`+${number}`)}</span>
+                  </a>
+                </li>
+              ))}
               <li>
                 <span className="footer-edukyu-contact-icon" aria-hidden>✉️</span>
-                <a
-                  href="mailto:info@successmentorix.com"
-                  className="footer-edukyu-link"
-                >
-                  info@successmentorix.com
+                <a href={`mailto:${org.email}`} className="footer-edukyu-link">
+                  {org.email}
                 </a>
               </li>
             </ul>
             <h3 className="footer-edukyu-heading">Follow us on</h3>
             <div className="footer-edukyu-social">
-              <a
-                href="https://wa.me/919335512881"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-edukyu-social-btn"
-                aria-label="WhatsApp primary number"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                </svg>
-              </a>
-              <a
-                href="https://wa.me/918112592546"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-edukyu-social-btn"
-                aria-label="WhatsApp second number"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                </svg>
-              </a>
+              {org.whatsapp.map((number) => (
+                <a
+                  key={number}
+                  href={`https://wa.me/${number}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-edukyu-social-btn"
+                  aria-label={`WhatsApp ${formatPhone(`+${number}`)}`}
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+                  </svg>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -187,13 +181,40 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+        </div>
 
+        {/* Compare universities — sole discovery path for /compare/* */}
+        <div className="footer-edukyu-extra">
+          <h3 className="footer-edukyu-heading">Compare universities</h3>
+          <ul className="footer-edukyu-chip-list">
+            {footerComparisons.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/compare/${p.slug}`} className="footer-edukyu-chip">
+                  {p.a.shortName} vs {p.b.shortName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Cities — sole discovery path for /online-degrees/* */}
+        <div className="footer-edukyu-extra">
+          <h3 className="footer-edukyu-heading">Online degrees by city</h3>
+          <ul className="footer-edukyu-chip-list">
+            {targetCities.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/online-degrees/${c.slug}`} className="footer-edukyu-chip">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Bottom bar */}
         <div className="footer-edukyu-bottom">
           <p className="footer-edukyu-copy">
-            © {currentYear} SuccessMentorix. All rights reserved.
+            © {currentYear} {SITE_NAME}. All rights reserved.
           </p>
         </div>
       </div>
@@ -201,7 +222,7 @@ export default function Footer() {
       {/* Floating action buttons */}
       <div className="footer-edukyu-fab-wrap">
         <a
-          href="tel:+919335512881"
+          href={`tel:${PRIMARY_PHONE}`}
           className="footer-edukyu-fab footer-edukyu-fab-phone"
           aria-label="Call us"
         >
@@ -210,7 +231,7 @@ export default function Footer() {
           </svg>
         </a>
         <a
-          href="https://wa.me/919335512881"
+          href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
           className="footer-edukyu-fab footer-edukyu-fab-chat"
@@ -222,21 +243,7 @@ export default function Footer() {
         </a>
       </div>
 
-      {/* Welcome popup */}
-      {showWelcomePopup && (
-        <div className="footer-edukyu-popup" role="dialog" aria-label="Welcome message">
-          <button
-            type="button"
-            onClick={closePopup}
-            className="footer-edukyu-popup-close"
-            aria-label="Close"
-          >
-            ×
-          </button>
-          <p className="footer-edukyu-popup-title">SuccessMentorix</p>
-          <p className="footer-edukyu-popup-text">SuccessMentorix – Your Path to Extraordinary Success.</p>
-        </div>
-      )}
+      <FooterWelcomePopup />
     </footer>
   );
 }

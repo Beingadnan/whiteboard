@@ -104,7 +104,11 @@ export default function ScrollLeadPopup() {
         body: JSON.stringify({
           name: formData.name,
           phone: formData.phone,
-          email: formData.email || "popup-user@mentorix.com",
+          // Email is optional on this popup. Send an empty string rather than a
+          // synthetic address: the old placeholder used a domain we don't own,
+          // so every email-less lead landed in the sheet looking like a real
+          // contact at mentorix.com and was impossible to filter out.
+          email: formData.email || "",
           course: formData.course,
           university: formData.university,
           source: "Auto 3-Min Lead Popup"

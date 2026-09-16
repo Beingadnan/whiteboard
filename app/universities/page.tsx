@@ -11,7 +11,8 @@ import {
   breadcrumbSchema,
   collegeSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   itemListSchema,
   webPageSchema,
 } from "../../lib/schema";
@@ -72,7 +73,7 @@ const accreditationGlossary = [
 ];
 
 export default function UniversitiesPage() {
-  const jsonLd = graph(
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `Top Online Universities in India ${YEAR}`,
       description:

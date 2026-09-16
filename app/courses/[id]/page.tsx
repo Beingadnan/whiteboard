@@ -15,15 +15,16 @@ import {
 } from "../../../lib/coursesData";
 import { everyCourse, getAnyCourseBySlugOrId } from "../../../lib/derivedCourses";
 import { getUniversityBySlug } from "../../../lib/universitiesData";
+import { offeringFaqs } from "../../../lib/offeringFaqs";
 import { SITE_NAME, whatsappLink } from "../../../lib/site";
 import {
   breadcrumbSchema,
   courseSchema,
   faqSchema,
-  graph,
   howToSchema,
   itemListSchema,
   parseInr,
+  siteGraph,
   webPageSchema,
 } from "../../../lib/schema";
 
@@ -122,7 +123,7 @@ function DegreeHub({ degree }: { degree: DegreeProgram }) {
     { id: "faqs", label: "FAQs" },
   ];
 
-  const jsonLd = graph(
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `${degree.shortTitle} — fees, syllabus and universities`,
       description: degree.description,
@@ -398,15 +399,21 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
   const uni = getUniversityBySlug(course.universitySlug);
   const degree = getDegreeProgramBySlug(course.degreeSlug);
 
+  // FAQs specific to THIS university's offering, built from its own published
+  // fee, EMI, duration and accreditations. Previously this page rendered the
+  // parent degree's generic FAQs, so all ~25 offering pages answered an
+  // identical question set and emitted it as duplicate FAQPage schema.
+  const faqs = offeringFaqs(course, uni);
+
   const sections = [
     { id: "overview", label: "Overview" },
     { id: "curriculum", label: "Syllabus" },
     { id: "fees", label: "Fees & EMI" },
     { id: "eligibility", label: "Eligibility" },
-    ...(degree?.faqs.length ? [{ id: "faqs", label: "FAQs" }] : []),
+    ...(faqs.length ? [{ id: "faqs", label: "FAQs" }] : []),
   ];
 
-  const jsonLd = graph(
+  const jsonLd = siteGraph(
     webPageSchema({
       name: course.title,
       description: course.description,
@@ -436,7 +443,7 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
           steps: uni.admissionProcess,
         })
       : null,
-    degree?.faqs.length ? faqSchema(degree.faqs) : null
+    faqSchema(faqs)
   );
 
   return (
@@ -608,20 +615,26 @@ function SingleCourse({ course }: { course: CourseDetailItem }) {
           </div>
         </section>
 
-        {degree?.faqs.length ? (
+        {faqs.length ? (
           <section id="faqs" className="scroll-mt-20 py-14 sm:py-16">
             <div className="max-w-4xl mx-auto px-4 sm:px-6">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Frequently asked questions</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                {course.title} — frequently asked questions
+              </h2>
               <div className="mt-8">
-                <FaqAccordion faqs={degree.faqs} />
+                {/* Same array drives the FAQPage schema above, so the markup can
+                    never describe questions the page doesn't actually show. */}
+                <FaqAccordion faqs={faqs} />
               </div>
-              <p className="mt-8 text-sm text-[color:var(--text-secondary)]">
-                Comparing options?{" "}
-                <Link href={`/courses/${degree.slug}`} className="text-brand-700 font-semibold hover:underline">
-                  See every university offering {degree.shortTitle}
-                </Link>
-                .
-              </p>
+              {degree ? (
+                <p className="mt-8 text-sm text-[color:var(--text-secondary)]">
+                  Comparing options?{" "}
+                  <Link href={`/courses/${degree.slug}`} className="text-brand-700 font-semibold hover:underline">
+                    See every university offering {degree.shortTitle}
+                  </Link>
+                  .
+                </p>
+              ) : null}
             </div>
           </section>
         ) : null}

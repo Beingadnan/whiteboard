@@ -16,7 +16,8 @@ import {
   breadcrumbSchema,
   collegeSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   itemListSchema,
   webPageSchema,
 } from "../../../lib/schema";
@@ -117,7 +118,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
     },
   ];
 
-  const jsonLd = graph(
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `${a.name} vs ${b.name}`,
       description: `Side-by-side comparison of ${a.name} and ${b.name} on fees, accreditation and programmes.`,

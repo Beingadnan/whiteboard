@@ -12,7 +12,8 @@ import {
   breadcrumbSchema,
   courseSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   itemListSchema,
   parseInr,
   webPageSchema,
@@ -64,7 +65,7 @@ const faqs = [
 ];
 
 export default function CoursesPage() {
-  const jsonLd = graph(
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `Online Degree Courses ${YEAR}`,
       description:

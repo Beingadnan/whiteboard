@@ -10,9 +10,9 @@ import { businessHours, whatsappLink } from "../../lib/site";
 import {
   breadcrumbSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   howToSchema,
-  organizationSchema,
   webPageSchema,
 } from "../../lib/schema";
 
@@ -91,8 +91,7 @@ const faqs = [
 ];
 
 export default function CareerCounsellingPage() {
-  const jsonLd = graph(
-    organizationSchema(),
+  const jsonLd = siteGraph(
     webPageSchema({
       name: "Free career counselling for online degrees",
       description:

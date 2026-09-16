@@ -11,9 +11,9 @@ import { getCityBySlug, targetCities, whatsappLink } from "../../../lib/site";
 import {
   breadcrumbSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   itemListSchema,
-  organizationSchema,
   webPageSchema,
 } from "../../../lib/schema";
 
@@ -101,8 +101,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
     },
   ];
 
-  const jsonLd = graph(
-    organizationSchema(),
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `Online degrees in ${c.name}`,
       description: `UGC-DEB entitled online degree programmes available to students in ${c.name}, ${c.region}.`,

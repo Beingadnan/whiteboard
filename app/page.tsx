@@ -11,11 +11,10 @@ import { SITE_NAME, unverifiedMarketingClaims, whatsappLink } from "../lib/site"
 import {
   breadcrumbSchema,
   faqSchema,
-  graph,
+  siteGraph,
+
   itemListSchema,
-  organizationSchema,
   webPageSchema,
-  websiteSchema,
 } from "../lib/schema";
 
 const YEAR = new Date().getFullYear() + 1;
@@ -99,9 +98,7 @@ export default function HomePage() {
         parseInt(b.startingFee.replace(/[^\d]/g, ""), 10)
     )[0];
 
-  const jsonLd = graph(
-    organizationSchema(),
-    websiteSchema(),
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `Online degree admissions ${YEAR}`,
       description:

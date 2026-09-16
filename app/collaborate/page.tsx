@@ -9,8 +9,8 @@ import { SITE_NAME, whatsappLink } from "../../lib/site";
 import {
   breadcrumbSchema,
   faqSchema,
-  graph,
-  organizationSchema,
+  siteGraph,
+
   webPageSchema,
 } from "../../lib/schema";
 
@@ -99,8 +99,7 @@ const faqs = [
 ];
 
 export default function CollaboratePage() {
-  const jsonLd = graph(
-    organizationSchema(),
+  const jsonLd = siteGraph(
     webPageSchema({
       name: `Partner with ${SITE_NAME}`,
       description:
