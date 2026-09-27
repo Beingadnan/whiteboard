@@ -21,10 +21,10 @@ import {
   itemListSchema,
   webPageSchema,
 } from "../../../lib/schema";
+import { ADMISSION_YEAR as YEAR, listJoin, pageDescription, pageTitle, searchName } from "../../../lib/seo";
 
 type Params = { pair: string };
 
-const YEAR = new Date().getFullYear() + 1;
 
 export function generateStaticParams(): Params[] {
   return comparisonPairs.map((p) => ({ pair: p.slug }));
@@ -39,17 +39,30 @@ export async function generateMetadata({
   const c = getComparisonBySlug(pair);
   if (!c) return { title: "Comparison not found" };
 
-  const title = `${c.a.shortName} vs ${c.b.shortName} ${YEAR} — Fees, NAAC Grade & Programmes Compared`;
-  const description =
-    `${c.a.name} or ${c.b.name}? Compare published fees (from ${c.a.startingFee} vs ${c.b.startingFee}), ` +
-    `NAAC grades (${c.a.naacGrade} vs ${c.b.naacGrade}), accreditations and the ${c.sharedPrograms.length} ` +
-    `programmes both offer. Free admission counselling.`;
+  const A = searchName(c.a.slug, c.a.shortName);
+  const B = searchName(c.b.slug, c.b.shortName);
+  const shared = c.sharedPrograms.map((n) =>
+    n.replace(/^(online|distance)\s+/i, "").replace(/\s*\(.*\)$/, "")
+  );
+  const title = pageTitle(
+    `${A} vs ${B} Online ${YEAR}: Fees & NAAC Compared`,
+    `${A} vs ${B} Online ${YEAR}: Fees Compared`,
+    `${c.a.shortName} vs ${c.b.shortName} Online ${YEAR}: Fees & NAAC Compared`
+  );
+  const feeA = c.a.startingFee.replace("/Sem", "/sem");
+  const feeB = c.b.startingFee.replace("/Sem", "/sem");
+  const lead = `${A} vs ${B} online ${YEAR}: fees from ${feeA} vs ${feeB}, ${c.a.naacGrade} vs ${c.b.naacGrade}`;
+  const description = pageDescription(
+    ...shared.map((_, i) => `${lead}, and ${listJoin(shared.slice(0, shared.length - i))} compared side by side.`),
+    ...shared.map((_, i) => `${lead}, and ${listJoin(shared.slice(0, shared.length - i))} compared.`),
+    `${lead}, ${shared.length} shared programmes compared.`
+  );
 
   return {
     title,
     description,
     alternates: { canonical: `/compare/${c.slug}` },
-    openGraph: { type: "article", url: `/compare/${c.slug}`, title, description },
+    openGraph: { type: "article", url: `/compare/${c.slug}`, title: title.absolute, description },
   };
 }
 

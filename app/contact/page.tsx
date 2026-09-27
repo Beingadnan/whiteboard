@@ -4,27 +4,34 @@ import Link from "next/link";
 import JsonLd from "../components/JsonLd";
 import EnquiryForm from "../components/islands/EnquiryForm";
 import FaqAccordion from "../components/islands/FaqAccordion";
-import { businessHours, org, whatsappLink } from "../../lib/site";
+import {
+  businessHours,
+  formatPhone,
+  mapEmbedUrl,
+  mapLink,
+  org,
+  whatsappLink,
+} from "../../lib/site";
 import {
   breadcrumbSchema,
   faqSchema,
   siteGraph,
-
   webPageSchema,
 } from "../../lib/schema";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Free Admission Counselling",
+  title: { absolute: "Contact Us: Free Admission Counselling | SuccessMentorix" },
   description:
-    "Talk to a SuccessMentorix admission counsellor: +91 93355 12881 or +91 81125 92546, " +
-    "info@successmentorix.com. Mon–Sat, 10:00 AM–7:00 PM IST. Counselling is free for students.",
+    "Call or WhatsApp +91 81125 92546 for free online degree admission counselling. Visit our office " +
+    "at A-84, Sector 4, Noida. Mon–Sat, 10 AM–7 PM IST.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     url: "/contact",
-    title: "Contact SuccessMentorix — Free Admission Counselling",
+    title: "Contact Us: Free Admission Counselling | SuccessMentorix",
     description:
-      "Call, WhatsApp or email our admission counsellors. Mon–Sat, 10:00 AM–7:00 PM IST.",
+      "Call or WhatsApp +91 81125 92546 for free online degree admission counselling. Visit our office " +
+    "at A-84, Sector 4, Noida. Mon–Sat, 10 AM–7 PM IST.",
   },
 };
 
@@ -32,13 +39,13 @@ const channels = [
   {
     icon: "📞",
     title: "Call our advisors",
-    lines: ["+91 93355 12881", "+91 81125 92546"],
+    lines: [formatPhone(org.phones[0])],
     action: { label: "Call now", href: `tel:${org.phones[0]}` },
   },
   {
     icon: "💬",
     title: "WhatsApp",
-    lines: ["+91 93355 12881", "Fastest way to get fee sheets"],
+    lines: [formatPhone(org.phones[0]), "Fastest way to get fee sheets"],
     action: { label: "Open WhatsApp", href: whatsappLink("Hi, I'd like admission guidance.") },
   },
   {
@@ -51,10 +58,7 @@ const channels = [
     icon: "📍",
     title: "Office",
     lines: [org.address.street, `${org.address.locality}, ${org.address.region}`],
-    action: {
-      label: "View on map",
-      href: "https://maps.google.com/?q=Unnao,Uttar+Pradesh",
-    },
+    action: { label: "Get directions", href: mapLink },
   },
 ];
 
@@ -77,7 +81,7 @@ const faqs = [
   {
     question: "Which universities can you help me apply to?",
     answer:
-      "Amity University Online, Manipal University Jaipur, Sikkim Manipal University, Uttaranchal University, MIT University and Mangalayatan University — all UGC-DEB entitled for online mode.",
+      "Amity University Online, Manipal University Jaipur, Sikkim Manipal University and Uttaranchal University — all UGC-DEB entitled for online mode.",
   },
 ];
 
@@ -161,6 +165,34 @@ export default function ContactPage() {
                 {businessHours.days[0]}–{businessHours.days[businessHours.days.length - 1]},{" "}
                 {businessHours.opens}–{businessHours.closes} IST. Sunday appointments on request.
               </p>
+            </div>
+
+            {/* Office map */}
+            <div className="mt-6 overflow-hidden rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] shadow-[var(--shadow-card)]">
+              <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-sm font-bold">Visit our Noida office</h3>
+                  <p className="mt-1 text-sm text-[color:var(--text-secondary)]">
+                    {org.address.street}, {org.address.locality}, {org.address.region}
+                  </p>
+                </div>
+                <a
+                  href={mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
+              <iframe
+                title={`Map showing the ${org.name} office in ${org.address.locality}`}
+                src={mapEmbedUrl}
+                className="block h-72 w-full border-0 sm:h-96"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </section>

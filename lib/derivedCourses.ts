@@ -5,8 +5,7 @@
  * but `allCourses` only contained 25 detail pages. The degree hub pages linked
  * to all 33 via `courseSlug`, so eight links resolved to "Course Not Found":
  *
- *   online-mca-mit-university            online-bcom-mangalayatan-university
- *   online-bba-mangalayatan-university   online-mcom-mangalayatan-university
+ *   (MIT and Mangalayatan entries have since been removed)
  *   online-bcom-sikkim-manipal-university  online-ba-sikkim-manipal-university
  *   online-ma-manipal-university-jaipur    online-ma-sikkim-manipal-university
  *

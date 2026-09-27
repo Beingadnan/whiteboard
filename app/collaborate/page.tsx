@@ -15,17 +15,18 @@ import {
 } from "../../lib/schema";
 
 export const metadata: Metadata = {
-  title: "Partner With Us — Education Counsellor & Agency Programme",
+  title: { absolute: "Become an Online Degree Admission Partner | SuccessMentorix" },
   description:
-    "Become a SuccessMentorix admission partner. Offer UGC-DEB entitled online degrees from six universities, " +
-    "with a partner portal, marketing collateral, a dedicated account manager and transparent payouts.",
+    "Join the SuccessMentorix admission partner programme. Offer UGC-DEB online degrees from Amity, " +
+    "Manipal Jaipur, SMU & Uttaranchal with transparent payouts.",
   alternates: { canonical: "/collaborate" },
   openGraph: {
     type: "website",
     url: "/collaborate",
-    title: "Partner With SuccessMentorix",
+    title: "Become an Online Degree Admission Partner | SuccessMentorix",
     description:
-      "Join our admission partner network — six UGC-DEB entitled universities, partner portal, marketing support and transparent payouts.",
+      "Join the SuccessMentorix admission partner programme. Offer UGC-DEB online degrees from Amity, " +
+    "Manipal Jaipur, SMU & Uttaranchal with transparent payouts.",
   },
 };
 
@@ -42,8 +43,8 @@ const benefits = [
   },
   {
     icon: "🏛️",
-    title: "Six UGC-DEB entitled universities",
-    desc: "Offer NAAC A+ and A++ programmes from Amity, Manipal Jaipur, Sikkim Manipal, Uttaranchal, MIT and Mangalayatan.",
+    title: "Four UGC-DEB entitled universities",
+    desc: "Offer NAAC A+ and A++ programmes from Amity, Manipal Jaipur, Sikkim Manipal and Uttaranchal.",
   },
   {
     icon: "🚀",
@@ -84,7 +85,7 @@ const faqs = [
   {
     question: "Which programmes can I offer?",
     answer:
-      "All UGC-DEB entitled online degrees from our six partner universities — MBA, MCA, BBA, BCA, B.Com, M.Com, BA and MA, across management, technology, commerce and humanities.",
+      "All UGC-DEB entitled online degrees from our four partner universities — MBA, MCA, BBA, BCA, B.Com, M.Com, BA and MA, across management, technology, commerce and humanities.",
   },
   {
     question: "How are payouts calculated and released?",
@@ -138,7 +139,7 @@ export default function CollaboratePage() {
                 </h1>
                 <p className="mt-4 text-base sm:text-lg leading-relaxed text-[color:var(--text-secondary)]">
                   If you already advise students, add a portfolio of UGC-DEB entitled online
-                  degrees from six universities — with the systems, collateral and support to
+                  degrees from four universities — with the systems, collateral and support to
                   place them properly. No joining fee.
                 </p>
 

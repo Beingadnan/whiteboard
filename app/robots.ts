@@ -11,6 +11,7 @@ import { SITE_URL } from "../lib/site";
  * cited. /llms.txt gives those crawlers a clean, structured summary.
  */
 export default function robots(): MetadataRoute.Robots {
+  
   const aiCrawlers = [
     "GPTBot",
     "OAI-SearchBot",

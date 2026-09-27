@@ -17,6 +17,7 @@ import { universities } from "../lib/universitiesData";
  */
 export const metadata: Metadata = {
   title: "Page not found",
+  description: "This page does not exist. Browse online degree courses and universities on SuccessMentorix.",
   robots: { index: false, follow: true },
 };
 

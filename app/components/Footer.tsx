@@ -8,6 +8,7 @@ import {
   SITE_NAME,
   SITE_TAGLINE,
   formatPhone,
+  mapLink,
   org,
   targetCities,
   whatsappLink,
@@ -35,8 +36,6 @@ const FOOTER_UNIVERSITIES = [
   { name: "Uttaranchal University", href: "/universities/uttaranchal-university" },
   { name: "Sikkim Manipal University", href: "/universities/sikkim-manipal-university" },
   { name: "Manipal University Jaipur", href: "/universities/manipal-university-jaipur" },
-  { name: "MIT University", href: "/universities/mit-university" },
-  { name: "Mangalayatan University", href: "/universities/mangalayatan-university" },
 ];
 
 const FOOTER_COURSES = [
@@ -94,9 +93,14 @@ export default function Footer() {
             <ul className="footer-edukyu-contact-list">
               <li className="footer-edukyu-contact-address">
                 <span className="footer-edukyu-contact-icon" aria-hidden>📍</span>
-                <span className="footer-edukyu-address-text">
+                <a
+                  href={mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-edukyu-address-text footer-edukyu-link"
+                >
                   {org.address.street}, {org.address.locality}
-                </span>
+                </a>
               </li>
               {org.whatsapp.map((number) => (
                 <li key={number}>

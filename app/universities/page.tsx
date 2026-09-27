@@ -16,21 +16,20 @@ import {
   itemListSchema,
   webPageSchema,
 } from "../../lib/schema";
+import { ADMISSION_YEAR as YEAR } from "../../lib/seo";
 
-const YEAR = new Date().getFullYear() + 1;
 
 export const metadata: Metadata = {
-  title: `Top Online Universities in India ${YEAR} — Compare Fees & Accreditation`,
+  title: { absolute: `Top Online Universities in India ${YEAR}: Fees & NAAC` },
   description:
-    "Compare UGC-DEB entitled online universities in India: Amity, Manipal Jaipur, Sikkim Manipal, Uttaranchal, MIT and Mangalayatan. " +
-    "Side-by-side fees, NAAC grades, programmes and admission process. Free counselling.",
+    `Compare the best online universities in India for ${YEAR}: Amity, Manipal Jaipur, Sikkim Manipal & Uttaranchal. Fees, NAAC grades & programmes side by side.`,
   alternates: { canonical: "/universities" },
   openGraph: {
     type: "website",
     url: "/universities",
-    title: `Top Online Universities in India ${YEAR} — Compare Fees & Accreditation`,
+    title: `Top Online Universities in India ${YEAR}: Fees & NAAC`,
     description:
-      "Side-by-side comparison of UGC-DEB entitled online universities in India — fees, NAAC grades, programmes and admissions.",
+      `Compare the best online universities in India for ${YEAR}: Amity, Manipal Jaipur, Sikkim Manipal & Uttaranchal. Fees, NAAC grades & programmes side by side.`,
   },
 };
 
@@ -124,7 +123,7 @@ export default function UniversitiesPage() {
                 Top online universities in India
               </h1>
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-[color:var(--text-secondary)]">
-                Six UGC-DEB entitled universities, compared on the things that actually
+                Four UGC-DEB entitled universities, compared on the things that actually
                 decide the outcome: accreditation, published fees, programmes offered and
                 how admission works. {SITE_NAME} counselling is free — we are paid by the
                 universities, never by students.

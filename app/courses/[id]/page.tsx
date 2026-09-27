@@ -18,6 +18,14 @@ import { getUniversityBySlug } from "../../../lib/universitiesData";
 import { offeringFaqs } from "../../../lib/offeringFaqs";
 import { SITE_NAME, whatsappLink } from "../../../lib/site";
 import {
+  ADMISSION_YEAR as YEAR,
+  degreeName,
+  listJoin,
+  pageDescription,
+  pageTitle,
+  searchName,
+} from "../../../lib/seo";
+import {
   breadcrumbSchema,
   courseSchema,
   faqSchema,
@@ -30,7 +38,11 @@ import {
 
 type Params = { id: string };
 
-const YEAR = new Date().getFullYear() + 1;
+/** Where the degree name alone is ambiguous, name the actual programme. */
+const COURSE_SEO_NAME: Record<string, string> = {
+  "online-ma-manipal-university-jaipur": "MA JMC",
+};
+
 
 /**
  * Prerender both shapes this route serves:
@@ -55,10 +67,25 @@ export async function generateMetadata({
   const course = getAnyCourseBySlugOrId(id);
 
   if (degree) {
-    const title = `${degree.shortTitle} ${YEAR} — Fees, Syllabus & Best Universities`;
-    const description =
-      `Compare ${degree.shortTitle} across ${degree.universities.length} UGC-DEB entitled universities. ` +
-      `${degree.duration}, published fees, semester-wise syllabus and eligibility. Free counselling.`;
+    const offerings = degree.universities;
+    const cheapest = [...offerings].sort((a, b) => (parseInr(a.totalFee) ?? 0) - (parseInr(b.totalFee) ?? 0))[0];
+    const names = offerings.map((o) => searchName(o.universitySlug, o.universityShortName));
+    const dur = degree.duration.toLowerCase().replace(/s$/, "").replace(" ", "-");
+    const title = pageTitle(
+      `${degree.shortTitle} ${YEAR}: Fees, Syllabus & Top Universities`,
+      `${degree.shortTitle} ${YEAR}: Fees & Top Universities`,
+      `${degree.shortTitle} Fees ${YEAR}`
+    );
+    const description = pageDescription(
+      `Compare ${degree.shortTitle} fees ${YEAR} at ${listJoin(names)}, from ${cheapest.totalFee} total. ` +
+        `${dur} UGC-DEB entitled degree: syllabus, eligibility & careers.`,
+      `Compare ${degree.shortTitle} fees ${YEAR} at ${listJoin(names)}, from ${cheapest.totalFee} total. ` +
+        `Syllabus, eligibility & careers.`,
+      `Compare ${degree.shortTitle} fees ${YEAR} at ${offerings.length} UGC-DEB entitled universities, ` +
+        `from ${cheapest.totalFee} total. ${dur} programme: syllabus, eligibility, careers & free counselling.`,
+      `Compare ${degree.shortTitle} fees ${YEAR} at ${offerings.length} UGC-DEB universities, from ` +
+        `${cheapest.totalFee}. Syllabus, eligibility & careers.`
+    );
     return {
       title,
       description,
@@ -66,19 +93,37 @@ export async function generateMetadata({
       openGraph: {
         type: "article",
         url: `/courses/${degree.slug}`,
-        title,
+        title: title.absolute,
         description,
         images: [{ url: degree.image, width: 1200, height: 630, alt: degree.shortTitle }],
       },
-      twitter: { card: "summary_large_image", title, description, images: [degree.image] },
+      twitter: { card: "summary_large_image", title: title.absolute, description, images: [degree.image] },
     };
   }
 
   if (course) {
-    const title = `${course.title} — Fees ${course.fee}, Syllabus & Admission`;
-    const description =
-      `${course.title}: ${course.duration}, total fee ${course.fee}, EMI from ${course.emi}. ` +
-      `${course.level} programme at ${course.university}. Eligibility, curriculum and admission process.`;
+    const uni = getUniversityBySlug(course.universitySlug);
+    const parent = getDegreeProgramBySlug(course.degreeSlug);
+    const deg = COURSE_SEO_NAME[course.slug] ?? degreeName(parent?.shortTitle ?? course.shortTitle);
+    const short = searchName(course.universitySlug, course.universityShortName);
+    const full = (uni?.name ?? course.university).replace(/\s+Online$/i, "");
+    const naac = uni?.naacGrade ? `, ${uni.naacGrade}` : "";
+    const dur = course.duration.toLowerCase().replace(/s$/, "").replace(" ", "-");
+    const title = pageTitle(
+      `${short} Online ${deg} Fees ${YEAR}: ${course.fee} & Syllabus`,
+      `${short} Online ${deg} Fees ${YEAR}: ${course.fee}`,
+      `${short} Online ${deg} Fees ${YEAR}`
+    );
+    const description = pageDescription(
+      `${full} online ${deg} fees ${YEAR}: ${course.fee} total or ${course.semesterFee}. ` +
+        `${dur} UGC-DEB entitled${naac}. Syllabus, eligibility & EMI from ${course.emi}.`,
+      `${full} online ${deg} fees ${YEAR}: ${course.fee} total or ${course.semesterFee}. ` +
+        `${dur} UGC-DEB entitled${naac}. Syllabus, eligibility & admission.`,
+      `${short} online ${deg} fees ${YEAR}: ${course.fee} total or ${course.semesterFee}. ` +
+        `${dur} UGC-DEB entitled${naac}. Syllabus, eligibility & admission.`,
+      `${short} online ${deg} fees ${YEAR}: ${course.fee} total or ${course.semesterFee}. ` +
+        `UGC-DEB entitled. Syllabus & eligibility.`
+    );
     return {
       title,
       description,
@@ -86,11 +131,11 @@ export async function generateMetadata({
       openGraph: {
         type: "article",
         url: `/courses/${course.slug}`,
-        title,
+        title: title.absolute,
         description,
         images: [{ url: course.image, width: 1200, height: 630, alt: course.title }],
       },
-      twitter: { card: "summary_large_image", title, description, images: [course.image] },
+      twitter: { card: "summary_large_image", title: title.absolute, description, images: [course.image] },
     };
   }
 

@@ -33,7 +33,7 @@ export interface Faq {
  */
 /**
  * Several `universityShortName` values already end in "Online" ("MUJ Online",
- * "Uttaranchal Online", "Mangalayatan Online"), so interpolating them into a
+ * "Uttaranchal Online"), so interpolating them into a
  * sentence that also says "online" produced "the MUJ Online online degree".
  * Strip the trailing mode word and let the sentence supply it.
  */

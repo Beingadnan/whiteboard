@@ -4,6 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 
+import { whatsappLink } from "../../lib/site";
+
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -91,7 +93,7 @@ export default function Header() {
             Free Counselling
           </Link>
           <a
-            href="https://wa.me/919335512881"
+            href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
             className="cta-button-primary"

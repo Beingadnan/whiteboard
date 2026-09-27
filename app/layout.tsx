@@ -38,16 +38,16 @@ export const metadata: Metadata = {
     shortcut: "/SMLogo.png",
   },
   title: {
-    default: "SuccessMentorix — Compare UGC-Approved Online Degrees in India",
+    default: "SuccessMentorix: Compare UGC-Approved Online Degrees",
     template: "%s | SuccessMentorix"
   },
-  description: "Compare UGC-DEB entitled online degrees from Amity, Manipal University Jaipur, Sikkim Manipal, Uttaranchal, MIT and Mangalayatan. Published fees, accreditation and eligibility side by side, with free admission counselling.",
+  description: "Compare online MBA, MCA, BBA & BCA fees at Amity, Manipal Jaipur, Sikkim Manipal & Uttaranchal. UGC-DEB entitled degrees with free admission counselling.",
   // `keywords` is deliberately omitted: Google has ignored the meta keywords
   // tag since 2009, and the previous 35-term list added weight to every page
   // response for no ranking benefit.
   authors: [{ name: "SuccessMentorix" }],
-  creator: "Successmentorix",
-  publisher: "Successmentorix",
+  creator: "SuccessMentorix",
+  publisher: "SuccessMentorix",
   robots: {
     index: true,
     follow: true,
@@ -62,10 +62,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: '/',
-    siteName: 'Successmentorix',
-    title: 'Successmentorix - Top Universities & Online Courses',
-    description: 'Get admission in top universities like Amity, MUJ, SMU, Uttaranchal. Online MBA, MCA, BBA courses with UGC approval. Free career counseling.',
+    siteName: 'SuccessMentorix',
+    title: 'SuccessMentorix: Compare UGC-Approved Online Degrees',
+    description: 'Compare online MBA, MCA, BBA & BCA fees at Amity, Manipal Jaipur, Sikkim Manipal & Uttaranchal. UGC-DEB entitled degrees with free admission counselling.',
     images: [
       {
         url: '/SMLogo.png',
@@ -75,12 +74,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Only the card type and image here: a title/description at this level is
+  // inherited by every page without its own, giving them the homepage's card.
+  // X falls back to each page's og:title / og:description.
   twitter: {
     card: 'summary_large_image',
-    title: 'SuccessMentorix — Compare UGC-Approved Online Degrees in India',
-    description: 'Published fees, accreditation and eligibility compared side by side across six UGC-DEB entitled universities. Free admission counselling.',
     images: ['/SMLogo.png'],
   },
+
   // No root `alternates.canonical`. A default here is inherited by any page
   // that doesn't set its own, which silently declares that page a duplicate of
   // the homepage. Every page sets its own canonical instead.

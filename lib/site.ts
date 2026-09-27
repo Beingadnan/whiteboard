@@ -27,11 +27,11 @@ export const org = {
   logo: `${SITE_URL}/SMLogo.png`,
   email: "info@successmentorix.com",
   /** Primary line is used for tel: links and schema. */
-  phones: ["+919335512881", "+918112592546"] as const,
-  whatsapp: ["919335512881", "918112592546"] as const,
+  phones: ["+918112592546"] as const,
+  whatsapp: ["918112592546"] as const,
   address: {
-    street: "12/279 Gandhi Nagar, Shukla Ganj",
-    locality: "Unnao",
+    street: "A-84, Office No. S6, 2nd Floor, Sector 4",
+    locality: "Noida",
     region: "Uttar Pradesh",
     country: "IN",
   },
@@ -47,6 +47,11 @@ export const org = {
 export const PRIMARY_PHONE = org.phones[0];
 export const PRIMARY_WHATSAPP = org.whatsapp[0];
 
+/** Office location for the embedded Google Map and "get directions" links. */
+export const MAP_QUERY = "A-84, Sector 4, Noida, Uttar Pradesh 201301";
+export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
+export const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+
 /** Build a prefilled WhatsApp deep link. */
 export function whatsappLink(message?: string): string {
   const base = `https://wa.me/${PRIMARY_WHATSAPP}`;
@@ -54,7 +59,7 @@ export function whatsappLink(message?: string): string {
 }
 
 /**
- * "+919335512881" -> "+91 93355 12881" for display.
+ * "+918112592546" -> "+91 81125 92546" for display.
  *
  * The digits stay in one place (`org.phones`) and the presentation is derived,
  * so a corrected number can never end up formatted one way in the footer and

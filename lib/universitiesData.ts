@@ -65,13 +65,13 @@ export interface University {
   benefits: string[];
   placementPartners: string[];
   faqs: UniversityFaq[];
-  /** Present for 4 of 6 universities. */
+  /** Not present for every university. */
   feeTables?: FeeTable[];
   /** Present only for Uttaranchal. */
   feeNote?: string;
-  /** Present for 4 of 6 universities. */
+  /** Not present for every university. */
   admissionProcess?: string[];
-  /** Present for 4 of 6 universities. */
+  /** Not present for every university. */
   programBenefits?: string[];
 }
 
@@ -96,7 +96,7 @@ export const universities: University[] = [
     naacGrade: "NAAC A+",
     ugcApproved: true,
     highlightPill: "QS Top 3% Globally",
-    startingFee: "₹16,500/Sem",
+    startingFee: "₹19,200/Sem",
     emiAvailable: true,
     keyHighlights: [
       "First in India to receive UGC approval for online degrees",
@@ -117,40 +117,59 @@ export const universities: University[] = [
         title: "Undergraduate (UG) – Fee Structure (INR)",
         headers: ["Program", "Retail Price", "One Time Fee", "Semester Fee", "Yearly Installment"],
         rows: [
-          { Program: "BA (Bachelor of Arts)", "Retail Price": "₹99,000", "One Time Fee": "₹87,120", "Semester Fee": "₹16,500 x 6", "Yearly Installment": "₹31,350/yr" },
-          { Program: "BA (Vernacular)", "Retail Price": "₹85,000", "One Time Fee": "₹85,000", "Semester Fee": "₹14,500 x 6", "Yearly Installment": "₹28,340/yr" },
-          { Program: "BBA (Bachelor of Business Admin)", "Retail Price": "₹1,65,000", "One Time Fee": "₹1,45,200", "Semester Fee": "₹27,500 x 6", "Yearly Installment": "₹52,250/yr" },
-          { Program: "BBA (HCLTech Data Analytics)", "Retail Price": "₹2,25,000", "One Time Fee": "₹1,98,000", "Semester Fee": "₹37,500 x 6", "Yearly Installment": "₹71,250/yr" },
-          { Program: "B.Com (Bachelor of Commerce)", "Retail Price": "₹99,000", "One Time Fee": "₹87,120", "Semester Fee": "₹16,500 x 6", "Yearly Installment": "₹31,350/yr" },
-          { Program: "B.Com (ACCA)", "Retail Price": "₹2,50,000", "One Time Fee": "₹2,20,000", "Semester Fee": "₹41,700 x 6", "Yearly Installment": "₹79,170/yr" },
-          { Program: "BCA (Computer Applications)", "Retail Price": "₹1,50,000", "One Time Fee": "₹1,32,000", "Semester Fee": "₹25,000 x 6", "Yearly Installment": "₹47,500/yr" },
-          { Program: "BCA (HCLTech / TCS iON)", "Retail Price": "₹2,25,000", "One Time Fee": "₹1,98,000", "Semester Fee": "₹37,500 x 6", "Yearly Installment": "₹71,250/yr" },
+          { Program: "BA (Bachelor of Arts)", "Retail Price": "₹1,15,000", "One Time Fee": "₹1,01,200", "Semester Fee": "₹19,200/sem", "Yearly Installment": "₹36,420/yr" },
+          { Program: "BA (Hindi Medium)", "Retail Price": "₹90,000", "One Time Fee": "₹90,000", "Semester Fee": "Not applicable", "Yearly Installment": "₹30,000/yr" },
+          { Program: "BA (Journalism & Mass Communication)", "Retail Price": "₹1,90,000", "One Time Fee": "₹1,67,200", "Semester Fee": "₹31,700/sem", "Yearly Installment": "₹60,170/yr" },
+          { Program: "BBA (Bachelor of Business Admin)", "Retail Price": "₹1,99,000", "One Time Fee": "₹1,75,120", "Semester Fee": "₹33,200/sem", "Yearly Installment": "₹63,020/yr" },
+          { Program: "BBA (HCLTech Data Analytics)", "Retail Price": "₹2,50,000", "One Time Fee": "₹2,20,000", "Semester Fee": "₹41,700/sem", "Yearly Installment": "₹79,170/yr" },
+          { Program: "BBA (KPMG Business Analytics)", "Retail Price": "₹2,30,000", "One Time Fee": "₹2,02,400", "Semester Fee": "₹38,400/sem", "Yearly Installment": "₹72,840/yr" },
+          { Program: "B.Com (Bachelor of Commerce)", "Retail Price": "₹1,15,000", "One Time Fee": "₹1,01,200", "Semester Fee": "₹19,200/sem", "Yearly Installment": "₹36,420/yr" },
+          { Program: "B.Com (Hindi Medium)", "Retail Price": "₹90,000", "One Time Fee": "₹90,000", "Semester Fee": "Not applicable", "Yearly Installment": "₹30,000/yr" },
+          { Program: "B.Com (Honours)", "Retail Price": "₹1,75,000", "One Time Fee": "₹1,54,000", "Semester Fee": "₹29,200/sem", "Yearly Installment": "₹55,420/yr" },
+          { Program: "B.Com (ACCA – International Finance & Accounting)", "Retail Price": "₹2,75,000", "One Time Fee": "₹2,42,000", "Semester Fee": "₹45,900/sem", "Yearly Installment": "₹87,090/yr" },
+          { Program: "BCA (Computer Applications)", "Retail Price": "₹1,75,000", "One Time Fee": "₹1,54,000", "Semester Fee": "₹29,200/sem", "Yearly Installment": "₹55,420/yr" },
+          { Program: "BCA (HCLTech / TCS iON specialisations)", "Retail Price": "₹2,50,000", "One Time Fee": "₹2,20,000", "Semester Fee": "₹41,700/sem", "Yearly Installment": "₹79,170/yr" },
+          { Program: "BCA (KPMG Applied Data Engineering)", "Retail Price": "₹2,30,000", "One Time Fee": "₹2,02,400", "Semester Fee": "₹38,400/sem", "Yearly Installment": "₹72,840/yr" },
+          { Program: "BCA (FinTech & AI)", "Retail Price": "₹2,75,000", "One Time Fee": "₹2,42,000", "Semester Fee": "₹45,900/sem", "Yearly Installment": "₹87,090/yr" },
         ],
       },
       {
         title: "Postgraduate (PG) – Fee Structure (INR)",
-        headers: ["Program", "Retail Price", "One Time Fee", "Semester Fee", "Specialization"],
+        headers: ["Program", "Retail Price", "One Time Fee", "Semester Fee", "Yearly Installment"],
         rows: [
-          { Program: "Online MBA (General)", "Retail Price": "₹1,99,000", "One Time Fee": "₹1,83,080", "Semester Fee": "₹49,750 x 4", Specialization: "Marketing, Finance, HR, Ops" },
-          { Program: "Online MBA (Dual Specialization)", "Retail Price": "₹2,99,000", "One Time Fee": "₹2,75,080", "Semester Fee": "₹74,750 x 4", Specialization: "Dual Core Choice" },
-          { Program: "Online MBA (Immersion)", "Retail Price": "₹4,75,000", "One Time Fee": "₹4,37,000", "Semester Fee": "₹1,18,750 x 4", Specialization: "Global Campus Immersion" },
-          { Program: "Online MCA (General)", "Retail Price": "₹1,70,000", "One Time Fee": "₹1,56,400", "Semester Fee": "₹42,500 x 4", Specialization: "Full Stack & Cloud" },
-          { Program: "Online MCA (Data Science / AI)", "Retail Price": "₹2,50,000", "One Time Fee": "₹2,30,000", "Semester Fee": "₹62,500 x 4", Specialization: "AI, ML, Cybersecurity" },
-          { Program: "Online M.Com (Fin & Acct)", "Retail Price": "₹1,20,000", "One Time Fee": "₹1,10,400", "Semester Fee": "₹30,000 x 4", Specialization: "Corporate Finance" },
-          { Program: "Online MA (English / Sociology)", "Retail Price": "₹1,30,000", "One Time Fee": "₹1,19,600", "Semester Fee": "₹32,500 x 4", Specialization: "Humanities" },
+          { Program: "Online MBA", "Retail Price": "₹2,25,000", "One Time Fee": "₹2,07,000", "Semester Fee": "₹56,300/sem", "Yearly Installment": "₹1,06,880/yr" },
+          { Program: "Online MBA (Dual Specialization)", "Retail Price": "₹3,29,000", "One Time Fee": "₹3,02,680", "Semester Fee": "₹82,300/sem", "Yearly Installment": "₹1,56,280/yr" },
+          { Program: "Online MBA (International Finance – ACCA)", "Retail Price": "₹3,29,000", "One Time Fee": "₹3,02,680", "Semester Fee": "₹82,300/sem", "Yearly Installment": "₹1,56,280/yr" },
+          { Program: "Online MBA (Hospital & Healthcare Management)", "Retail Price": "₹3,29,000", "One Time Fee": "₹3,02,680", "Semester Fee": "₹82,300/sem", "Yearly Installment": "₹1,56,280/yr" },
+          { Program: "Online MCA", "Retail Price": "₹1,99,000", "One Time Fee": "₹1,83,080", "Semester Fee": "₹49,800/sem", "Yearly Installment": "₹94,530/yr" },
+          { Program: "Online MCA (Cyber Security / Software Engg / ML & AI / FinTech / AR-VR)", "Retail Price": "₹2,75,000", "One Time Fee": "₹2,53,000", "Semester Fee": "₹68,800/sem", "Yearly Installment": "₹1,30,630/yr" },
+          { Program: "Online M.Sc (Data Science)", "Retail Price": "₹2,75,000", "One Time Fee": "₹2,53,000", "Semester Fee": "₹68,800/sem", "Yearly Installment": "₹1,30,630/yr" },
+          { Program: "Online M.Com (Financial Management)", "Retail Price": "₹1,50,000", "One Time Fee": "₹1,38,000", "Semester Fee": "₹37,500/sem", "Yearly Installment": "₹71,250/yr" },
+          { Program: "Online MA (Journalism & Mass Communication)", "Retail Price": "₹1,90,000", "One Time Fee": "₹1,74,800", "Semester Fee": "₹47,500/sem", "Yearly Installment": "₹90,250/yr" },
+          { Program: "Online MA (Public Policy & Governance)", "Retail Price": "₹1,50,000", "One Time Fee": "₹1,38,000", "Semester Fee": "₹37,500/sem", "Yearly Installment": "₹71,250/yr" },
+        ],
+      },
+      {
+        title: "Integrated UG + PG – Fee Structure (INR)",
+        headers: ["Program", "Retail Price", "One Time Fee", "Semester Fee", "Yearly Installment"],
+        rows: [
+          { Program: "BBA + MBA", "Retail Price": "₹4,02,800", "One Time Fee": "₹3,70,570", "Semester Fee": "₹67,200/sem", "Yearly Installment": "₹1,27,560/yr" },
+          { Program: "B.Com + MBA", "Retail Price": "₹3,23,000", "One Time Fee": "₹2,97,160", "Semester Fee": "₹53,900/sem", "Yearly Installment": "₹1,02,290/yr" },
+          { Program: "BCA + MCA", "Retail Price": "₹3,55,300", "One Time Fee": "₹3,26,870", "Semester Fee": "₹59,300/sem", "Yearly Installment": "₹1,12,510/yr" },
         ],
       },
     ],
+    feeNote: "General fee, July 2026 session. No registration or exam fee.",
     courses: [
-      { name: "Online MBA", duration: "2 years", fullFee: "₹1,99,000", discountFee: "Sem ₹49,750 / One-Time ₹1,83,080" },
-      { name: "Online MBA (Dual Specialization)", duration: "2 years", fullFee: "₹2,99,000", discountFee: "Sem ₹74,750 / One-Time ₹2,75,080" },
-      { name: "Online BBA", duration: "3 years", fullFee: "₹1,65,000", discountFee: "Sem ₹27,500 x 6" },
-      { name: "Online MCA", duration: "2 years", fullFee: "₹1,70,000", discountFee: "Sem ₹42,500 x 4" },
-      { name: "Online BCA", duration: "3 years", fullFee: "₹1,50,000", discountFee: "Sem ₹25,000 x 6" },
-      { name: "Online B.Com", duration: "3 years", fullFee: "₹99,000", discountFee: "Sem ₹16,500 x 6" },
-      { name: "Online M.Com", duration: "2 years", fullFee: "₹1,20,000", discountFee: "Sem ₹30,000 x 4" },
-      { name: "Online BA", duration: "3 years", fullFee: "₹99,000", discountFee: "Sem ₹16,500 x 6" },
-      { name: "Online MA", duration: "2 years", fullFee: "₹1,30,000", discountFee: "Sem ₹32,500 x 4" },
+      { name: "Online MBA", duration: "2 years", fullFee: "₹2,25,000", discountFee: "Sem ₹56,300 / One-Time ₹2,07,000" },
+      { name: "Online MBA (Dual Specialization)", duration: "2 years", fullFee: "₹3,29,000", discountFee: "Sem ₹82,300 / One-Time ₹3,02,680" },
+      { name: "Online BBA", duration: "3 years", fullFee: "₹1,99,000", discountFee: "Sem ₹33,200 / One-Time ₹1,75,120" },
+      { name: "Online MCA", duration: "2 years", fullFee: "₹1,99,000", discountFee: "Sem ₹49,800 / One-Time ₹1,83,080" },
+      { name: "Online BCA", duration: "3 years", fullFee: "₹1,75,000", discountFee: "Sem ₹29,200 / One-Time ₹1,54,000" },
+      { name: "Online B.Com", duration: "3 years", fullFee: "₹1,15,000", discountFee: "Sem ₹19,200 / One-Time ₹1,01,200" },
+      { name: "Online M.Com", duration: "2 years", fullFee: "₹1,50,000", discountFee: "Sem ₹37,500 / One-Time ₹1,38,000" },
+      { name: "Online BA", duration: "3 years", fullFee: "₹1,15,000", discountFee: "Sem ₹19,200 / One-Time ₹1,01,200" },
+      { name: "Online MA", duration: "2 years", fullFee: "₹1,50,000", discountFee: "Sem ₹37,500 / One-Time ₹1,38,000" },
     ],
     admissionProcess: [
       "Step 1: Application Form - Click Apply Now and fill basic academic & personal details.",
@@ -216,7 +235,7 @@ export const universities: University[] = [
     naacGrade: "NAAC A++",
     ugcApproved: true,
     highlightPill: "Top Ranked Tech & MBA",
-    startingFee: "₹17,500/Sem",
+    startingFee: "₹16,500/Sem",
     emiAvailable: true,
     keyHighlights: [
       "Prestigious NAAC A++ accreditation with high CGPA",
@@ -236,9 +255,9 @@ export const universities: University[] = [
         title: "Manipal University Jaipur (MUJ Online) – Fee Structure (INR)",
         headers: ["Program", "Total Course Fee", "Semester Fee", "Duration"],
         rows: [
-          { Program: "Online BCA", "Total Course Fee": "₹1,35,000", "Semester Fee": "₹22,500 x 6", Duration: "3 Years" },
-          { Program: "Online BBA", "Total Course Fee": "₹1,35,000", "Semester Fee": "₹22,500 x 6", Duration: "3 Years" },
-          { Program: "Online MBA", "Total Course Fee": "₹1,75,000", "Semester Fee": "₹43,750 x 4", Duration: "2 Years" },
+          { Program: "Online BCA", "Total Course Fee": "₹1,39,500", "Semester Fee": "₹23,250 x 6", Duration: "3 Years" },
+          { Program: "Online BBA", "Total Course Fee": "₹1,39,500", "Semester Fee": "₹23,250 x 6", Duration: "3 Years" },
+          { Program: "Online MBA", "Total Course Fee": "₹1,80,000", "Semester Fee": "₹45,000 x 4", Duration: "2 Years" },
           { Program: "Online B.Com", "Total Course Fee": "₹99,000", "Semester Fee": "₹16,500 x 6", Duration: "3 Years" },
           { Program: "Online MCA", "Total Course Fee": "₹1,58,000", "Semester Fee": "₹39,500 x 4", Duration: "2 Years" },
           { Program: "Online M.Com", "Total Course Fee": "₹1,08,000", "Semester Fee": "₹27,000 x 4", Duration: "2 Years" },
@@ -246,10 +265,11 @@ export const universities: University[] = [
         ],
       },
     ],
+    feeNote: "Registration fee: ₹500. No separate exam fee.",
     courses: [
-      { name: "Online BCA", duration: "3 years", fullFee: "₹1,35,000", discountFee: "₹22,500/sem" },
-      { name: "Online BBA", duration: "3 years", fullFee: "₹1,35,000", discountFee: "₹22,500/sem" },
-      { name: "Online MBA", duration: "2 years", fullFee: "₹1,75,000", discountFee: "₹43,750/sem" },
+      { name: "Online BCA", duration: "3 years", fullFee: "₹1,39,500", discountFee: "₹23,250/sem" },
+      { name: "Online BBA", duration: "3 years", fullFee: "₹1,39,500", discountFee: "₹23,250/sem" },
+      { name: "Online MBA", duration: "2 years", fullFee: "₹1,80,000", discountFee: "₹45,000/sem" },
       { name: "Online B.Com", duration: "3 years", fullFee: "₹99,000", discountFee: "₹16,500/sem" },
       { name: "Online MCA", duration: "2 years", fullFee: "₹1,58,000", discountFee: "₹39,500/sem" },
       { name: "Online M.Com", duration: "2 years", fullFee: "₹1,08,000", discountFee: "₹27,000/sem" },
@@ -292,7 +312,7 @@ export const universities: University[] = [
       "A pioneer in distance higher education with decades of excellence, offering UGC-DEB recognized online MBA, MCA, and graduate programs designed for working professionals.",
     fullDescription:
       "Established in 1995, Sikkim Manipal University (SMU) aims to strengthen education and skill development, especially in the Northeast. NAAC A+ accredited and UGC-entitled, SMU offers affordable online degree programs.",
-    programs: ["Distance MBA", "Online MCA", "Distance BBA", "Online BCA", "Online B.Com"],
+    programs: ["Online MBA", "Online MCA", "Online BA", "Online B.Com", "Online MA", "Online M.Com"],
     location: "Gangtok, Sikkim",
     rating: 4.7,
     reviewsCount: 1620,
@@ -324,18 +344,21 @@ export const universities: University[] = [
         rows: [
           { Program: "Online BA", "Semester Fee": "₹12,500", "Annual Fee": "₹25,000", "Total Program Fee": "₹75,000" },
           { Program: "Online B.Com", "Semester Fee": "₹12,500", "Annual Fee": "₹25,000", "Total Program Fee": "₹75,000" },
-          { Program: "Online MA (English / Sociology)", "Semester Fee": "₹18,750", "Annual Fee": "₹37,500", "Total Program Fee": "₹75,000" },
-          { Program: "Online MBA", "Semester Fee": "₹27,500", "Annual Fee": "₹55,000", "Total Program Fee": "₹1,10,000" },
-          { Program: "Online MCA", "Semester Fee": "₹24,500", "Annual Fee": "₹49,000", "Total Program Fee": "₹98,000" },
+          { Program: "Online MA (English / Sociology / Political Science)", "Semester Fee": "₹18,750", "Annual Fee": "₹37,500", "Total Program Fee": "₹75,000" },
+          { Program: "Online M.Com", "Semester Fee": "₹18,750", "Annual Fee": "₹37,500", "Total Program Fee": "₹75,000" },
+          { Program: "Online MBA", "Semester Fee": "₹30,000", "Annual Fee": "₹60,000", "Total Program Fee": "₹1,20,000" },
+          { Program: "Online MCA", "Semester Fee": "₹27,500", "Annual Fee": "₹55,000", "Total Program Fee": "₹1,10,000" },
         ],
       },
     ],
+    feeNote: "Registration fee: ₹500. No separate exam fee.",
     courses: [
       { name: "Online BA", duration: "3 years", fullFee: "₹75,000", discountFee: "Sem ₹12,500" },
       { name: "Online B.Com", duration: "3 years", fullFee: "₹75,000", discountFee: "Sem ₹12,500" },
       { name: "Online MA", duration: "2 years", fullFee: "₹75,000", discountFee: "Sem ₹18,750" },
-      { name: "Online MBA", duration: "2 years", fullFee: "₹1,10,000", discountFee: "Sem ₹27,500" },
-      { name: "Online MCA", duration: "2 years", fullFee: "₹98,000", discountFee: "Sem ₹24,500" },
+      { name: "Online M.Com", duration: "2 years", fullFee: "₹75,000", discountFee: "Sem ₹18,750" },
+      { name: "Online MBA", duration: "2 years", fullFee: "₹1,20,000", discountFee: "Sem ₹30,000" },
+      { name: "Online MCA", duration: "2 years", fullFee: "₹1,10,000", discountFee: "Sem ₹27,500" },
     ],
     admissionProcess: [
       "Choose your degree program and check eligibility",
@@ -448,115 +471,8 @@ export const universities: University[] = [
       },
     ],
   },
-  {
-    id: 5,
-    slug: "mit-university",
-    name: "MIT University (MIT)",
-    shortName: "MIT",
-    listingName: "MIT University (MIT Pune / MIT)",
-    tagline: "Excellence in Engineering, Tech & Applied Management",
-    description:
-      "Prestigious institution renowned for technical innovation, practical project based learning, and deep corporate integrations across leading manufacturing and tech sectors.",
-    fullDescription:
-      "MIT University is a prestigious institution known for excellence in engineering and technology education with strong industry connections.",
-    programs: ["Executive MBA", "B.Tech / Technology", "MCA", "Applied Management"],
-    location: "Pune / Chennai",
-    rating: 4.9,
-    reviewsCount: 1420,
-    students: "18,000+",
-    established: "1983",
-    image: "/university/MITUniversity.jpeg",
-    naacGrade: "NAAC A+",
-    ugcApproved: true,
-    highlightPill: "Top Engineering & Leadership",
-    startingFee: "₹24,000/Sem",
-    emiAvailable: true,
-    keyHighlights: [
-      "Renowned academic legacy with state-of-the-art tech curriculum",
-      "Collaborations with multinational corporations for live capstones",
-      "Active incubation center and entrepreneurship mentorship",
-      "High average placement packages in top tech firms",
-    ],
-    accreditations: ["NAAC A+", "UGC", "AICTE", "NBA", "AIU"],
-    keyFeatures: [
-      "Prestigious technical legacy with high industry recognition",
-      "Excellence in applied engineering, IT, and management",
-      "High average placement packages in top tech firms",
-      "Industry-mentored capstone projects and internships",
-    ],
-    courses: [
-      { name: "Online MBA", duration: "2 years", fullFee: "₹1,18,000", discountFee: "₹88,500 Special" },
-      { name: "Executive MCA", duration: "2 years", fullFee: "₹1,45,000", discountFee: "₹36,250/sem" },
-    ],
-    benefits: [
-      "Robust corporate network across top tech and manufacturing organizations",
-      "Curriculum designed by premier academic and industry veterans",
-      "Hands-on practical assessments with real-world case studies",
-    ],
-    placementPartners: ["Tech Mahindra", "Wipro", "Infosys", "Tata Motors", "Capgemini", "Cognizant"],
-    faqs: [
-      {
-        question: "What programs are offered by MIT University?",
-        answer:
-          "MIT University offers recognized programs across Management (Online MBA), Computer Applications (MCA), and specialized technical fields.",
-      },
-    ],
-  },
-  {
-    id: 6,
-    slug: "mangalayatan-university",
-    name: "Mangalayatan University",
-    shortName: "Mangalayatan",
-    tagline: "Empowering Futures with Student-Centric Accessible Education",
-    description:
-      "A progressive UGC-approved university offering student-friendly degree programs with holistic career guidance, affordable fee structure, and accessible digital learning.",
-    fullDescription:
-      "Mangalayatan University is a progressive university offering diverse programs with focus on holistic development. The university is UGC recognized.",
-    programs: ["Online MBA", "Online MCA", "Online BBA", "Online BCA", "Online BA", "Online B.Com"],
-    location: "Aligarh, Uttar Pradesh",
-    rating: 4.6,
-    reviewsCount: 980,
-    students: "12,000+",
-    established: "2006",
-    image: "/university/MangalayatanUniversity.png",
-    naacGrade: "NAAC A+",
-    ugcApproved: true,
-    highlightPill: "Flexible & Student Centric",
-    startingFee: "₹9,500/Sem",
-    emiAvailable: true,
-    keyHighlights: [
-      "UGC-DEB and AICTE approved programs with degree equivalence",
-      "Tailored for working individuals, housewives, and remote learners",
-      "Easy online examination portal with flexible slots",
-      "Dedicated student relationship managers for end-to-end guidance",
-    ],
-    accreditations: ["UGC DEB", "NAAC A+", "AICTE", "AIU"],
-    keyFeatures: [
-      "UGC recognized programs valid for all state and central govt exams",
-      "Designed specifically for working individuals and remote learners",
-      "Affordable annual fee structure with simple installment schedules",
-      "Flexible online examination slots",
-    ],
-    courses: [
-      { name: "Online B.Com", duration: "3 years", fullFee: "₹1,20,000", discountFee: "₹40,000/year" },
-      { name: "Online M.Com", duration: "2 years", fullFee: "₹60,000", discountFee: "₹30,000/year" },
-      { name: "Online BBA", duration: "3 years", fullFee: "₹2,25,000", discountFee: "₹75,000/year" },
-      { name: "Online MBA", duration: "2 years", fullFee: "₹2,70,000", discountFee: "₹1,35,000/year" },
-    ],
-    benefits: [
-      "UGC-DEB recognized degree programs",
-      "Focus on holistic career enhancement",
-      "Accessible study material and live doubt resolution",
-    ],
-    placementPartners: ["Wipro", "Infosys", "TCS", "ICICI Bank", "HDFC Bank"],
-    faqs: [
-      {
-        question: "Is Mangalayatan University UGC Recognized?",
-        answer:
-          "Yes, Mangalayatan University is fully recognized by the University Grants Commission (UGC) and Distance Education Bureau (DEB).",
-      },
-    ],
-  },
+
+
 ];
 
 /** Resolve by slug, legacy `<slug>-online` form, or numeric id. */

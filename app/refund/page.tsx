@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PRIMARY_PHONE, formatPhone, org } from "../../lib/site";
+
 export const metadata: Metadata = {
-  title: "Refund Policy",
-  description: "SuccessMentorix Refund Policy – Learn about our cancellation and refund process.",
+  title: { absolute: "Refund & Cancellation Policy | SuccessMentorix" },
+  description:
+    "SuccessMentorix refund and cancellation policy: when service fees are refunded, how university " +
+    "fee refunds work, and how to request a refund.",
   alternates: { canonical: "/refund" },
+  openGraph: {
+    type: "website",
+    url: "/refund",
+    title: "Refund & Cancellation Policy | SuccessMentorix",
+    description:
+      "SuccessMentorix refund and cancellation policy: when service fees are refunded, how university " +
+      "fee refunds work, and how to request a refund.",
+  },
 };
 
 export default function RefundPolicy() {
@@ -102,12 +114,12 @@ export default function RefundPolicy() {
             <h2 className="text-2xl font-bold text-slate-900 mb-4">7. Contact Us</h2>
             <p className="text-slate-600 leading-relaxed">
               For any questions about our Refund Policy, please contact us at{" "}
-              <a href="mailto:info@successmentorix.com" className="text-[#17356b] hover:underline font-medium">
-                info@successmentorix.com
+              <a href={`mailto:${org.email}`} className="text-[#17356b] hover:underline font-medium">
+                {org.email}
               </a>
               {" "}or call us at{" "}
-              <a href="tel:+919335512881" className="text-[#17356b] hover:underline font-medium">
-                +91 93355 12881
+              <a href={`tel:${PRIMARY_PHONE}`} className="text-[#17356b] hover:underline font-medium">
+                {formatPhone(PRIMARY_PHONE)}
               </a>. You can also visit our{" "}
               <Link href="/contact" className="text-[#17356b] hover:underline font-medium">
                 Contact page

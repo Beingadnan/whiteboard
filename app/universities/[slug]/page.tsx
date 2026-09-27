@@ -21,10 +21,11 @@ import {
   itemListSchema,
   webPageSchema,
 } from "../../../lib/schema";
+import { ADMISSION_YEAR, listJoin, pageDescription, pageTitle } from "../../../lib/seo";
 
 type Params = { slug: string };
 
-/** Prerender all six universities at build time. */
+/** Prerender every university at build time. */
 export function generateStaticParams(): Params[] {
   return universities.map((u) => ({ slug: u.slug }));
 }
@@ -41,11 +42,23 @@ export async function generateMetadata({
   // Several names already end in "Online" (e.g. "Amity University Online") —
   // don't produce "… Online Online".
   const nameWithMode = /\bonline\b/i.test(u.name) ? u.name : `${u.name} Online`;
-  const title = `${nameWithMode} — Fees, Courses & Admission ${new Date().getFullYear() + 1}`;
-  const description =
-    `${u.name} online degrees: ${u.naacGrade}, UGC-DEB entitled. ` +
-    `Fees from ${u.startingFee}, ${u.courses.length} programmes, ` +
-    `admission process and FAQs. Free counselling from ${SITE_NAME}.`;
+  const degrees = u.courses
+    .map((c) => c.name.replace(/^(online|distance|executive)\s+/i, "").replace(/\s*\(.*\)$/, ""))
+    .filter((d, i, all) => all.indexOf(d) === i);
+  const fromFee = u.startingFee.replace("/Sem", "/sem");
+  const title = pageTitle(
+    `${nameWithMode} Fees ${ADMISSION_YEAR}: Courses & Admission`,
+    `${nameWithMode} Fees ${ADMISSION_YEAR} & Courses`,
+    `${nameWithMode} Fees ${ADMISSION_YEAR}`
+  );
+  const description = pageDescription(
+    `${nameWithMode} fees ${ADMISSION_YEAR}: ${listJoin(degrees.slice(0, 5))} from ${fromFee}. ` +
+      `${u.naacGrade}, UGC-DEB entitled. Fee structure & admission process.`,
+    `${nameWithMode} fees ${ADMISSION_YEAR}: ${listJoin(degrees.slice(0, 4))} from ${fromFee}. ` +
+      `${u.naacGrade}, UGC-DEB entitled. Full fee structure & admission.`,
+    `${nameWithMode} fees ${ADMISSION_YEAR}: ${listJoin(degrees.slice(0, 3))} from ${fromFee}. ` +
+      `${u.naacGrade}, UGC-DEB entitled. Fee structure & admission.`
+  );
   const canonical = `/universities/${u.slug}`;
 
   return {
@@ -55,13 +68,13 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: canonical,
-      title,
+      title: title.absolute,
       description,
       images: [{ url: u.image, width: 1200, height: 630, alt: `${u.name} campus` }],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: title.absolute,
       description,
       images: [u.image],
     },

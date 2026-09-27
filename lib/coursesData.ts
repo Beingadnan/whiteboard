@@ -174,9 +174,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "QS Ranked #1", "WES Accredited", "AIU"],
-        totalFee: "₹1,99,000",
-        semesterFee: "₹49,750/sem",
-        emiStarts: "₹4,150/mo",
+        totalFee: "₹2,25,000",
+        semesterFee: "₹56,300/sem",
+        emiStarts: "₹4,690/mo",
         rating: 4.9,
         reviewsCount: 1420,
         image: "/university/amity-noida-campus.jpg",
@@ -198,9 +198,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A++",
         approvals: ["UGC-DEB", "NAAC A++", "AICTE", "WES"],
-        totalFee: "₹1,75,000",
-        semesterFee: "₹43,750/sem",
-        emiStarts: "₹3,650/mo",
+        totalFee: "₹1,80,000",
+        semesterFee: "₹45,000/sem",
+        emiStarts: "₹3,750/mo",
         rating: 4.8,
         reviewsCount: 1250,
         image: "/university/manipal_campus_premium.jpg",
@@ -222,15 +222,15 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "AICTE", "AIU"],
-        totalFee: "₹1,10,000",
-        semesterFee: "₹27,500/sem",
-        emiStarts: "₹2,290/mo",
+        totalFee: "₹1,20,000",
+        semesterFee: "₹30,000/sem",
+        emiStarts: "₹2,500/mo",
         rating: 4.7,
         reviewsCount: 980,
         image: "/university/sikkim-manipal-campus.jpg",
         highlights: [
           "Over 28 years of academic excellence and distance heritage",
-          "Pocket-friendly semester fee of ₹27,500",
+          "Pocket-friendly semester fee of ₹30,000",
           "5,00,000+ Alumni network worldwide",
           "AI-proctored flexible weekend online examinations"
         ],
@@ -259,60 +259,12 @@ export const degreePrograms: DegreeProgram[] = [
           "Full placement cell support with resume & interview mentoring"
         ],
         specializations: ["Marketing", "Finance", "Human Resources", "Information Technology", "Business Analytics"]
-      },
-      {
-        university: "Mangalayatan University",
-        universitySlug: "mangalayatan-university",
-        universityShortName: "Mangalayatan Online",
-        courseSlug: "online-mba-mangalayatan-university",
-        courseTitle: "Online MBA (Mangalayatan University)",
-        duration: "2 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC-DEB", "AICTE", "NAAC A+", "AIU"],
-        totalFee: "₹2,70,000",
-        semesterFee: "₹67,500/sem",
-        emiStarts: "₹5,625/mo",
-        rating: 4.6,
-        reviewsCount: 650,
-        image: "/university/MangalayatanUniversity.png",
-        highlights: [
-          "UGC-DEB recognized degree equivalent to on-campus program",
-          "Tailored for working executives, entrepreneurs, and remote learners",
-          "Flexible online exam schedules from the comfort of your home",
-          "Comprehensive live doubt sessions and digital library"
-        ],
-        specializations: ["Marketing Management", "Finance Management", "HR Management", "International Business", "Operations"]
-      },
-      {
-        university: "MIT University",
-        universitySlug: "mit-university",
-        universityShortName: "MIT",
-        courseSlug: "online-mba-mit-university",
-        courseTitle: "Executive / Online MBA (MIT University)",
-        duration: "2 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC", "AICTE", "NBA", "NAAC A+"],
-        totalFee: "₹1,18,000",
-        semesterFee: "₹29,500/sem",
-        emiStarts: "₹2,450/mo",
-        rating: 4.8,
-        reviewsCount: 710,
-        image: "/university/MITUniversity.jpeg",
-        highlights: [
-          "Prestigious engineering & technology institute legacy",
-          "Curriculum curated by premier corporate and academic veterans",
-          "Industry-mentored capstone projects with high placement ROI",
-          "Special admission scholarship fee discount at ₹88,500"
-        ],
-        specializations: ["Technology Management", "Operations Management", "Marketing", "Strategic Finance"]
       }
     ],
     faqs: [
       {
         question: "Is an Online MBA degree valid for government jobs and UPSC?",
-        answer: "Yes, 100%. As per UGC notification, an Online MBA awarded by UGC-DEB recognized universities (Amity, Manipal, SMU, Uttaranchal, Mangalayatan) is legally equivalent to a traditional on-campus regular MBA for all Central and State Government examinations, PSU recruitments, and corporate promotions."
+        answer: "Yes, 100%. As per UGC notification, an Online MBA awarded by UGC-DEB recognized universities (Amity, Manipal, SMU, Uttaranchal) is legally equivalent to a traditional on-campus regular MBA for all Central and State Government examinations, PSU recruitments, and corporate promotions."
       },
       {
         question: "Can I do an Online MBA while working full-time?",
@@ -324,7 +276,7 @@ export const degreePrograms: DegreeProgram[] = [
       },
       {
         question: "What are the payment options and EMI plans available?",
-        answer: "Universities provide semester-wise fee payments as well as 0% interest No-Cost EMI plans through partner banks starting from ₹2,290 per month."
+        answer: "Universities provide semester-wise fee payments as well as 0% interest No-Cost EMI plans through partner banks starting from ₹2,500 per month."
       }
     ]
   },
@@ -402,9 +354,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "WES", "AIU"],
-        totalFee: "₹1,50,000",
-        semesterFee: "₹25,000/sem",
-        emiStarts: "₹2,080/mo",
+        totalFee: "₹1,75,000",
+        semesterFee: "₹29,200/sem",
+        emiStarts: "₹2,430/mo",
         rating: 4.8,
         reviewsCount: 1450,
         image: "/university/amity-noida-campus.jpg",
@@ -426,9 +378,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A++",
         approvals: ["UGC-DEB", "NAAC A++", "AICTE", "WES"],
-        totalFee: "₹1,35,000",
-        semesterFee: "₹22,500/sem",
-        emiStarts: "₹1,875/mo",
+        totalFee: "₹1,39,500",
+        semesterFee: "₹23,250/sem",
+        emiStarts: "₹1,940/mo",
         rating: 4.8,
         reviewsCount: 1100,
         image: "/university/manipal_campus_premium.jpg",
@@ -463,60 +415,12 @@ export const degreePrograms: DegreeProgram[] = [
           "Career guidance with resume preparation"
         ],
         specializations: ["Software Engineering", "Web Technologies", "Database Management"]
-      },
-      {
-        university: "Sikkim Manipal University",
-        universitySlug: "sikkim-manipal-university",
-        universityShortName: "SMU",
-        courseSlug: "online-bca-sikkim-manipal-university",
-        courseTitle: "Online / Distance BCA (Sikkim Manipal University)",
-        duration: "3 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC-DEB", "NAAC A+", "AICTE"],
-        totalFee: "₹75,000",
-        semesterFee: "₹12,500/sem",
-        emiStarts: "₹1,050/mo",
-        rating: 4.6,
-        reviewsCount: 890,
-        image: "/university/sikkim-manipal-campus.jpg",
-        highlights: [
-          "Highly affordable semester fee of ₹12,500",
-          "28+ Years of academic heritage in distance computing",
-          "Weekend proctored online examinations",
-          "5,00,000+ Global alumni base"
-        ],
-        specializations: ["Computer Applications", "Networking", "Database Systems"]
-      },
-      {
-        university: "Mangalayatan University",
-        universitySlug: "mangalayatan-university",
-        universityShortName: "Mangalayatan Online",
-        courseSlug: "online-bca-mangalayatan-university",
-        courseTitle: "Online BCA (Mangalayatan University)",
-        duration: "3 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC-DEB", "NAAC A+", "AICTE"],
-        totalFee: "₹1,20,000",
-        semesterFee: "₹20,000/sem",
-        emiStarts: "₹1,670/mo",
-        rating: 4.6,
-        reviewsCount: 520,
-        image: "/university/MangalayatanUniversity.png",
-        highlights: [
-          "UGC approved degree valid for all MCA and IT master programs",
-          "Self-paced digital learning modules with recorded sessions",
-          "Zero-stress online examination portal",
-          "Installment assistance available"
-        ],
-        specializations: ["Web Development", "Python Programming", "Software Systems"]
       }
     ],
     faqs: [
       {
         question: "Can I do BCA online without Mathematics in 12th?",
-        answer: "Yes! Most online universities (Amity, MUJ, Uttaranchal, Mangalayatan) allow 12th graduates from Arts, Commerce, or Science to enroll in Online BCA with introductory bridge courses in computing math."
+        answer: "Yes! Most online universities (Amity, MUJ, Uttaranchal) allow 12th graduates from Arts, Commerce, or Science to enroll in Online BCA with introductory bridge courses in computing math."
       },
       {
         question: "Is Online BCA eligible for MCA or master's degrees?",
@@ -539,7 +443,7 @@ export const degreePrograms: DegreeProgram[] = [
     duration: "2 Years",
     mode: "100% Online (Virtual Labs)",
     tagline: "Advance into Lead Software Architect, Cloud DevOps, and AI / Machine Learning Roles",
-    description: "Compare top UGC & AICTE recognized Online MCA programs from Amity, Manipal Jaipur, SMU, Uttaranchal, MIT, and Mangalayatan.",
+    description: "Compare top UGC & AICTE recognized Online MCA programs from Amity, Manipal Jaipur, SMU and Uttaranchal.",
     fullDescription: "Online MCA is a specialized 2-year postgraduate program designed to transform graduates and junior developers into senior software architects, cloud leaders, and AI specialists. It blends advanced algorithmic thinking with cutting-edge industry frameworks.",
     averageSalary: "₹6.8 LPA - ₹15.5 LPA",
     careerRoles: [
@@ -597,9 +501,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "AICTE", "NAAC A+", "WES"],
-        totalFee: "₹1,70,000",
-        semesterFee: "₹42,500/sem",
-        emiStarts: "₹3,540/mo",
+        totalFee: "₹1,99,000",
+        semesterFee: "₹49,800/sem",
+        emiStarts: "₹4,150/mo",
         rating: 4.9,
         reviewsCount: 1320,
         image: "/university/amity-noida-campus.jpg",
@@ -643,14 +547,14 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "AICTE"],
-        totalFee: "₹98,000",
-        semesterFee: "₹24,500/sem",
-        emiStarts: "₹2,040/mo",
+        totalFee: "₹1,10,000",
+        semesterFee: "₹27,500/sem",
+        emiStarts: "₹2,290/mo",
         rating: 4.7,
         reviewsCount: 810,
         image: "/university/sikkim-manipal-campus.jpg",
         highlights: [
-          "Pocket-friendly total fee under ₹1 Lakh",
+          "Total programme fee ₹1,10,000",
           "28+ Years legacy in distance technical education",
           "Proctored weekend examinations",
           "5 Lakh+ alumni network"
@@ -678,29 +582,6 @@ export const degreePrograms: DegreeProgram[] = [
           "High ROI and placement counseling support",
           "Hands-on coding labs"
         ]
-      },
-      {
-        university: "MIT University",
-        universitySlug: "mit-university",
-        universityShortName: "MIT",
-        courseSlug: "online-mca-mit-university",
-        courseTitle: "Executive MCA (MIT University)",
-        duration: "2 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC", "AICTE", "NBA", "NAAC A+"],
-        totalFee: "₹1,45,000",
-        semesterFee: "₹36,250/sem",
-        emiStarts: "₹3,020/mo",
-        rating: 4.8,
-        reviewsCount: 540,
-        image: "/university/MITUniversity.jpeg",
-        highlights: [
-          "Prestigious MIT engineering institute pedigree",
-          "Live software capstones mentored by tech leads",
-          "Advanced enterprise architecture curriculum",
-          "Strong placement ties with tech MNCs"
-        ]
       }
     ],
     faqs: [
@@ -725,7 +606,7 @@ export const degreePrograms: DegreeProgram[] = [
     duration: "3 Years",
     mode: "100% Online (UGC Entitled)",
     tagline: "Build solid business leadership, marketing, and finance fundamentals right after 12th",
-    description: "Compare accredited Online BBA degrees from Amity, Manipal Jaipur, SMU, Uttaranchal, and Mangalayatan with zero-cost EMI plans.",
+    description: "Compare accredited Online BBA degrees from Amity, Manipal Jaipur, SMU and Uttaranchal with zero-cost EMI plans.",
     fullDescription: "Online BBA is a 3-year undergraduate management program designed to instill critical business acumen, marketing strategies, financial analysis, organizational leadership, and entrepreneurial problem-solving.",
     averageSalary: "₹4.0 LPA - ₹8.0 LPA",
     careerRoles: [
@@ -785,9 +666,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "WES", "AIU"],
-        totalFee: "₹1,65,000",
-        semesterFee: "₹27,500/sem",
-        emiStarts: "₹2,300/mo",
+        totalFee: "₹1,99,000",
+        semesterFee: "₹33,200/sem",
+        emiStarts: "₹2,760/mo",
         rating: 4.8,
         reviewsCount: 1100,
         image: "/university/amity-noida-campus.jpg",
@@ -808,9 +689,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A++",
         approvals: ["UGC-DEB", "NAAC A++", "AICTE"],
-        totalFee: "₹1,35,000",
-        semesterFee: "₹22,500/sem",
-        emiStarts: "₹1,875/mo",
+        totalFee: "₹1,39,500",
+        semesterFee: "₹23,250/sem",
+        emiStarts: "₹1,940/mo",
         rating: 4.8,
         reviewsCount: 950,
         image: "/university/manipal_campus_premium.jpg",
@@ -843,29 +724,6 @@ export const degreePrograms: DegreeProgram[] = [
           "High quality LMS and recorded lectures",
           "Placement assistance cell"
         ]
-      },
-      {
-        university: "Mangalayatan University",
-        universitySlug: "mangalayatan-university",
-        universityShortName: "Mangalayatan Online",
-        courseSlug: "online-bba-mangalayatan-university",
-        courseTitle: "Online BBA (Mangalayatan University)",
-        duration: "3 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC-DEB", "NAAC A+", "AIU"],
-        totalFee: "₹2,25,000",
-        semesterFee: "₹37,500/sem",
-        emiStarts: "₹3,125/mo",
-        rating: 4.6,
-        reviewsCount: 470,
-        image: "/university/MangalayatanUniversity.png",
-        highlights: [
-          "UGC approved degree valid for all MBA entrance exams (CAT/XAT/GMAT)",
-          "Flexible online exam timetable",
-          "Dedicated student mentor",
-          "EMI options available"
-        ]
       }
     ],
     faqs: [
@@ -886,7 +744,7 @@ export const degreePrograms: DegreeProgram[] = [
     duration: "3 Years",
     mode: "100% Online (UGC Entitled)",
     tagline: "Master Financial Accounting, Corporate Taxation, Auditing, and Corporate Law",
-    description: "Compare UGC-approved Online B.Com degrees from Amity, Manipal Jaipur, SMU, and Mangalayatan under ₹1 Lakh total fee.",
+    description: "Compare UGC-approved Online B.Com degrees from Amity, Manipal Jaipur and SMU, with total fees from ₹75,000.",
     fullDescription: "Online B.Com is a rigorous 3-year commerce program offering comprehensive knowledge in Financial Accounting, Auditing Standards, Income Tax & GST laws, Corporate Finance, and Banking Operations.",
     averageSalary: "₹3.8 LPA - ₹7.0 LPA",
     careerRoles: ["Accountant", "Tax Consultant", "Audit Associate", "Financial Analyst", "Banking Operations Executive"],
@@ -917,17 +775,17 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "WES"],
-        totalFee: "₹99,000",
-        semesterFee: "₹16,500/sem",
-        emiStarts: "₹1,375/mo",
+        totalFee: "₹1,15,000",
+        semesterFee: "₹19,200/sem",
+        emiStarts: "₹1,600/mo",
         rating: 4.7,
         reviewsCount: 1280,
         image: "/university/amity-noida-campus.jpg",
         highlights: [
           "ACCA aligned curriculum options",
-          "Total fee under ₹1 Lakh",
+          "One-time payment option at ₹1,01,200",
           "WES recognized degree",
-          "0% EMI starts at ₹1,375/month"
+          "0% EMI starts at ₹1,600/month"
         ]
       },
       {
@@ -975,29 +833,6 @@ export const degreePrograms: DegreeProgram[] = [
           "Flexible AI proctored weekend exams",
           "28+ Years legacy"
         ]
-      },
-      {
-        university: "Mangalayatan University",
-        universitySlug: "mangalayatan-university",
-        universityShortName: "Mangalayatan Online",
-        courseSlug: "online-bcom-mangalayatan-university",
-        courseTitle: "Online B.Com (Mangalayatan University)",
-        duration: "3 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC-DEB", "NAAC A+"],
-        totalFee: "₹1,20,000",
-        semesterFee: "₹20,000/sem",
-        emiStarts: "₹1,670/mo",
-        rating: 4.6,
-        reviewsCount: 420,
-        image: "/university/MangalayatanUniversity.png",
-        highlights: [
-          "UGC approved degree valid for CA/CS/CMA foundation",
-          "Interactive LMS with complete study material",
-          "Flexible installments",
-          "Dedicated academic counselor support"
-        ]
       }
     ],
     faqs: [
@@ -1018,7 +853,7 @@ export const degreePrograms: DegreeProgram[] = [
     duration: "2 Years",
     mode: "100% Online (UGC Entitled)",
     tagline: "Advance your career in Corporate Finance, Financial Modeling, and International Taxation",
-    description: "Compare accredited Online M.Com programs from Amity, Manipal Jaipur, and Mangalayatan for Ph.D. & NET eligibility.",
+    description: "Compare accredited Online M.Com programs from Amity, Manipal Jaipur and SMU for Ph.D. & NET eligibility.",
     fullDescription: "Online M.Com is a specialized 2-year postgraduate program offering deep mastery in International Accounting Standards (IFRS), Financial Risk Management, Corporate Tax Laws, and Capital Markets.",
     averageSalary: "₹5.0 LPA - ₹9.5 LPA",
     careerRoles: ["Senior Financial Analyst", "Corporate Tax Consultant", "Finance Manager", "Auditor", "Lecturer / Professor (with UGC-NET)"],
@@ -1048,9 +883,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "WES"],
-        totalFee: "₹1,20,000",
-        semesterFee: "₹30,000/sem",
-        emiStarts: "₹2,500/mo",
+        totalFee: "₹1,50,000",
+        semesterFee: "₹37,500/sem",
+        emiStarts: "₹3,120/mo",
         rating: 4.6,
         reviewsCount: 650,
         image: "/university/amity-noida-campus.jpg",
@@ -1083,29 +918,6 @@ export const degreePrograms: DegreeProgram[] = [
           "Dedicated career services and placement drives",
           "AI-proctored online exams"
         ]
-      },
-      {
-        university: "Mangalayatan University",
-        universitySlug: "mangalayatan-university",
-        universityShortName: "Mangalayatan Online",
-        courseSlug: "online-mcom-mangalayatan-university",
-        courseTitle: "Online M.Com (Mangalayatan University)",
-        duration: "2 Years",
-        mode: "100% Online",
-        naacGrade: "NAAC A+",
-        approvals: ["UGC-DEB", "NAAC A+"],
-        totalFee: "₹60,000",
-        semesterFee: "₹15,000/sem",
-        emiStarts: "₹1,250/mo",
-        rating: 4.6,
-        reviewsCount: 380,
-        image: "/university/MangalayatanUniversity.png",
-        highlights: [
-          "Most affordable total fee of ₹60,000 total",
-          "Valid for UGC NET and state government lectureship exams",
-          "Self-paced learning portal",
-          "Installment payment support"
-        ]
       }
     ],
     faqs: [
@@ -1126,7 +938,7 @@ export const degreePrograms: DegreeProgram[] = [
     duration: "3 Years",
     mode: "100% Online (UGC Entitled)",
     tagline: "Strong foundation in Political Science, English Literature, History, and Sociology for Civil Services",
-    description: "Compare affordable Online BA degrees from Amity, Uttaranchal, SMU, and Mangalayatan starting from ₹10,200/sem.",
+    description: "Compare affordable Online BA degrees from Amity, Uttaranchal and SMU starting from ₹10,200/sem.",
     fullDescription: "Online BA is a flexible 3-year humanities program ideal for students preparing for UPSC, State PSC, SSC, or looking to build careers in content, public policy, and social sectors.",
     averageSalary: "₹3.5 LPA - ₹6.5 LPA",
     careerRoles: ["Civil Services / Govt Aspirant", "Content Specialist", "Public Relations Executive", "Social Work Coordinator", "Research Assistant"],
@@ -1156,9 +968,9 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "WES"],
-        totalFee: "₹99,000",
-        semesterFee: "₹16,500/sem",
-        emiStarts: "₹1,375/mo",
+        totalFee: "₹1,15,000",
+        semesterFee: "₹19,200/sem",
+        emiStarts: "₹1,600/mo",
         rating: 4.6,
         reviewsCount: 750,
         image: "/university/amity-noida-campus.jpg",
@@ -1248,13 +1060,13 @@ export const degreePrograms: DegreeProgram[] = [
         mode: "100% Online",
         naacGrade: "NAAC A+",
         approvals: ["UGC-DEB", "NAAC A+", "WES"],
-        totalFee: "₹1,30,000",
-        semesterFee: "₹32,500/sem",
-        emiStarts: "₹2,700/mo",
+        totalFee: "₹1,50,000",
+        semesterFee: "₹37,500/sem",
+        emiStarts: "₹3,120/mo",
         rating: 4.6,
         reviewsCount: 680,
         image: "/university/amity-noida-campus.jpg",
-        highlights: ["Specializations in English & Sociology", "UGC-NET & Ph.D. eligible", "WES accredited", "Digital LMS"]
+        highlights: ["Public Policy & Governance or Journalism & Mass Communication", "UGC-NET & Ph.D. eligible", "WES accredited", "Digital LMS"]
       },
       {
         university: "Manipal University Jaipur",
@@ -1339,9 +1151,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.9,
     reviewsCount: 1420,
     students: "15,000+",
-    fee: "₹1,99,000",
-    semesterFee: "₹49,750/sem",
-    emi: "₹4,150/mo",
+    fee: "₹2,25,000",
+    semesterFee: "₹56,300/sem",
+    emi: "₹4,690/mo",
     image: "/courses/mba_premium.jpg",
     tag: "QS #1 Ranked",
     programStructure: [
@@ -1376,12 +1188,12 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Bachelor's Degree (10+2+3) in any discipline from any recognized University with minimum 50% marks (45% for reserved category).",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,99,000" },
-      annualFee: { prime: "₹99,500/year" },
-      semesterFee: { prime: "₹49,750/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹2,25,000" },
+      annualFee: { prime: "₹1,06,880/year" },
+      semesterFee: { prime: "₹56,300/sem" },
       semesters: 4,
-      note: "0% interest No-Cost EMI starts at ₹4,150/month with leading banking partners."
+      note: "0% interest No-Cost EMI starts at ₹4,690/month with leading banking partners."
     }
   },
   {
@@ -1410,9 +1222,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.8,
     reviewsCount: 1250,
     students: "12,000+",
-    fee: "₹1,75,000",
-    semesterFee: "₹43,750/sem",
-    emi: "₹3,650/mo",
+    fee: "₹1,80,000",
+    semesterFee: "₹45,000/sem",
+    emi: "₹3,750/mo",
     image: "/courses/mba_premium.jpg",
     tag: "NAAC A++",
     programStructure: [
@@ -1437,12 +1249,12 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Graduate degree (10+2+3) in any discipline from a recognized University with at least 50% aggregate marks (45% for reserved category).",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,75,000" },
-      annualFee: { prime: "₹87,500/year" },
-      semesterFee: { prime: "₹43,750/sem" },
+      admissionFee: "₹500",
+      fullFee: { prime: "₹1,80,000" },
+      annualFee: { prime: "₹90,000/year" },
+      semesterFee: { prime: "₹45,000/sem" },
       semesters: 4,
-      note: "0% interest No-Cost EMI starts at ₹3,650/month with zero processing fees."
+      note: "0% interest No-Cost EMI starts at ₹3,750/month with zero processing fees."
     }
   },
   {
@@ -1463,7 +1275,7 @@ export const allCourses: CourseDetailItem[] = [
     fullDescription: "Sikkim Manipal University's Online MBA has empowered over 500,000 alumni across India and abroad. Designed for working executives, this program offers affordable semester installment schedules, self-paced recorded lessons, and digital study materials.",
     highlights: [
       "UGC-DEB and NAAC A+ accredited program",
-      "Affordable semester fee of just ₹27,500",
+      "Affordable semester fee of just ₹30,000",
       "Large 5 Lakh+ global alumni network",
       "AI proctored weekend online examinations"
     ],
@@ -1471,9 +1283,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.7,
     reviewsCount: 980,
     students: "18,000+",
-    fee: "₹1,10,000",
-    semesterFee: "₹27,500/sem",
-    emi: "₹2,290/mo",
+    fee: "₹1,20,000",
+    semesterFee: "₹30,000/sem",
+    emi: "₹2,500/mo",
     image: "/courses/mba_premium.jpg",
     tag: "High Value",
     programStructure: [
@@ -1497,9 +1309,9 @@ export const allCourses: CourseDetailItem[] = [
     eligibility: "Graduation in any stream from recognized university with minimum 50% aggregate marks.",
     feeStructure: {
       admissionFee: "₹500",
-      fullFee: { prime: "₹1,10,000" },
-      annualFee: { prime: "₹55,000/year" },
-      semesterFee: { prime: "₹27,500/sem" },
+      fullFee: { prime: "₹1,20,000" },
+      annualFee: { prime: "₹60,000/year" },
+      semesterFee: { prime: "₹30,000/sem" },
       semesters: 4,
       note: "Pocket-friendly installment options available."
     }
@@ -1542,114 +1354,16 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Graduation with minimum 50% marks from a recognized university.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "Nil (exam fee ₹2,500/sem)",
       fullFee: { prime: "₹1,40,000" },
-      annualFee: { prime: "₹70,000/year" },
+      annualFee: { prime: "₹47,000/year" },
       semesterFee: { prime: "₹24,500/sem" },
       semesters: 4,
       note: "Special one-time payment discount available at ₹94,000 total."
     }
   },
-  {
-    id: 5,
-    slug: "online-mba-mangalayatan-university",
-    degreeSlug: "mba-online",
-    title: "Online MBA - Mangalayatan University",
-    shortTitle: "Online MBA (Mangalayatan)",
-    category: "business",
-    categoryLabel: "Management",
-    university: "Mangalayatan University",
-    universitySlug: "mangalayatan-university",
-    universityShortName: "Mangalayatan Online",
-    duration: "2 Years",
-    level: "Postgraduate",
-    mode: "100% Online",
-    description: "UGC-DEB and AICTE approved Online MBA focusing on practical business cases, leadership growth, and flexible remote learning.",
-    fullDescription: "Mangalayatan University Online MBA is designed for working executives, business founders, and career changers. It offers UGC recognized education with digital study materials and flexible online examination slots.",
-    highlights: [
-      "UGC-DEB & AICTE Approved Degree",
-      "NAAC A+ Accreditation Standards",
-      "Personalized Academic Mentor Support",
-      "Flexible Weekend Online Exam Slots"
-    ],
-    careerRoles: ["Marketing Manager", "HR Generalist", "Financial Analyst", "Operations Coordinator"],
-    rating: 4.6,
-    reviewsCount: 650,
-    students: "6,200+",
-    fee: "₹2,70,000",
-    semesterFee: "₹67,500/sem",
-    emi: "₹5,625/mo",
-    image: "/courses/mba_premium.jpg",
-    tag: "Flexible",
-    programStructure: [
-      {
-        semester: "Semester 1 to 4",
-        subjects: [
-          { name: "Management Process & Organizational Behavior", credits: 4 },
-          { name: "Marketing Management & Market Strategy", credits: 4 },
-          { name: "Corporate Financial Analysis", credits: 4 },
-          { name: "Specialization Modules (Marketing/HR/Finance)", credits: 16 },
-          { name: "Capstone Project", credits: 6 }
-        ]
-      }
-    ],
-    eligibility: "Graduation in any stream with minimum 50% marks from a recognized university.",
-    feeStructure: {
-      admissionFee: "₹1,000",
-      fullFee: { prime: "₹2,70,000" },
-      annualFee: { prime: "₹1,35,000/year" },
-      semesterFee: { prime: "₹67,500/sem" },
-      semesters: 4,
-      note: "Annual installment options of ₹1,35,000/year available."
-    }
-  },
-  {
-    id: 6,
-    slug: "online-mba-mit-university",
-    degreeSlug: "mba-online",
-    title: "Executive / Online MBA - MIT University",
-    shortTitle: "Online MBA (MIT)",
-    category: "business",
-    categoryLabel: "Management",
-    university: "MIT University",
-    universitySlug: "mit-university",
-    universityShortName: "MIT",
-    duration: "2 Years",
-    level: "Postgraduate",
-    mode: "100% Online",
-    description: "Industry-aligned management program combining technology innovation, engineering leadership, and strategic business frameworks.",
-    fullDescription: "MIT University Online MBA provides hands-on management training rooted in technology, operations, and entrepreneurship. Mentored by senior industry executives.",
-    highlights: ["Prestigious Technical Institute Legacy", "High ROI Placement Network", "Applied Case Studies", "Special Offer Fee ₹88,500"],
-    careerRoles: ["Operations Lead", "Tech Product Manager", "Strategic Planning Head", "Consultant"],
-    rating: 4.8,
-    reviewsCount: 710,
-    students: "7,000+",
-    fee: "₹1,18,000",
-    semesterFee: "₹29,500/sem",
-    emi: "₹2,450/mo",
-    image: "/courses/mba_premium.jpg",
-    tag: "High ROI",
-    programStructure: [
-      {
-        semester: "Semester 1 to 4",
-        subjects: [
-          { name: "Foundations of Modern Business", credits: 8 },
-          { name: "Technology & Operations Leadership", credits: 8 },
-          { name: "Corporate Strategy & Growth", credits: 8 },
-          { name: "Final Master's Capstone", credits: 6 }
-        ]
-      }
-    ],
-    eligibility: "Bachelor's degree with minimum 50% marks.",
-    feeStructure: {
-      admissionFee: "₹1,000",
-      fullFee: { prime: "₹1,18,000" },
-      annualFee: { prime: "₹59,000/year" },
-      semesterFee: { prime: "₹29,500/sem" },
-      semesters: 4,
-      note: "Special discount admission fee at ₹88,500 total."
-    }
-  },
+
+
 
   // 2. BCA Courses
   {
@@ -1673,9 +1387,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.8,
     reviewsCount: 1450,
     students: "14,000+",
-    fee: "₹1,50,000",
-    semesterFee: "₹25,000/sem",
-    emi: "₹2,080/mo",
+    fee: "₹1,75,000",
+    semesterFee: "₹29,200/sem",
+    emi: "₹2,430/mo",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
     tag: "Top Tech UG",
     programStructure: [
@@ -1709,12 +1423,12 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from a recognized board in any stream with minimum 50% aggregate marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,50,000" },
-      annualFee: { prime: "₹50,000/year" },
-      semesterFee: { prime: "₹25,000/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,75,000" },
+      annualFee: { prime: "₹55,420/year" },
+      semesterFee: { prime: "₹29,200/sem" },
       semesters: 6,
-      note: "0% interest EMI starts at ₹2,080/month."
+      note: "0% interest EMI starts at ₹2,430/month."
     }
   },
   {
@@ -1738,9 +1452,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.8,
     reviewsCount: 1100,
     students: "10,500+",
-    fee: "₹1,35,000",
-    semesterFee: "₹22,500/sem",
-    emi: "₹1,875/mo",
+    fee: "₹1,39,500",
+    semesterFee: "₹23,250/sem",
+    emi: "₹1,940/mo",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
     tag: "NAAC A++",
     programStructure: [
@@ -1756,10 +1470,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from a recognized board with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,35,000" },
-      annualFee: { prime: "₹45,000/year" },
-      semesterFee: { prime: "₹22,500/sem" },
+      admissionFee: "₹500",
+      fullFee: { prime: "₹1,39,500" },
+      annualFee: { prime: "₹46,500/year" },
+      semesterFee: { prime: "₹23,250/sem" },
       semesters: 6
     }
   },
@@ -1802,105 +1516,15 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from a recognized board with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "Nil (exam fee ₹2,500/sem)",
       fullFee: { prime: "₹1,20,000" },
-      annualFee: { prime: "₹34,000/year" },
+      annualFee: { prime: "₹32,000/year" },
       semesterFee: { prime: "₹17,000/sem" },
       semesters: 6
     }
   },
-  {
-    id: 10,
-    slug: "online-bca-sikkim-manipal-university",
-    degreeSlug: "bca-online",
-    title: "Online BCA - Sikkim Manipal University (SMU)",
-    shortTitle: "Online BCA (SMU)",
-    category: "technology",
-    categoryLabel: "Computer & IT",
-    university: "Sikkim Manipal University",
-    universitySlug: "sikkim-manipal-university",
-    universityShortName: "SMU",
-    duration: "3 Years",
-    level: "Undergraduate",
-    mode: "100% Online",
-    description: "Affordable distance & online BCA with 28+ years legacy, flexible semester installments, and AI-proctored exams.",
-    fullDescription: "SMU Online BCA covers software fundamentals, computer architecture, networking, and programming at an affordable semester fee of ₹12,500.",
-    highlights: ["Economical ₹12,500/Sem", "28+ Years Academic Heritage", "5 Lakh+ Alumni Network", "UGC Approved"],
-    careerRoles: ["Junior Developer", "Tech Support", "Web Associate", "IT Assistant"],
-    rating: 4.6,
-    reviewsCount: 890,
-    students: "11,000+",
-    fee: "₹75,000",
-    semesterFee: "₹12,500/sem",
-    emi: "₹1,050/mo",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-    tag: "Lowest Fee",
-    programStructure: [
-      {
-        semester: "Year 1 to 3",
-        subjects: [
-          { name: "Computer Architecture & C Programming", credits: 8 },
-          { name: "Data Structures & Java", credits: 8 },
-          { name: "Operating Systems & Networking", credits: 8 },
-          { name: "Project Work", credits: 6 }
-        ]
-      }
-    ],
-    eligibility: "10+2 from a recognized board with minimum 50% marks.",
-    feeStructure: {
-      admissionFee: "₹500",
-      fullFee: { prime: "₹75,000" },
-      annualFee: { prime: "₹25,000/year" },
-      semesterFee: { prime: "₹12,500/sem" },
-      semesters: 6
-    }
-  },
-  {
-    id: 11,
-    slug: "online-bca-mangalayatan-university",
-    degreeSlug: "bca-online",
-    title: "Online BCA - Mangalayatan University",
-    shortTitle: "Online BCA (Mangalayatan)",
-    category: "technology",
-    categoryLabel: "Computer & IT",
-    university: "Mangalayatan University",
-    universitySlug: "mangalayatan-university",
-    universityShortName: "Mangalayatan Online",
-    duration: "3 Years",
-    level: "Undergraduate",
-    mode: "100% Online",
-    description: "Student-friendly UGC recognized BCA with hands-on coding modules and simple installment plans.",
-    fullDescription: "Mangalayatan University Online BCA gives learners strong foundation in computer programming, database design, and web development with recorded lectures.",
-    highlights: ["UGC Recognized", "Self Paced LMS", "Weekend Exams", "Installment Plans"],
-    careerRoles: ["Web Developer", "Software Trainee", "Tech Support", "Database Assistant"],
-    rating: 4.6,
-    reviewsCount: 520,
-    students: "4,500+",
-    fee: "₹1,20,000",
-    semesterFee: "₹20,000/sem",
-    emi: "₹1,670/mo",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-    tag: "Flexible",
-    programStructure: [
-      {
-        semester: "Year 1 to 3",
-        subjects: [
-          { name: "C, C++, Java Programming", credits: 12 },
-          { name: "Web Design & HTML/CSS", credits: 8 },
-          { name: "Database & Python", credits: 8 },
-          { name: "Project", credits: 4 }
-        ]
-      }
-    ],
-    eligibility: "10+2 in any stream from a recognized board.",
-    feeStructure: {
-      admissionFee: "₹1,000",
-      fullFee: { prime: "₹1,20,000" },
-      annualFee: { prime: "₹40,000/year" },
-      semesterFee: { prime: "₹20,000/sem" },
-      semesters: 6
-    }
-  },
+
+
 
   // 3. MCA Courses
   {
@@ -1929,9 +1553,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.9,
     reviewsCount: 1320,
     students: "11,000+",
-    fee: "₹1,70,000",
-    semesterFee: "₹42,500/sem",
-    emi: "₹3,540/mo",
+    fee: "₹1,99,000",
+    semesterFee: "₹49,800/sem",
+    emi: "₹4,150/mo",
     image: "/courses/mca_premium.jpg",
     tag: "Most Popular MCA",
     programStructure: [
@@ -1954,10 +1578,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Bachelor's Degree in BCA / Computer Science / B.Sc IT or any Bachelor's degree with Mathematics with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,70,000" },
-      annualFee: { prime: "₹85,000/year" },
-      semesterFee: { prime: "₹42,500/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,99,000" },
+      annualFee: { prime: "₹94,530/year" },
+      semesterFee: { prime: "₹49,800/sem" },
       semesters: 4
     }
   },
@@ -1999,7 +1623,7 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "BCA / B.Sc IT / Bachelor's with Math with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "₹500",
       fullFee: { prime: "₹1,58,000" },
       annualFee: { prime: "₹79,000/year" },
       semesterFee: { prime: "₹39,500/sem" },
@@ -2044,7 +1668,7 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Graduation in BCA/B.Sc Computer Science or equivalent with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "Nil (exam fee ₹2,500/sem)",
       fullFee: { prime: "₹1,20,000" },
       annualFee: { prime: "₹46,000/year" },
       semesterFee: { prime: "₹24,000/sem" },
@@ -2065,18 +1689,18 @@ export const allCourses: CourseDetailItem[] = [
     duration: "2 Years",
     level: "Postgraduate",
     mode: "100% Online",
-    description: "UGC-DEB recognized 2-year Online MCA with over 28 years legacy, pocket-friendly semester fee of ₹24,500, and proctored exams.",
+    description: "UGC-DEB recognized 2-year Online MCA with over 28 years legacy, semester fee of ₹27,500, and proctored exams.",
     fullDescription: "SMU Online MCA prepares learners for senior software roles with modular e-learning and dedicated faculty mentoring.",
-    highlights: ["Fee ₹24,500/Semester", "NAAC A+ Accredited", "28+ Years Legacy", "Weekend AI-Proctored Exams"],
+    highlights: ["Fee ₹27,500/Semester", "NAAC A+ Accredited", "28+ Years Legacy", "Weekend AI-Proctored Exams"],
     careerRoles: ["Software Developer", "System Administrator", "Data Analyst", "Database Manager"],
     rating: 4.7,
     reviewsCount: 810,
     students: "8,500+",
-    fee: "₹98,000",
-    semesterFee: "₹24,500/sem",
-    emi: "₹2,040/mo",
+    fee: "₹1,10,000",
+    semesterFee: "₹27,500/sem",
+    emi: "₹2,290/mo",
     image: "/courses/mca_premium.jpg",
-    tag: "Under ₹1 Lakh",
+    tag: "Value Pick",
     programStructure: [
       {
         semester: "Semester 1 to 4",
@@ -2090,9 +1714,9 @@ export const allCourses: CourseDetailItem[] = [
     eligibility: "Graduation in BCA or with Math at 10+2 level with minimum 50% marks.",
     feeStructure: {
       admissionFee: "₹500",
-      fullFee: { prime: "₹98,000" },
-      annualFee: { prime: "₹49,000/year" },
-      semesterFee: { prime: "₹24,500/sem" },
+      fullFee: { prime: "₹1,10,000" },
+      annualFee: { prime: "₹55,000/year" },
+      semesterFee: { prime: "₹27,500/sem" },
       semesters: 4
     }
   },
@@ -2119,9 +1743,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.8,
     reviewsCount: 1100,
     students: "9,000+",
-    fee: "₹1,65,000",
-    semesterFee: "₹27,500/sem",
-    emi: "₹2,300/mo",
+    fee: "₹1,99,000",
+    semesterFee: "₹33,200/sem",
+    emi: "₹2,760/mo",
     image: "/courses/bba_premium.jpg",
     tag: "Top UG Business",
     programStructure: [
@@ -2136,10 +1760,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from a recognized educational board with minimum 50% aggregate marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,65,000" },
-      annualFee: { prime: "₹55,000/year" },
-      semesterFee: { prime: "₹27,500/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,99,000" },
+      annualFee: { prime: "₹63,020/year" },
+      semesterFee: { prime: "₹33,200/sem" },
       semesters: 6
     }
   },
@@ -2159,14 +1783,14 @@ export const allCourses: CourseDetailItem[] = [
     mode: "100% Online",
     description: "NAAC A++ accredited BBA program with Coursera certificates, industry projects, and high placement value.",
     fullDescription: "Manipal University Jaipur Online BBA delivers world-class management education with Harvard case studies and Coursera certifications.",
-    highlights: ["NAAC A++ Grade", "Coursera Certifications", "Prestigious Manipal Alumni", "EMI from ₹1,875/mo"],
+    highlights: ["NAAC A++ Grade", "Coursera Certifications", "Prestigious Manipal Alumni", "EMI from ₹1,940/mo"],
     careerRoles: ["Business Associate", "Marketing Specialist", "Sales Lead", "HR Coordinator"],
     rating: 4.8,
     reviewsCount: 950,
     students: "8,500+",
-    fee: "₹1,35,000",
-    semesterFee: "₹22,500/sem",
-    emi: "₹1,875/mo",
+    fee: "₹1,39,500",
+    semesterFee: "₹23,250/sem",
+    emi: "₹1,940/mo",
     image: "/courses/bba_premium.jpg",
     tag: "NAAC A++",
     programStructure: [
@@ -2181,10 +1805,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 in any stream with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,35,000" },
-      annualFee: { prime: "₹45,000/year" },
-      semesterFee: { prime: "₹22,500/sem" },
+      admissionFee: "₹500",
+      fullFee: { prime: "₹1,39,500" },
+      annualFee: { prime: "₹46,500/year" },
+      semesterFee: { prime: "₹23,250/sem" },
       semesters: 6
     }
   },
@@ -2226,9 +1850,9 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from recognized board with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "Nil (exam fee ₹2,500/sem)",
       fullFee: { prime: "₹1,20,000" },
-      annualFee: { prime: "₹34,000/year" },
+      annualFee: { prime: "₹32,000/year" },
       semesterFee: { prime: "₹17,000/sem" },
       semesters: 6
     }
@@ -2251,16 +1875,16 @@ export const allCourses: CourseDetailItem[] = [
     mode: "100% Online (UGC Approved)",
     description: "Rigorous 3-year commerce education covering financial accounting, auditing, corporate governance, and digital commerce.",
     fullDescription: "Amity Online B.Com gives students deep foundational knowledge in business arithmetic, commercial law, corporate financial management, and taxation.",
-    highlights: ["ACCA Aligned Curriculum Options", "Affordable Fee under ₹1 Lakh total", "Flexible Online Examinations", "Recognized Globally"],
+    highlights: ["ACCA Aligned Curriculum Options", "One-Time Fee ₹1,01,200", "Flexible Online Examinations", "Recognized Globally"],
     careerRoles: ["Accountant", "Audit Assistant", "Financial Analyst", "Tax Consultant"],
     rating: 4.7,
     reviewsCount: 1280,
     students: "12,000+",
-    fee: "₹99,000",
-    semesterFee: "₹16,500/sem",
-    emi: "₹1,375/mo",
+    fee: "₹1,15,000",
+    semesterFee: "₹19,200/sem",
+    emi: "₹1,600/mo",
     image: "/courses/bcom_premium.jpg",
-    tag: "Under ₹1 Lakh",
+    tag: "ACCA Option",
     programStructure: [
       {
         semester: "Year 1 to 3",
@@ -2274,10 +1898,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from a recognized board with minimum 50% aggregate marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹99,000" },
-      annualFee: { prime: "₹33,000/year" },
-      semesterFee: { prime: "₹16,500/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,15,000" },
+      annualFee: { prime: "₹36,420/year" },
+      semesterFee: { prime: "₹19,200/sem" },
       semesters: 6
     }
   },
@@ -2319,7 +1943,7 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 in any stream with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "₹500",
       fullFee: { prime: "₹99,000" },
       annualFee: { prime: "₹33,000/year" },
       semesterFee: { prime: "₹16,500/sem" },
@@ -2349,9 +1973,9 @@ export const allCourses: CourseDetailItem[] = [
     rating: 4.6,
     reviewsCount: 650,
     students: "6,000+",
-    fee: "₹1,20,000",
-    semesterFee: "₹30,000/sem",
-    emi: "₹2,500/mo",
+    fee: "₹1,50,000",
+    semesterFee: "₹37,500/sem",
+    emi: "₹3,120/mo",
     image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80",
     tag: "Finance Special",
     programStructure: [
@@ -2367,10 +1991,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Bachelor's Degree in Commerce (B.Com / BBA / Economics) with minimum 50% aggregate marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,20,000" },
-      annualFee: { prime: "₹60,000/year" },
-      semesterFee: { prime: "₹30,000/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,50,000" },
+      annualFee: { prime: "₹71,250/year" },
+      semesterFee: { prime: "₹37,500/sem" },
       semesters: 4
     }
   },
@@ -2412,7 +2036,7 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "B.Com / BBA / Economics graduation with minimum 50% marks.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "₹500",
       fullFee: { prime: "₹1,08,000" },
       annualFee: { prime: "₹54,000/year" },
       semesterFee: { prime: "₹27,000/sem" },
@@ -2437,14 +2061,14 @@ export const allCourses: CourseDetailItem[] = [
     mode: "100% Online (UGC Entitled)",
     description: "Interdisciplinary bachelor's degree in humanities, political science, sociology, and English literature.",
     fullDescription: "The Online BA program offers a flexible foundation in humanities, making it an excellent choice for students preparing for civil services and government competitive exams.",
-    highlights: ["Ideal Foundation for UPSC / State PSC", "Self-Paced Study with Digital LMS", "Affordable ₹16,500/Sem", "UGC-DEB Approved"],
+    highlights: ["Ideal Foundation for UPSC / State PSC", "Self-Paced Study with Digital LMS", "Affordable ₹19,200/Sem", "UGC-DEB Approved"],
     careerRoles: ["Content Writer", "Civil Services Aspirant", "Public Relations Officer", "Social Worker"],
     rating: 4.6,
     reviewsCount: 750,
     students: "7,000+",
-    fee: "₹95,000",
-    semesterFee: "₹16,500/sem",
-    emi: "₹1,320/mo",
+    fee: "₹1,15,000",
+    semesterFee: "₹19,200/sem",
+    emi: "₹1,600/mo",
     image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80",
     tag: "Civil Services",
     programStructure: [
@@ -2460,10 +2084,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 in any stream with minimum 50% marks from a recognized board.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹95,000" },
-      annualFee: { prime: "₹31,600/year" },
-      semesterFee: { prime: "₹16,500/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,15,000" },
+      annualFee: { prime: "₹36,420/year" },
+      semesterFee: { prime: "₹19,200/sem" },
       semesters: 6
     }
   },
@@ -2504,7 +2128,7 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "10+2 from recognized board.",
     feeStructure: {
-      admissionFee: "₹1,200",
+      admissionFee: "Nil (exam fee ₹2,500/sem)",
       fullFee: { prime: "₹72,000" },
       annualFee: { prime: "₹18,400/year" },
       semesterFee: { prime: "₹10,200/sem" },
@@ -2525,16 +2149,16 @@ export const allCourses: CourseDetailItem[] = [
     duration: "2 Years",
     level: "Postgraduate",
     mode: "100% Online (UGC Approved)",
-    description: "Advanced master's degree in humanities with specializations in English, Sociology, and Public Administration.",
+    description: "Online MA in Public Policy & Governance (₹1,50,000) or Journalism & Mass Communication (₹1,90,000).",
     fullDescription: "Amity Online MA is structured for students seeking higher research credentials, academic careers, or specialization in literature, sociology, and governance.",
-    highlights: ["Specializations in English & Sociology", "UGC-NET & Higher Education Eligible", "Comprehensive e-Library Access", "UGC Entitled"],
+    highlights: ["Public Policy & Governance / J&MC Tracks", "UGC-NET & Higher Education Eligible", "Comprehensive e-Library Access", "UGC Entitled"],
     careerRoles: ["Lecturer / Academician", "Editorial Lead", "Policy Analyst", "NGO Project Manager"],
     rating: 4.6,
     reviewsCount: 680,
     students: "5,500+",
-    fee: "₹1,30,000",
-    semesterFee: "₹32,500/sem",
-    emi: "₹2,700/mo",
+    fee: "₹1,50,000",
+    semesterFee: "₹37,500/sem",
+    emi: "₹3,120/mo",
     image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
     tag: "Higher Studies",
     programStructure: [
@@ -2550,10 +2174,10 @@ export const allCourses: CourseDetailItem[] = [
     ],
     eligibility: "Bachelor's Degree in any discipline with minimum 50% marks from a recognized university.",
     feeStructure: {
-      admissionFee: "₹1,200",
-      fullFee: { prime: "₹1,30,000" },
-      annualFee: { prime: "₹65,000/year" },
-      semesterFee: { prime: "₹32,500/sem" },
+      admissionFee: "Nil",
+      fullFee: { prime: "₹1,50,000" },
+      annualFee: { prime: "₹71,250/year" },
+      semesterFee: { prime: "₹37,500/sem" },
       semesters: 4
     }
   }

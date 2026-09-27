@@ -16,21 +16,22 @@ import {
   itemListSchema,
   webPageSchema,
 } from "../lib/schema";
+import { ADMISSION_YEAR as YEAR } from "../lib/seo";
 
-const YEAR = new Date().getFullYear() + 1;
 
 export const metadata: Metadata = {
-  title: `Online MBA, MCA & BBA Admission ${YEAR} — Compare UGC-Approved Universities`,
+  title: { absolute: `Online MBA, MCA & BBA Admission ${YEAR} | SuccessMentorix` },
   description:
-    "Compare UGC-DEB entitled online degrees from Amity, Manipal Jaipur, Sikkim Manipal, Uttaranchal, MIT and Mangalayatan. " +
-    "Published fees, accreditation and eligibility side by side. Free admission counselling.",
+    "Compare online MBA, MCA, BBA & BCA fees at Amity, Manipal Jaipur, Sikkim Manipal & Uttaranchal. " +
+    "UGC-DEB entitled degrees with free admission counselling.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    title: `Online MBA, MCA & BBA Admission ${YEAR} — Compare UGC-Approved Universities`,
+    title: `Online MBA, MCA & BBA Admission ${YEAR} | SuccessMentorix`,
     description:
-      "Six UGC-DEB entitled universities compared on published fees, accreditation and programmes. Free counselling.",
+      "Compare online MBA, MCA, BBA & BCA fees at Amity, Manipal Jaipur, Sikkim Manipal & Uttaranchal. " +
+    "UGC-DEB entitled degrees with free admission counselling.",
     images: [{ url: "/hero-student-studying.jpg", width: 1376, height: 768, alt: "Student studying an online degree" }],
   },
 };
@@ -64,7 +65,7 @@ const faqs = [
   {
     question: "What is the cheapest UGC-approved online MBA in India?",
     answer:
-      "Among the universities listed here, Sikkim Manipal University has the lowest published Online MBA fee at ₹1,10,000 total, followed by Uttaranchal University at ₹1,40,000. Both are NAAC A+ and UGC-DEB entitled, so the degree carries the same standing as more expensive options.",
+      "Among the universities listed here, Sikkim Manipal University has the lowest published Online MBA fee at ₹1,20,000 total, followed by Uttaranchal University at ₹1,40,000. Both are NAAC A+ and UGC-DEB entitled, so the degree carries the same standing as more expensive options.",
   },
 ];
 
@@ -102,7 +103,7 @@ export default function HomePage() {
     webPageSchema({
       name: `Online degree admissions ${YEAR}`,
       description:
-        "Compare UGC-DEB entitled online degree programmes from six Indian universities.",
+        "Compare UGC-DEB entitled online degree programmes from four Indian universities.",
       path: "/",
     }),
     breadcrumbSchema([{ name: "Home", path: "/" }]),
@@ -153,7 +154,7 @@ export default function HomePage() {
                 </h1>
 
                 <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-white/75">
-                  Online MBA, MCA, BBA and more from six UGC-DEB entitled universities —
+                  Online MBA, MCA, BBA and more from four UGC-DEB entitled universities —
                   with published fees, accreditation and eligibility side by side.
                   Counselling is free: we&rsquo;re paid by the universities, never by you.
                 </p>
@@ -242,7 +243,7 @@ export default function HomePage() {
                   Where most students start
                 </h2>
                 <p className="mt-2 text-sm text-[color:var(--text-secondary)]">
-                  Three of our six partner universities. All are UGC-DEB entitled.
+                  Three of our four partner universities. All are UGC-DEB entitled.
                 </p>
               </div>
               <Link href="/universities" className="text-sm font-semibold text-brand-700 hover:text-brand-800 hover:underline">
@@ -407,7 +408,7 @@ export default function HomePage() {
                     </h2>
                     <p className="mt-3 text-sm sm:text-base text-white/75 max-w-2xl">
                       At {cheapestMba.startingFee} it has the lowest published starting fee of
-                      the six, and it is {cheapestMba.naacGrade} and UGC-DEB entitled — so the
+                      the four, and it is {cheapestMba.naacGrade} and UGC-DEB entitled — so the
                       degree carries the same standing as options costing twice as much.
                     </p>
                   </div>

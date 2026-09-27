@@ -16,10 +16,10 @@ import {
   itemListSchema,
   webPageSchema,
 } from "../../../lib/schema";
+import { ADMISSION_YEAR as YEAR, pageDescription, pageTitle } from "../../../lib/seo";
 
 type Params = { city: string };
 
-const YEAR = new Date().getFullYear() + 1;
 
 export function generateStaticParams(): Params[] {
   return targetCities.map((c) => ({ city: c.slug }));
@@ -34,10 +34,23 @@ export async function generateMetadata({
   const c = getCityBySlug(city);
   if (!c) return { title: "City not found" };
 
-  const title = `Online Degrees in ${c.name} ${YEAR} — UGC-Approved Universities & Fees`;
-  const description =
-    `Compare UGC-DEB entitled online MBA, MCA, BBA and BCA programmes available to students in ${c.name}, ${c.region}. ` +
-    `Published fees across ${universities.length} universities, eligibility and free admission counselling.`;
+  const cheapest = [...universities].sort(
+    (a, b) => parseInt(a.startingFee.replace(/[^\d]/g, ""), 10) - parseInt(b.startingFee.replace(/[^\d]/g, ""), 10)
+  )[0];
+  const fromFee = cheapest.startingFee.replace("/Sem", "/sem");
+  const title = pageTitle(
+    `Online MBA & Degrees in ${c.name} ${YEAR}: Fees & Universities`,
+    `Online Degrees in ${c.name} ${YEAR}: UGC Universities & Fees`,
+    `Online Degrees in ${c.name} ${YEAR}: Fees & Universities`
+  );
+  const description = pageDescription(
+    `Online MBA, MCA, BBA & BCA for ${c.name} students in ${YEAR}: compare ${universities.length} UGC-DEB ` +
+      `entitled universities, fees from ${fromFee}, eligibility & free counselling.`,
+    `Online MBA, MCA, BBA & BCA in ${c.name} ${YEAR}: compare ${universities.length} UGC-DEB universities, ` +
+      `fees from ${fromFee}, eligibility & free counselling.`,
+    `Online degrees in ${c.name} ${YEAR}: compare ${universities.length} UGC-DEB universities, fees from ` +
+      `${fromFee} & free counselling.`
+  );
 
   return {
     title,
@@ -46,7 +59,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `/online-degrees/${c.slug}`,
-      title,
+      title: title.absolute,
       description,
     },
   };

@@ -17,17 +17,18 @@ import {
 } from "../../lib/schema";
 
 export const metadata: Metadata = {
-  title: "Free Career Counselling — Choose the Right Online Degree",
+  title: { absolute: "Free Career Counselling for Online Degrees | SuccessMentorix" },
   description:
-    "Free one-to-one career counselling for online degree admissions. Compare UGC-DEB entitled programmes " +
-    "across six universities by fee, eligibility and career outcome. Mon–Sat, 10:00 AM–7:00 PM IST.",
+    "Free one-to-one career counselling to choose the right online MBA, MCA, BBA or BCA. Compare 4 " +
+    "UGC-DEB universities by fee & eligibility. Mon–Sat, 10–7.",
   alternates: { canonical: "/career-counselling" },
   openGraph: {
     type: "website",
     url: "/career-counselling",
-    title: "Free Career Counselling for Online Degrees",
+    title: "Free Career Counselling for Online Degrees | SuccessMentorix",
     description:
-      "One-to-one guidance on choosing an online degree — free, from admission counsellors who are paid by universities, not students.",
+      "Free one-to-one career counselling to choose the right online MBA, MCA, BBA or BCA. Compare 4 " +
+    "UGC-DEB universities by fee & eligibility. Mon–Sat, 10–7.",
   },
 };
 

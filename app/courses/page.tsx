@@ -18,21 +18,20 @@ import {
   parseInr,
   webPageSchema,
 } from "../../lib/schema";
+import { ADMISSION_YEAR as YEAR } from "../../lib/seo";
 
-const YEAR = new Date().getFullYear() + 1;
 
 export const metadata: Metadata = {
-  title: `Online Degree Courses ${YEAR} — MBA, MCA, BBA, BCA Fees & Syllabus`,
+  title: { absolute: `Online Degree Courses ${YEAR}: MBA, MCA, BBA & BCA Fees` },
   description:
-    "Compare UGC-DEB entitled online degrees — MBA, MCA, BBA, BCA, B.Com, M.Com, BA and MA — across six Indian universities. " +
-    "Published fees, curriculum, eligibility and EMI options. Free admission counselling.",
+    `Compare online MBA, MCA, BBA, BCA, B.Com, M.Com, BA & MA fees for ${YEAR} across 4 UGC-DEB universities. Syllabus, eligibility & free counselling.`,
   alternates: { canonical: "/courses" },
   openGraph: {
     type: "website",
     url: "/courses",
-    title: `Online Degree Courses ${YEAR} — Compare Fees & Syllabus`,
+    title: `Online Degree Courses ${YEAR}: MBA, MCA, BBA & BCA Fees`,
     description:
-      "UGC-DEB entitled online degrees across six universities, compared on published fees, curriculum and eligibility.",
+      `Compare online MBA, MCA, BBA, BCA, B.Com, M.Com, BA & MA fees for ${YEAR} across 4 UGC-DEB universities. Syllabus, eligibility & free counselling.`,
   },
 };
 
@@ -116,7 +115,7 @@ export default function CoursesPage() {
                 Online degree courses in India
               </h1>
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-[color:var(--text-secondary)]">
-                Eight UGC-DEB entitled degrees, offered across six universities. Start with
+                Eight UGC-DEB entitled degrees, offered across four universities. Start with
                 the degree, then compare which university offers it best — on published fee,
                 curriculum and accreditation.
               </p>

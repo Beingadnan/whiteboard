@@ -105,14 +105,35 @@ const nextConfig: NextConfig = {
       '/uttaranchal-university-online': 'uttaranchal-university',
       '/sikkim-manipal-university-online': 'sikkim-manipal-university',
       '/manipal-university-jaipur-online': 'manipal-university-jaipur',
-      '/mit-university-online': 'mit-university',
-      '/mangalayatan-university-online': 'mangalayatan-university',
     };
-    return Object.entries(map).map(([source, slug]) => ({
-      source,
-      destination: `/universities/${slug}`,
-      permanent: true,
-    }));
+    // MIT, Mangalayatan and SMU's BCA are no longer listed. Their old university and
+    // course URLs point at the nearest live page instead of 404ing.
+    const retired: Record<string, string> = {
+      '/mit-university-online': '/universities',
+      '/mangalayatan-university-online': '/universities',
+      '/universities/mit-university': '/universities',
+      '/universities/mangalayatan-university': '/universities',
+      '/courses/online-mba-mit-university': '/courses/mba-online',
+      '/courses/online-mca-mit-university': '/courses/mca-online',
+      '/courses/online-mba-mangalayatan-university': '/courses/mba-online',
+      '/courses/online-bca-mangalayatan-university': '/courses/bca-online',
+      '/courses/online-bba-mangalayatan-university': '/courses/bba-online',
+      '/courses/online-bcom-mangalayatan-university': '/courses/bcom-online',
+      '/courses/online-mcom-mangalayatan-university': '/courses/mcom-online',
+      '/courses/online-bca-sikkim-manipal-university': '/courses/bca-online',
+    };
+    return [
+      ...Object.entries(map).map(([source, slug]) => ({
+        source,
+        destination: `/universities/${slug}`,
+        permanent: true,
+      })),
+      ...Object.entries(retired).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
 };
 

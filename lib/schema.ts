@@ -48,13 +48,15 @@ export function organizationSchema(): Json {
       addressRegion: org.address.region,
       addressCountry: org.address.country,
     },
-    contactPoint: org.phones.map((phone) => ({
-      "@type": "ContactPoint",
-      telephone: phone,
-      contactType: "admissions",
-      areaServed: "IN",
-      availableLanguage: ["en", "hi"],
-    })),
+    contactPoint: [
+      ...org.phones.map((phone) => ({
+        "@type": "ContactPoint",
+        telephone: phone,
+        contactType: "admissions",
+        areaServed: "IN",
+        availableLanguage: ["en", "hi"],
+      })),
+    ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: businessHours.days,

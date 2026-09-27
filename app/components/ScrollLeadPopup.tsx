@@ -269,8 +269,6 @@ export default function ScrollLeadPopup() {
                 <option value="Manipal University Jaipur">Manipal University Jaipur</option>
                 <option value="Sikkim Manipal University">Sikkim Manipal University</option>
                 <option value="Uttaranchal University">Uttaranchal University</option>
-                <option value="MIT University">MIT University</option>
-                <option value="Mangalayatan University">Mangalayatan University</option>
                 <option value="Any / Best Recommended">Any / Best Recommended</option>
               </select>
             </div>

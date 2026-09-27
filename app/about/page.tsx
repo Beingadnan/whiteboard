@@ -13,17 +13,18 @@ import {
 } from "../../lib/schema";
 
 export const metadata: Metadata = {
-  title: "About Us — Free Online Degree Admission Counselling",
+  title: { absolute: "About SuccessMentorix: Online Degree Admission Experts" },
   description:
-    `${SITE_NAME} helps students and working professionals compare and enrol in UGC-DEB entitled ` +
-    "online degrees from six Indian universities. Counselling is free — we're paid by the universities, not by students.",
+    "SuccessMentorix is a Noida-based admission partner for UGC-DEB online degrees from Amity, " +
+    "Manipal Jaipur, Sikkim Manipal & Uttaranchal. Free for students.",
   alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
     url: "/about",
-    title: `About ${SITE_NAME}`,
+    title: "About SuccessMentorix: Online Degree Admission Experts",
     description:
-      "Independent admission counselling for UGC-DEB entitled online degrees. Free for students.",
+      "SuccessMentorix is a Noida-based admission partner for UGC-DEB online degrees from Amity, " +
+    "Manipal Jaipur, Sikkim Manipal & Uttaranchal. Free for students.",
   },
 };
 
@@ -114,7 +115,7 @@ export default function AboutPage() {
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-[color:var(--text-secondary)]">
                 {SITE_NAME} is an admission discovery service for online and distance
                 higher education. We help students and working professionals compare
-                UGC-DEB entitled degrees across six universities and enrol in the one that
+                UGC-DEB entitled degrees across four universities and enrol in the one that
                 actually fits — with free counselling throughout.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">

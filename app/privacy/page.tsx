@@ -2,9 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "SuccessMentorix Privacy Policy – Learn how we collect, use, and protect your personal information.",
+  title: { absolute: "Privacy Policy | SuccessMentorix" },
+  description:
+    "How SuccessMentorix collects, uses and protects the personal details you share when you request " +
+    "online degree admission counselling.",
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    type: "website",
+    url: "/privacy",
+    title: "Privacy Policy | SuccessMentorix",
+    description:
+      "How SuccessMentorix collects, uses and protects the personal details you share when you request " +
+      "online degree admission counselling.",
+  },
 };
 
 export default function PrivacyPolicy() {
