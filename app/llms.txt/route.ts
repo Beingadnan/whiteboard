@@ -1,16 +1,7 @@
 import { NextResponse } from "next/server";
 
-import {
-  SITE_NAME,
-  SITE_URL,
-  businessHours,
-  org,
-  targetCities,
-} from "../../lib/site";
-import { universities } from "../../lib/universitiesData";
-import { degreePrograms } from "../../lib/coursesData";
-import { everyCourse } from "../../lib/derivedCourses";
-import { comparisonPairs } from "../../lib/comparisons";
+import { formatPhone, getCatalog, getComparisonPairs, inr, perMonth } from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * /llms.txt — a plain-text map of the site for LLM crawlers and answer engines.
@@ -22,7 +13,11 @@ import { comparisonPairs } from "../../lib/comparisons";
  */
 export const dynamic = "force-static";
 
-export function GET() {
+export async function GET() {
+  const { settings, universities, degrees: degreePrograms, offerings: everyCourse, cities } = await getCatalog();
+  const comparisonPairs = await getComparisonPairs();
+  const SITE_NAME = settings.siteName;
+  const hours = settings.hours;
   const L: string[] = [];
 
   L.push(`# ${SITE_NAME}`);
@@ -37,19 +32,19 @@ export function GET() {
 
   L.push("## About");
   L.push("");
-  L.push(`- Name: ${org.name}`);
+  L.push(`- Name: ${SITE_NAME}`);
   L.push(`- Website: ${SITE_URL}`);
-  L.push(`- Founded: ${org.foundingYear}`);
-  L.push(`- Email: ${org.email}`);
-  L.push(`- Phone: ${org.phones.join(", ")}`);
+  if (settings.foundingYear) L.push(`- Founded: ${settings.foundingYear}`);
+  L.push(`- Email: ${settings.email}`);
+  L.push(`- Phone: ${formatPhone(settings.phone)}`);
   L.push(
-    `- Address: ${org.address.street}, ${org.address.locality}, ${org.address.region}, India`
+    `- Address: ${[settings.address.street, settings.address.locality, settings.address.region].filter(Boolean).join(", ")}, India`
   );
-  L.push(
-    `- Counselling hours: ${businessHours.days[0]}–${
-      businessHours.days[businessHours.days.length - 1]
-    }, ${businessHours.opens}–${businessHours.closes} ${businessHours.timezone}`
-  );
+  if (hours.days.length) {
+    L.push(
+      `- Counselling hours: ${hours.days[0]}–${hours.days[hours.days.length - 1]}, ${hours.opens}–${hours.closes} IST`
+    );
+  }
   L.push("- Cost to students: free");
   L.push("");
 
@@ -78,7 +73,7 @@ export function GET() {
     L.push(`- Established: ${u.established}`);
     L.push(`- Accreditations: ${u.accreditations.join(", ")}`);
     L.push(`- Fees from: ${u.startingFee}`);
-    L.push(`- Programmes: ${u.courses.map((c) => c.name).join(", ")}`);
+    L.push(`- Programmes: ${u.offerings.map((o) => `${o.degree.shortTitle} (${inr(o.fees.total)})`).join(", ")}`);
     L.push("");
   }
 
@@ -89,12 +84,8 @@ export function GET() {
     L.push(`- URL: ${SITE_URL}/courses/${d.slug}`);
     L.push(`- Level: ${d.degreeType} | Duration: ${d.duration}`);
     L.push(`- Eligibility: ${d.eligibility}`);
-    L.push(`- Offered by: ${d.universities.map((u) => u.university).join(", ")}`);
-    L.push(
-      `- Fees: ${d.universities
-        .map((u) => `${u.universityShortName} ${u.totalFee}`)
-        .join(" | ")}`
-    );
+    L.push(`- Offered by: ${d.offerings.map((o) => o.university.name).join(", ")}`);
+    L.push(`- Fees: ${d.offerings.map((o) => `${o.university.shortName} ${inr(o.fees.total)}`).join(" | ")}`);
     L.push("");
   }
 
@@ -102,7 +93,8 @@ export function GET() {
   L.push("");
   for (const c of everyCourse) {
     L.push(
-      `- [${c.title}](${SITE_URL}/courses/${c.slug}) — ${c.duration}, total fee ${c.fee}, EMI from ${c.emi}`
+      `- [${c.title}](${SITE_URL}/courses/${c.slug}) — ${c.duration}, total fee ${inr(c.fees.total)}` +
+        (c.fees.emiFrom ? `, EMI from ${perMonth(c.fees.emiFrom)}` : "")
     );
   }
   L.push("");
@@ -117,7 +109,7 @@ export function GET() {
     L.push(
       `- [${p.a.name} vs ${p.b.name}](${SITE_URL}/compare/${p.slug}) — ` +
         `${p.a.naacGrade} from ${p.a.startingFee} vs ${p.b.naacGrade} from ${p.b.startingFee}; ` +
-        `${p.sharedPrograms.length} shared programmes`
+        `${p.shared.length} shared programmes`
     );
   }
   L.push("");
@@ -125,7 +117,7 @@ export function GET() {
   L.push("## Locations served");
   L.push("");
   L.push(
-    `Programmes are delivered online across India. City guides: ${targetCities
+    `Programmes are delivered online across India. City guides: ${cities
       .map((c) => `[${c.name}](${SITE_URL}/online-degrees/${c.slug})`)
       .join(", ")}.`
   );

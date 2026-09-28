@@ -173,7 +173,9 @@ export default function CourseFilter({ courses }: { courses: FilterableCourse[] 
                   Total fee
                 </div>
                 <div className="text-base font-black text-amber-700">{c.fee}</div>
-                <div className="text-[10px] text-verify-700 font-semibold">EMI {c.emi}</div>
+                {c.emi && (
+                  <div className="text-[10px] text-verify-700 font-semibold">EMI {c.emi}</div>
+                )}
               </div>
               <Link
                 href={`/courses/${c.slug}`}

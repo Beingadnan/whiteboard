@@ -3,15 +3,21 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { toast } from "react-toastify";
 
-export default function ScrollLeadPopup() {
+export default function ScrollLeadPopup({
+  universities,
+  courses,
+}: {
+  universities: string[];
+  courses: string[];
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    course: "Online MBA",
-    university: "Amity University Online"
+    course: courses[0] ?? "",
+    university: universities[0] ?? ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -247,12 +253,9 @@ export default function ScrollLeadPopup() {
                 onChange={handleChange}
                 className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
               >
-                <option value="Online MBA">Online MBA</option>
-                <option value="Online MCA">Online MCA</option>
-                <option value="Online BBA">Online BBA</option>
-                <option value="Online BCA">Online BCA</option>
-                <option value="Online B.Com / M.Com">Commerce (B.Com / M.Com)</option>
-                <option value="Online BA / MA">Humanities (BA / MA)</option>
+                {courses.map((c) => (
+                  <option key={c} value={c}>{c}</option>
+                ))}
               </select>
             </div>
             <div>
@@ -265,10 +268,9 @@ export default function ScrollLeadPopup() {
                 onChange={handleChange}
                 className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
               >
-                <option value="Amity University Online">Amity University Online</option>
-                <option value="Manipal University Jaipur">Manipal University Jaipur</option>
-                <option value="Sikkim Manipal University">Sikkim Manipal University</option>
-                <option value="Uttaranchal University">Uttaranchal University</option>
+                {universities.map((u) => (
+                  <option key={u} value={u}>{u}</option>
+                ))}
                 <option value="Any / Best Recommended">Any / Best Recommended</option>
               </select>
             </div>

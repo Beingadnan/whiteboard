@@ -2,70 +2,65 @@
  * Per-offering FAQs for single university × degree course pages.
  *
  * WHY THIS EXISTS
- * Offering pages (/courses/online-mba-uttaranchal-university and ~24 siblings)
+ * Offering pages (/courses/online-mba-uttaranchal-university and siblings)
  * previously rendered the parent degree's FAQ list. That meant every university
  * offering the same degree answered an identical set of generic questions — the
- * same Q&A text repeated across up to 6 URLs, and the emitted FAQPage schema
+ * same Q&A text repeated across several URLs, and the emitted FAQPage schema
  * carried that duplication into structured data.
  *
- * FACTUAL INTEGRITY RULE (same as lib/site.ts):
- * Every answer below is interpolated from figures that already exist in the
- * course/university datasets — published total fee, semester fee, EMI, duration,
- * NAAC grade, accreditations, eligibility. Nothing is invented, and no rating or
- * review figure is used, so these stay consistent with the no-AggregateRating
- * policy in lib/schema.ts. If a field is absent, the question is omitted rather
- * than answered with a placeholder.
+ * FACTUAL INTEGRITY RULE:
+ * Every answer below is interpolated from figures held on the offering and its
+ * university — published total fee, semester fee, EMI, duration, NAAC grade,
+ * accreditations, eligibility. Nothing is invented, and no rating or review
+ * figure is used, so these stay consistent with the no-AggregateRating policy
+ * in lib/schema.ts. If a field is absent, the question (or clause) is omitted
+ * rather than answered with a placeholder.
  */
 
-import type { CourseDetailItem } from "./coursesData";
-import type { University } from "./universitiesData";
+import { inr, perMonth, type Faq, type Offering } from "@/lib/content";
 
-export interface Faq {
-  question: string;
-  answer: string;
-}
+export type { Faq };
 
 /**
- * Build the FAQ set for one offering.
- *
- * `uni` is optional because getUniversityBySlug can miss; the questions that
- * depend on university data are skipped in that case rather than guessed.
- */
-/**
- * Several `universityShortName` values already end in "Online" ("MUJ Online",
- * "Uttaranchal Online"), so interpolating them into a
- * sentence that also says "online" produced "the MUJ Online online degree".
- * Strip the trailing mode word and let the sentence supply it.
+ * Several short names already end in "Online" ("MUJ Online", "Uttaranchal
+ * Online"), so interpolating them into a sentence that also says "online"
+ * produced "the MUJ Online online degree". Strip the trailing mode word and let
+ * the sentence supply it.
  */
 function baseName(name: string): string {
   return name.replace(/\s+online\s*$/i, "").trim();
 }
 
-export function offeringFaqs(course: CourseDetailItem, uni?: University): Faq[] {
+/** Build the FAQ set for one offering. */
+export function offeringFaqs(o: Offering): Faq[] {
   const faqs: Faq[] = [];
-  const name = course.university;
-  const short = baseName(course.universityShortName);
-  const title = course.title;
+  const uni = o.university;
+  const name = uni.name;
+  const short = baseName(uni.shortName);
+  const title = o.title;
+  const { fees } = o;
 
   // 1. Fee — the single most-asked question, and fully published data.
-  if (course.fee) {
-    const emiClause = course.emi
-      ? ` It can be paid in instalments, with EMI from ${course.emi}.`
-      : "";
-    const semClause = course.semesterFee
-      ? ` That works out at ${course.semesterFee} per semester across ${course.feeStructure.semesters} semesters.`
-      : "";
+  if (fees.total > 0) {
+    const emiClause =
+      fees.emiFrom != null
+        ? ` It can be paid in instalments, with EMI from ${perMonth(fees.emiFrom)}.`
+        : "";
+    const semClause =
+      fees.semester != null
+        ? ` That works out at ${inr(fees.semester)} per semester across ${fees.semesters} semesters.`
+        : "";
     faqs.push({
       question: `What is the total fee for ${title}?`,
       answer:
-        `The published total programme fee is ${course.fee}.${semClause}${emiClause} ` +
+        `The published total programme fee is ${inr(fees.total)}.${semClause}${emiClause} ` +
         `Fees are set by ${name} and can change between intakes, so confirm the current ` +
         `figure with a counsellor before paying.`,
     });
   }
 
   // 2. Validity — the decision-blocking question for online degrees in India.
-  if (uni) {
+  if (uni.naacGrade) {
     faqs.push({
       question: `Is the ${short} online degree valid for government jobs?`,
       answer:
@@ -80,26 +75,28 @@ export function offeringFaqs(course: CourseDetailItem, uni?: University): Faq[] 
   }
 
   // 3. Duration and mode — differs per offering, so worth stating explicitly.
-  faqs.push({
-    question: `How long is ${title} and how is it delivered?`,
-    answer:
-      `The programme runs ${course.duration} and is delivered ${course.mode.toLowerCase()}. ` +
-      `Lectures are streamed live and recorded for later viewing, and examinations are taken ` +
-      `remotely, so no campus visit is required at any stage.`,
-  });
+  if (o.duration) {
+    faqs.push({
+      question: `How long is ${title} and how is it delivered?`,
+      answer:
+        `The programme runs ${o.duration} and is delivered ${o.mode.toLowerCase()}. ` +
+        `Lectures are streamed live and recorded for later viewing, and examinations are taken ` +
+        `remotely, so no campus visit is required at any stage.`,
+    });
+  }
 
   // 4. Eligibility — set by the degree but restated in the university's context.
-  if (course.eligibility) {
+  if (o.eligibility) {
     faqs.push({
       question: `Who is eligible for ${title}?`,
       answer:
-        `${course.eligibility} Applicants are admitted directly on the basis of their ` +
+        `${o.eligibility} Applicants are admitted directly on the basis of their ` +
         `qualifying marks — ${name} does not require an entrance examination for this programme.`,
     });
   }
 
   // 5. Admission process — only where the university actually publishes steps.
-  if (uni?.admissionProcess?.length) {
+  if (uni.admissionProcess.length) {
     const steps = uni.admissionProcess
       .map((s) => s.replace(/^step\s*\d+\s*[:.-]\s*/i, "").trim())
       .join("; ");

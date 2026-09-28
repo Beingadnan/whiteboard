@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { degreePrograms } from "../lib/coursesData";
-import { universities } from "../lib/universitiesData";
+import SiteChrome from "@/app/components/SiteChrome";
+
+import { getCatalog } from "@/lib/content";
 
 /**
  * 404 page.
@@ -21,8 +22,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { degrees: degreePrograms, universities } = await getCatalog();
   return (
+    <SiteChrome>
     <main className="bg-[color:var(--surface-page)] text-[color:var(--text-primary)]">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
         <p className="text-sm font-bold uppercase tracking-wide text-brand-600">404</p>
@@ -88,5 +91,6 @@ export default function NotFound() {
         </section>
       </div>
     </main>
+    </SiteChrome>
   );
 }

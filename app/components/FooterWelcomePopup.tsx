@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import { SITE_NAME, SITE_TAGLINE } from "../../lib/site";
 
 /**
  * The one genuinely interactive piece of the footer.
@@ -11,7 +10,7 @@ import { SITE_NAME, SITE_TAGLINE } from "../../lib/site";
  * site's NAP block and ~30 internal links, and as a client component none of
  * that reached crawlers that don't execute JavaScript.
  */
-export default function FooterWelcomePopup() {
+export default function FooterWelcomePopup({ siteName, tagline }: { siteName: string; tagline: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -43,9 +42,9 @@ export default function FooterWelcomePopup() {
       >
         ×
       </button>
-      <p className="footer-edukyu-popup-title">{SITE_NAME}</p>
+      <p className="footer-edukyu-popup-title">{siteName}</p>
       <p className="footer-edukyu-popup-text">
-        {SITE_NAME} – {SITE_TAGLINE}
+        {siteName} – {tagline}
       </p>
     </div>
   );

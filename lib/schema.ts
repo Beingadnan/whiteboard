@@ -6,15 +6,17 @@
  *     in the UI are marketing figures, not collected reviews. Marking them up
  *     would violate Google's structured-data guidelines and put the whole
  *     domain at risk of a manual action.
- *   - Only facts sourced from lib/site.ts (real NAP) or the course/university
- *     datasets (real fees, durations, curricula, accreditations) are emitted.
+ *   - Only facts from Site settings in Sanity (real NAP) or the university and
+ *     programme documents (real fees, durations, curricula, accreditations) are
+ *     emitted.
  *
  * All builders return plain objects; render them with <JsonLd /> which emits a
  * real <script> tag during SSR so non-JS crawlers (GPTBot, ClaudeBot,
  * PerplexityBot) can actually read them.
  */
 
-import { SITE_NAME, SITE_URL, businessHours, org } from "./site";
+import type { SiteSettings } from "./content/types";
+import { SITE_URL } from "./site";
 
 type Json = Record<string, unknown>;
 
@@ -27,53 +29,53 @@ export function abs(path = "/"): string {
 }
 
 /** The publishing entity. Referenced by @id everywhere else. */
-export function organizationSchema(): Json {
-  const schema: Json = {
+export function organizationSchema(s: SiteSettings): Json {
+  const logo = `${SITE_URL}/SMLogo.png`;
+  return {
     "@type": "EducationalOrganization",
     "@id": ORG_ID,
-    name: org.name,
-    legalName: org.legalName,
-    url: org.url,
-    logo: { "@type": "ImageObject", url: org.logo },
-    image: org.logo,
-    email: org.email,
-    telephone: org.phones[0],
-    foundingDate: org.foundingYear,
+    name: s.siteName,
+    legalName: s.siteName,
+    url: SITE_URL,
+    logo: { "@type": "ImageObject", url: logo },
+    image: logo,
+    email: s.email,
+    telephone: s.phone,
+    foundingDate: s.foundingYear,
     description:
       "Free admission counselling for UGC-DEB entitled online and distance degree programmes from accredited Indian universities.",
     address: {
       "@type": "PostalAddress",
-      streetAddress: org.address.street,
-      addressLocality: org.address.locality,
-      addressRegion: org.address.region,
-      addressCountry: org.address.country,
+      streetAddress: s.address.street,
+      addressLocality: s.address.locality,
+      addressRegion: s.address.region,
+      postalCode: s.address.postalCode,
+      addressCountry: s.address.country ?? "IN",
     },
     contactPoint: [
-      ...org.phones.map((phone) => ({
+      {
         "@type": "ContactPoint",
-        telephone: phone,
+        telephone: s.phone,
         contactType: "admissions",
         areaServed: "IN",
         availableLanguage: ["en", "hi"],
-      })),
+      },
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: businessHours.days,
-      opens: businessHours.opens,
-      closes: businessHours.closes,
+      dayOfWeek: s.hours.days,
+      opens: s.hours.opens,
+      closes: s.hours.closes,
     },
   };
-  if (org.sameAs.length) schema.sameAs = org.sameAs;
-  return schema;
 }
 
-export function websiteSchema(): Json {
+export function websiteSchema(siteName: string): Json {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: SITE_URL,
-    name: SITE_NAME,
+    name: siteName,
     publisher: { "@id": ORG_ID },
     inLanguage: "en-IN",
     potentialAction: {
@@ -306,13 +308,13 @@ export function graph(...nodes: (Json | null | undefined)[]): Json {
  * instead of `graph()` for any indexable page: it prepends both identity nodes
  * exactly once, and de-duplicates if a caller also passes its own copy.
  */
-export function siteGraph(...nodes: (Json | null | undefined)[]): Json {
+export function siteGraph(settings: SiteSettings, ...nodes: (Json | null | undefined)[]): Json {
   const present = nodes.filter(Boolean) as Json[];
   const hasId = (id: string) => present.some((n) => n["@id"] === id);
 
   return graph(
-    hasId(ORG_ID) ? null : organizationSchema(),
-    hasId(WEBSITE_ID) ? null : websiteSchema(),
+    hasId(ORG_ID) ? null : organizationSchema(settings),
+    hasId(WEBSITE_ID) ? null : websiteSchema(settings.siteName),
     ...present
   );
 }

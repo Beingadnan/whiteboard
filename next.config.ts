@@ -40,6 +40,12 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [75, 100],
     remotePatterns: [
+      // Images uploaded in Sanity Studio.
+      {
+        protocol: 'https',
+        hostname: 'cdn.sanity.io',
+        pathname: '/images/**',
+      },
       {
         protocol: 'https',
         hostname: 'www.manipaldubai.com',

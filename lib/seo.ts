@@ -8,7 +8,12 @@
  * instead of being cut off mid-word in the results page.
  */
 
-import { SITE_NAME } from "./site";
+/**
+ * Brand suffix for titles ("… | SuccessMentorix"). A constant rather than Site
+ * settings because titles are assembled synchronously in many places; the
+ * brand is not something editors change.
+ */
+const SITE_NAME = "SuccessMentorix";
 
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 155;
@@ -42,21 +47,6 @@ export function pageTitle(...candidates: string[]): { absolute: string } {
 
 export function pageDescription(...candidates: string[]): string {
   return fit(candidates, DESCRIPTION_MAX);
-}
-
-/**
- * Names as students type them into search ("sikkim manipal online mba"),
- * which is not always the official or short name.
- */
-const SEARCH_NAMES: Record<string, string> = {
-  "amity-university": "Amity",
-  "manipal-university-jaipur": "Manipal Jaipur",
-  "sikkim-manipal-university": "Sikkim Manipal",
-  "uttaranchal-university": "Uttaranchal",
-};
-
-export function searchName(slug: string, fallback: string): string {
-  return SEARCH_NAMES[slug] ?? fallback;
 }
 
 /** "Online MBA" -> "MBA" */

@@ -1,0 +1,6525 @@
+[
+ {
+  "_key": "k8",
+  "_id": "siteSettings",
+  "_type": "siteSettings",
+  "siteName": "SuccessMentorix",
+  "tagline": "Your Path to Extraordinary Success.",
+  "foundingYear": "2022",
+  "phone": "+918112592546",
+  "whatsapp": "918112592546",
+  "email": "info@successmentorix.com",
+  "address": {
+   "street": "A-84, Office No. S6, 2nd Floor, Sector 4",
+   "locality": "Noida",
+   "region": "Uttar Pradesh",
+   "country": "IN",
+   "postalCode": "201301",
+   "mapQuery": "A-84, Sector 4, Noida, Uttar Pradesh 201301"
+  },
+  "hours": {
+   "days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+   ],
+   "opens": "10:00",
+   "closes": "19:00"
+  },
+  "claims": {
+   "studentsHelped": "10,000+",
+   "successRate": "95%",
+   "hiringPartners": "300+",
+   "avgSalaryHike": "55%"
+  }
+ },
+ {
+  "_key": "k9",
+  "_id": "image-seed-d4fb80d31f6bda9c",
+  "_type": "sanity.imageAsset",
+  "url": "/university/amity-noida-campus.jpg",
+  "originalPath": "/university/amity-noida-campus.jpg"
+ },
+ {
+  "_key": "kl",
+  "_id": "university-amity-university",
+  "_type": "university",
+  "name": "Amity University Online",
+  "slug": {
+   "_type": "slug",
+   "current": "amity-university"
+  },
+  "shortName": "Amity",
+  "searchName": "Amity",
+  "order": 1,
+  "tagline": "India's #1 Ranked Online University by QS World Ranking",
+  "description": "Amity University Online provides UGC-accredited online degrees with globally recognized curriculum, international faculty, and strong industry placements across 300+ corporate partners.",
+  "fullDescription": "Amity University Online offers UGC-accredited online degrees, diplomas, and certifications in India, providing learners with a digitally advanced platform and globally recognized education designed to meet modern industry needs and support career growth.",
+  "location": "Noida / Pan India",
+  "established": "2005",
+  "students": "50,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-d4fb80d31f6bda9c"
+   },
+   "alt": "Amity University Online campus"
+  },
+  "naacGrade": "NAAC A+",
+  "ugcApproved": true,
+  "highlightPill": "QS Top 3% Globally",
+  "rating": 4.9,
+  "reviewsCount": 2450,
+  "accreditations": [
+   "NAAC A+",
+   "WES",
+   "QS WUR",
+   "NIRF Top",
+   "AICTE",
+   "AIU",
+   "UGC DEB"
+  ],
+  "extraFeeRows": [
+   {
+    "_key": "ka",
+    "_type": "feeRow",
+    "name": "BA (Hindi Medium)",
+    "total": 90000,
+    "oneTime": 90000,
+    "annual": 30000,
+    "level": "ug"
+   },
+   {
+    "_key": "kb",
+    "_type": "feeRow",
+    "name": "BA (Journalism & Mass Communication)",
+    "total": 190000,
+    "oneTime": 167200,
+    "semester": 31700,
+    "annual": 60170,
+    "level": "ug"
+   },
+   {
+    "_key": "kc",
+    "_type": "feeRow",
+    "name": "B.Com (Hindi Medium)",
+    "total": 90000,
+    "oneTime": 90000,
+    "annual": 30000,
+    "level": "ug"
+   },
+   {
+    "_key": "kd",
+    "_type": "feeRow",
+    "name": "Online M.Sc (Data Science)",
+    "total": 275000,
+    "oneTime": 253000,
+    "semester": 68800,
+    "annual": 130630,
+    "level": "pg"
+   },
+   {
+    "_key": "ke",
+    "_type": "feeRow",
+    "name": "BBA + MBA",
+    "total": 402800,
+    "oneTime": 370570,
+    "semester": 67200,
+    "annual": 127560,
+    "level": "integrated"
+   },
+   {
+    "_key": "kf",
+    "_type": "feeRow",
+    "name": "B.Com + MBA",
+    "total": 323000,
+    "oneTime": 297160,
+    "semester": 53900,
+    "annual": 102290,
+    "level": "integrated"
+   },
+   {
+    "_key": "kg",
+    "_type": "feeRow",
+    "name": "BCA + MCA",
+    "total": 355300,
+    "oneTime": 326870,
+    "semester": 59300,
+    "annual": 112510,
+    "level": "integrated"
+   }
+  ],
+  "feeNote": "General fee, July 2026 session. No registration or exam fee.",
+  "keyFeatures": [
+   "Recognized by UGC, AIU, WES, and others, holding an A+ NAAC accreditation and ranked among top universities globally by NIRF and QS World Ranking",
+   "Amity Online is placed within the top 3% globally by QS, with its online MBA ranked #1 in India and #37 worldwide",
+   "Global exposure through renowned international faculty members and industry leaders from across the globe",
+   "Programs at Amity University Online hold full credential accreditation from WES in both the US and Canada",
+   "With over 300+ hiring partners, the university facilitates placements through exclusive virtual job fairs and mock interviews"
+  ],
+  "keyHighlights": [
+   "First in India to receive UGC approval for online degrees",
+   "WES recognized in USA & Canada for global mobility",
+   "300+ Fortune 500 hiring partners & virtual job fairs",
+   "Live interactive lectures with international faculty"
+  ],
+  "benefits": [
+   "UGC-DEB entitled online degrees recognized worldwide for Govt jobs and overseas education",
+   "Ranked #1 in India and #37 worldwide in QS World Online MBA rankings",
+   "WES recognized in USA & Canada for smooth permanent residency and work visa evaluation",
+   "300+ Corporate Hiring Partners with 100% placement and mock interview support",
+   "Learn from top global faculty with live interactive doubt-clearing sessions"
+  ],
+  "programBenefits": [
+   "First in India to receive UGC approval for online programs",
+   "Ranked among the top 3% of universities worldwide",
+   "Dedicated student relationship managers for continuous guidance",
+   "AI-enabled proctored online examinations from the comfort of home"
+  ],
+  "placementPartners": [
+   "Amazon",
+   "Deloitte",
+   "Tech Mahindra",
+   "Wipro",
+   "Infosys",
+   "TCS",
+   "Accenture",
+   "Capgemini",
+   "Cognizant",
+   "HCL",
+   "IBM",
+   "Microsoft",
+   "Oracle",
+   "SAP",
+   "L&T",
+   "Reliance",
+   "HDFC Bank",
+   "ICICI Bank",
+   "Axis Bank",
+   "Kotak"
+  ],
+  "admissionProcess": [
+   "Step 1: Application Form - Click Apply Now and fill basic academic & personal details.",
+   "Step 2: Document Verification - Upload 10th, 12th, or Graduation marksheets with government ID.",
+   "Step 3: Fee Payment - Choose full payment discount or simple 0% interest semester installment.",
+   "Step 4: Student Portal (LMS) Access - Receive student ID, portal login, and study materials immediately."
+  ],
+  "faqs": [
+   {
+    "_key": "kh",
+    "_type": "faq",
+    "question": "Is Amity Online degree valid for UPSC and government jobs?",
+    "answer": "Yes, absolutely. Amity Online is accredited by NAAC with an 'A+' grade and entitled by UGC-DEB. Its degrees have equal validity to traditional regular degrees for UPSC, SSC, banking, state PSCs, and overseas studies."
+   },
+   {
+    "_key": "ki",
+    "_type": "faq",
+    "question": "How are exams conducted at Amity University Online?",
+    "answer": "All semester examinations are conducted 100% online through an AI-proctored secure portal. You can schedule and appear for exams from home with a computer and stable internet connection."
+   },
+   {
+    "_key": "kj",
+    "_type": "faq",
+    "question": "Can I pay the tuition fee in monthly installments?",
+    "answer": "Yes! Amity Online offers easy semester payment plans as well as 0% interest No-Cost EMI options starting from as low as ₹3,500/month."
+   },
+   {
+    "_key": "kk",
+    "_type": "faq",
+    "question": "Are live lectures recorded for later viewing?",
+    "answer": "Yes. All live sessions are recorded and archived in your Learning Management System (LMS) portal so you can watch them anytime, anywhere at your convenience."
+   }
+  ]
+ },
+ {
+  "_key": "km",
+  "_id": "image-seed-65564f2281b97ee1",
+  "_type": "sanity.imageAsset",
+  "url": "/university/manipal_campus_premium.jpg",
+  "originalPath": "/university/manipal_campus_premium.jpg"
+ },
+ {
+  "_key": "kp",
+  "_id": "university-manipal-university-jaipur",
+  "_type": "university",
+  "name": "Manipal University Jaipur",
+  "slug": {
+   "_type": "slug",
+   "current": "manipal-university-jaipur"
+  },
+  "shortName": "MUJ",
+  "searchName": "Manipal Jaipur",
+  "order": 2,
+  "tagline": "NAAC A++ Accredited Excellence with Coursera Certifications",
+  "description": "Manipal University Jaipur Online offers world-class flexible learning with high-demand specializations, state-of-the-art LMS, and premier placement opportunities in top tech and management giants.",
+  "fullDescription": "Online Manipal University is a division of the prestigious Manipal University Jaipur (MUJ). UGC authorized and NAAC A++ accredited, it delivers career-focused online degrees with 13+ specializations and free Coursera access.",
+  "location": "Jaipur, Rajasthan",
+  "established": "2011",
+  "students": "25,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-65564f2281b97ee1"
+   },
+   "alt": "Manipal University Jaipur campus"
+  },
+  "naacGrade": "NAAC A++",
+  "ugcApproved": true,
+  "highlightPill": "Top Ranked Tech & MBA",
+  "rating": 4.8,
+  "reviewsCount": 1890,
+  "accreditations": [
+   "NAAC A++",
+   "NIRF",
+   "UGC DEB",
+   "AICTE",
+   "NBA",
+   "WES",
+   "THE WEEK",
+   "QS-WUR"
+  ],
+  "extraFeeRows": [],
+  "feeNote": "Registration fee: ₹500. No separate exam fee.",
+  "keyFeatures": [
+   "UGC-entitled state private university with highest NAAC A++ rating",
+   "13 Career-Focused electives including Analytics, FinTech, and Digital Marketing",
+   "Free access to Coursera for Campus certification programs",
+   "Prestigious Manipal global alumni network of over 300,000 leaders"
+  ],
+  "keyHighlights": [
+   "Prestigious NAAC A++ accreditation with high CGPA",
+   "13+ In-demand MBA & MCA specializations",
+   "Free access to Coursera certifications and Coursera for Campus",
+   "Dedicated placement cell with mock interview bootcamps"
+  ],
+  "benefits": [
+   "Highest NAAC A++ accreditation ensuring unmatched degree value",
+   "13 industry-aligned specializations tailored for modern business challenges",
+   "Dedicated placement assistance with career readiness bootcamps",
+   "Optional on-campus immersion to connect with faculty and fellow peers"
+  ],
+  "programBenefits": [
+   "NAAC A++ highest accredited",
+   "WES & AICTE approved",
+   "Award winning digital education platform"
+  ],
+  "placementPartners": [
+   "Amazon",
+   "Deloitte",
+   "Tech Mahindra",
+   "Wipro",
+   "Infosys",
+   "TCS",
+   "Accenture",
+   "Capgemini",
+   "Cognizant",
+   "HCL",
+   "IBM",
+   "Microsoft",
+   "Oracle",
+   "SAP",
+   "L&T",
+   "Reliance",
+   "HDFC Bank",
+   "ICICI Bank",
+   "Axis Bank",
+   "Kotak"
+  ],
+  "admissionProcess": [
+   "Select your preferred program and register online",
+   "Upload required qualification certificates for eligibility check",
+   "Pay application/semester fee securely with multiple EMI options",
+   "Get access to learning platform, live webinar schedule, and Coursera bundle"
+  ],
+  "faqs": [
+   {
+    "_key": "kn",
+    "_type": "faq",
+    "question": "Does Online Manipal provide career support?",
+    "answer": "Yes, MUJ Online provides full placement assistance including resume building, mock interviews, career mentoring, and direct interview opportunities with over 300+ recruiters."
+   },
+   {
+    "_key": "ko",
+    "_type": "faq",
+    "question": "Is Manipal Online MBA recognized by WES for abroad visas?",
+    "answer": "Yes, Manipal University Jaipur is approved by WES, ensuring seamless credential evaluation for higher studies or immigration in the US and Canada."
+   }
+  ]
+ },
+ {
+  "_key": "kq",
+  "_id": "image-seed-71cb135b85553981",
+  "_type": "sanity.imageAsset",
+  "url": "/university/sikkim-manipal-campus.jpg",
+  "originalPath": "/university/sikkim-manipal-campus.jpg"
+ },
+ {
+  "_key": "ku",
+  "_id": "university-sikkim-manipal-university",
+  "_type": "university",
+  "name": "Sikkim Manipal University",
+  "slug": {
+   "_type": "slug",
+   "current": "sikkim-manipal-university"
+  },
+  "shortName": "SMU",
+  "searchName": "Sikkim Manipal",
+  "order": 3,
+  "tagline": "Pioneer in Distance & Online Education Since 1995",
+  "description": "A pioneer in distance higher education with decades of excellence, offering UGC-DEB recognized online MBA, MCA, and graduate programs designed for working professionals.",
+  "fullDescription": "Established in 1995, Sikkim Manipal University (SMU) aims to strengthen education and skill development, especially in the Northeast. NAAC A+ accredited and UGC-entitled, SMU offers affordable online degree programs.",
+  "location": "Gangtok, Sikkim",
+  "established": "1995",
+  "students": "35,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-71cb135b85553981"
+   },
+   "alt": "Sikkim Manipal University campus"
+  },
+  "naacGrade": "NAAC A+",
+  "ugcApproved": true,
+  "highlightPill": "Most Affordable & Trusted",
+  "rating": 4.7,
+  "reviewsCount": 1620,
+  "accreditations": [
+   "UGC DEB",
+   "NIRF",
+   "NAAC A+",
+   "AICTE",
+   "AIU",
+   "THE WEEK",
+   "QS-WUR"
+  ],
+  "extraFeeRows": [
+   {
+    "_key": "kr",
+    "_type": "feeRow",
+    "name": "Online M.Com",
+    "total": 75000,
+    "semester": 18750,
+    "annual": 37500,
+    "level": "pg"
+   }
+  ],
+  "feeNote": "Registration fee: ₹500. No separate exam fee.",
+  "keyFeatures": [
+   "Established in 1995 in partnership with the Manipal Pai Foundation",
+   "Over 28 years of trusted academic excellence",
+   "5,00,000+ alumni network working across global organizations",
+   "Ranked 51st among India's Best Multidisciplinary Universities"
+  ],
+  "keyHighlights": [
+   "Over 28 years of academic excellence and trusted alumni network",
+   "UGC and AICTE recognized programs valid globally and for Govt jobs",
+   "Cost-effective fee structure with simple no-cost EMI options",
+   "Robust alumni network of 5,00,000+ professionals worldwide"
+  ],
+  "benefits": [
+   "Decades of trusted legacy with high employer recognition",
+   "Accredited by UGC, AICTE, AIU and NAAC with A+ grade",
+   "Affordable fee structure with straightforward installment plans",
+   "Comprehensive digital learning platform with access from phone or PC"
+  ],
+  "programBenefits": [
+   "Approved by UGC DEB",
+   "Recognized by NIRF and AIU",
+   "Decades of academic legacy"
+  ],
+  "placementPartners": [
+   "Amazon",
+   "Deloitte",
+   "Tech Mahindra",
+   "Wipro",
+   "Infosys",
+   "TCS",
+   "Accenture",
+   "Capgemini",
+   "Cognizant",
+   "HCL",
+   "IBM",
+   "Reliance",
+   "HDFC Bank",
+   "ICICI Bank"
+  ],
+  "admissionProcess": [
+   "Choose your degree program and check eligibility",
+   "Fill the online registration form and upload clear scanned certificates",
+   "Complete fee verification and secure your seat",
+   "Receive LMS login credentials with 24/7 student support"
+  ],
+  "faqs": [
+   {
+    "_key": "ks",
+    "_type": "faq",
+    "question": "Is SMU online degree recognized for employment?",
+    "answer": "Yes, Sikkim Manipal University degrees are recognized by UGC, AICTE, and AIU, making them fully accepted for private corporate jobs as well as government examinations."
+   },
+   {
+    "_key": "kt",
+    "_type": "faq",
+    "question": "Do I need to visit the campus for exams?",
+    "answer": "No, exams and academic sessions are conducted completely online, making it ideal for working professionals."
+   }
+  ]
+ },
+ {
+  "_key": "kv",
+  "_id": "image-seed-ce8cab39d8419e7f",
+  "_type": "sanity.imageAsset",
+  "url": "/university/uttaranchal_campus_premium.jpg",
+  "originalPath": "/university/uttaranchal_campus_premium.jpg"
+ },
+ {
+  "_key": "ky",
+  "_id": "university-uttaranchal-university",
+  "_type": "university",
+  "name": "Uttaranchal University",
+  "slug": {
+   "_type": "slug",
+   "current": "uttaranchal-university"
+  },
+  "shortName": "Uttaranchal",
+  "searchName": "Uttaranchal",
+  "order": 4,
+  "tagline": "Premier NAAC A+ Accredited University with High ROI",
+  "description": "Recognized with NAAC A+ accreditation, Uttaranchal University Online delivers modern curriculum, industry-oriented project work, and flexible weekend exam schedules.",
+  "fullDescription": "Established in 2013, Uttaranchal University, located in Dehradun, Uttarakhand, is recognized by NAAC as an esteemed institution offering quality higher education through affordable online programs.",
+  "location": "Dehradun, Uttarakhand",
+  "established": "2013",
+  "students": "15,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-ce8cab39d8419e7f"
+   },
+   "alt": "Uttaranchal University campus"
+  },
+  "naacGrade": "NAAC A+",
+  "ugcApproved": true,
+  "highlightPill": "High Return on Investment",
+  "rating": 4.7,
+  "reviewsCount": 1150,
+  "accreditations": [
+   "UGC",
+   "AICTE",
+   "NAAC A+",
+   "AIU",
+   "WES",
+   "ISO 9001",
+   "UNAI",
+   "ASSOCHAM"
+  ],
+  "extraFeeRows": [],
+  "feeNote": "No registration fee. Exam fee: ₹2,500 per semester.",
+  "keyFeatures": [
+   "NAAC A+ Accredited premier university in Dehradun, Uttarakhand",
+   "Online degrees officially recognized by UGC & AICTE for govt & corporate jobs",
+   "Pocket-friendly fee structure with semester fees starting from ₹10,200",
+   "Comprehensive LMS with high-quality recorded lectures and e-books"
+  ],
+  "keyHighlights": [
+   "NAAC A+ Accredited institution recognized by UGC & AICTE",
+   "Affordable semester fee plans starting from ₹10,200",
+   "Career services department assisting with resume and interviews",
+   "Complete digital library with access to thousands of e-journals"
+  ],
+  "benefits": [
+   "UGC and AICTE recognized online degree programs",
+   "NAAC A+ Accredited University with high academic standards",
+   "Most affordable fee structure in northern India",
+   "Career services department providing resume building and interview prep"
+  ],
+  "programBenefits": [
+   "UGC-recognized state private university",
+   "NAAC A+ Accredited",
+   "AICTE Approved online programs"
+  ],
+  "placementPartners": [
+   "Amazon",
+   "Deloitte",
+   "Tech Mahindra",
+   "Wipro",
+   "Infosys",
+   "TCS",
+   "Accenture",
+   "Capgemini",
+   "Cognizant",
+   "HCL",
+   "IBM"
+  ],
+  "admissionProcess": [
+   "Select your course and complete digital registration on the portal",
+   "Verify contact information and mobile OTP",
+   "Submit academic credentials and identification documents",
+   "Pay the initial semester fee or apply for 0% interest EMI",
+   "Receive your student registration number and start learning"
+  ],
+  "faqs": [
+   {
+    "_key": "kw",
+    "_type": "faq",
+    "question": "What are the advantages of Uttaranchal University Online?",
+    "answer": "Uttaranchal University offers UGC and AICTE recognized programs with NAAC A+ accreditation at an extremely competitive cost, making quality education accessible to all."
+   },
+   {
+    "_key": "kx",
+    "_type": "faq",
+    "question": "Is Online MBA at Uttaranchal University good for career growth?",
+    "answer": "Yes, the 2-year Online MBA is AICTE approved, covers industry-relevant management fundamentals, and connects students with corporate placement opportunities across IT, BFSI, and FMCG sectors."
+   }
+  ]
+ },
+ {
+  "_key": "kz",
+  "_id": "image-seed-fab4cce17a04361a",
+  "_type": "sanity.imageAsset",
+  "url": "/courses/mba_premium.jpg",
+  "originalPath": "/courses/mba_premium.jpg"
+ },
+ {
+  "_key": "k1p",
+  "_id": "degree-mba-online",
+  "_type": "degree",
+  "title": "Online Master of Business Administration (MBA)",
+  "shortTitle": "Online MBA",
+  "slug": {
+   "_type": "slug",
+   "current": "mba-online"
+  },
+  "aliases": [
+   "mba",
+   "online-mba",
+   "master-of-business-administration"
+  ],
+  "order": 1,
+  "degreeType": "Postgraduate",
+  "category": "business",
+  "categoryLabel": "Management",
+  "duration": "2 Years",
+  "mode": "100% Online (Live & Recorded)",
+  "tagline": "Accelerate your executive leadership career with UGC-DEB approved Online MBA programs",
+  "description": "Compare UGC-recognized Online MBA degrees from top universities with NAAC A+ / A++ rankings, global WES accreditation, and flexible 0% interest EMI options.",
+  "fullDescription": "An Online MBA is a prestigious 2-year postgraduate management program structured for working professionals, entrepreneurs, and graduates seeking rapid leadership growth. Offering weekend live masterclasses, interactive LMS portals, and top corporate networking, you gain mastery in Strategic Management, Corporate Finance, Digital Marketing, Human Resource Management, and Business Analytics without pausing your career.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Online MBA"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k15",
+    "_type": "semesterBlock",
+    "semester": "Semester 1",
+    "subjects": [
+     {
+      "_key": "k10",
+      "_type": "subject",
+      "name": "Management Theory & Practice"
+     },
+     {
+      "_key": "k11",
+      "_type": "subject",
+      "name": "Organizational Behavior"
+     },
+     {
+      "_key": "k12",
+      "_type": "subject",
+      "name": "Managerial Economics"
+     },
+     {
+      "_key": "k13",
+      "_type": "subject",
+      "name": "Corporate Communication"
+     },
+     {
+      "_key": "k14",
+      "_type": "subject",
+      "name": "Business Statistics & Analytics"
+     }
+    ]
+   },
+   {
+    "_key": "k1b",
+    "_type": "semesterBlock",
+    "semester": "Semester 2",
+    "subjects": [
+     {
+      "_key": "k16",
+      "_type": "subject",
+      "name": "Marketing Management"
+     },
+     {
+      "_key": "k17",
+      "_type": "subject",
+      "name": "Financial Accounting & Analysis"
+     },
+     {
+      "_key": "k18",
+      "_type": "subject",
+      "name": "Human Resource Management"
+     },
+     {
+      "_key": "k19",
+      "_type": "subject",
+      "name": "Operations & Supply Chain Strategy"
+     },
+     {
+      "_key": "k1a",
+      "_type": "subject",
+      "name": "Information Systems for Business"
+     }
+    ]
+   },
+   {
+    "_key": "k1g",
+    "_type": "semesterBlock",
+    "semester": "Semester 3",
+    "subjects": [
+     {
+      "_key": "k1c",
+      "_type": "subject",
+      "name": "Specialization Elective 1 (Core Focus)"
+     },
+     {
+      "_key": "k1d",
+      "_type": "subject",
+      "name": "Specialization Elective 2 (Core Focus)"
+     },
+     {
+      "_key": "k1e",
+      "_type": "subject",
+      "name": "Strategic Management & Innovation"
+     },
+     {
+      "_key": "k1f",
+      "_type": "subject",
+      "name": "Corporate Governance & Ethics"
+     }
+    ]
+   },
+   {
+    "_key": "k1k",
+    "_type": "semesterBlock",
+    "semester": "Semester 4",
+    "subjects": [
+     {
+      "_key": "k1h",
+      "_type": "subject",
+      "name": "Specialization Elective 3 & 4"
+     },
+     {
+      "_key": "k1i",
+      "_type": "subject",
+      "name": "Digital Transformation & Global Business"
+     },
+     {
+      "_key": "k1j",
+      "_type": "subject",
+      "name": "Industry Capstone Master's Dissertation Project"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Marketing & Digital Strategies",
+   "Finance & Investment Banking",
+   "Human Resource Management",
+   "Data Science & Business Analytics",
+   "Operations & Supply Chain",
+   "International Business (IB)",
+   "FinTech & Blockchain",
+   "Healthcare & Hospital Management",
+   "Information Technology (IT)"
+  ],
+  "averageSalary": "₹7.5 LPA - ₹16.0 LPA",
+  "careerRoles": [
+   "Product Manager",
+   "Management Consultant",
+   "Business Development Manager",
+   "Marketing Director",
+   "Corporate Finance Analyst",
+   "Operations & Supply Chain Lead",
+   "HR Business Partner"
+  ],
+  "eligibility": "Bachelor's degree (10+2+3) in any discipline with a minimum of 50% marks (45% for reserved category) from a recognized university. Working experience is preferred but not mandatory.",
+  "faqs": [
+   {
+    "_key": "k1l",
+    "_type": "faq",
+    "question": "Is an Online MBA degree valid for government jobs and UPSC?",
+    "answer": "Yes, 100%. As per UGC notification, an Online MBA awarded by UGC-DEB recognized universities (Amity, Manipal, SMU, Uttaranchal) is legally equivalent to a traditional on-campus regular MBA for all Central and State Government examinations, PSU recruitments, and corporate promotions."
+   },
+   {
+    "_key": "k1m",
+    "_type": "faq",
+    "question": "Can I do an Online MBA while working full-time?",
+    "answer": "Yes! Online MBA programs are specifically engineered for working professionals. Classes are conducted live on weekends and archived on LMS for 24/7 on-demand viewing, with zero commute requirements."
+   },
+   {
+    "_key": "k1n",
+    "_type": "faq",
+    "question": "How are examinations conducted?",
+    "answer": "Examinations are 100% online through secure AI-proctored examination software. You can choose convenient exam slots and appear from home using a laptop or desktop with internet access."
+   },
+   {
+    "_key": "k1o",
+    "_type": "faq",
+    "question": "What are the payment options and EMI plans available?",
+    "answer": "Universities provide semester-wise fee payments as well as 0% interest No-Cost EMI plans through partner banks starting from ₹2,500 per month."
+   }
+  ]
+ },
+ {
+  "_key": "k1q",
+  "_id": "image-seed-6a06e9983743ed40",
+  "_type": "sanity.imageAsset",
+  "url": "/courses/mca_premium.jpg",
+  "originalPath": "/courses/mca_premium.jpg"
+ },
+ {
+  "_key": "k2c",
+  "_id": "degree-bca-online",
+  "_type": "degree",
+  "title": "Online Bachelor of Computer Applications (BCA)",
+  "shortTitle": "Online BCA",
+  "slug": {
+   "_type": "slug",
+   "current": "bca-online"
+  },
+  "aliases": [
+   "bca",
+   "online-bca",
+   "bachelor-of-computer-applications"
+  ],
+  "order": 2,
+  "degreeType": "Undergraduate",
+  "category": "technology",
+  "categoryLabel": "Computer & IT",
+  "duration": "3 Years",
+  "mode": "100% Online (Virtual Coding Labs)",
+  "tagline": "Build a high-paying tech career in Full-Stack Web, AI, Python, Java, and Cloud Computing",
+  "description": "Compare UGC-approved Online BCA degrees from top universities. Master programming languages, database architecture, and web development with 0% EMI.",
+  "fullDescription": "Online BCA is a 3-year undergraduate technology program created for 12th-pass students and working tech aspirants. It provides comprehensive hands-on grounding in Python, Java, Data Structures & Algorithms, Cloud Computing, Full-Stack Web Development, and Database Engineering with interactive virtual lab environments.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-6a06e9983743ed40"
+   },
+   "alt": "Online BCA"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k1w",
+    "_type": "semesterBlock",
+    "semester": "Year 1 (Sem 1 & 2)",
+    "subjects": [
+     {
+      "_key": "k1r",
+      "_type": "subject",
+      "name": "Programming in C & C++"
+     },
+     {
+      "_key": "k1s",
+      "_type": "subject",
+      "name": "Data Structures & Algorithms"
+     },
+     {
+      "_key": "k1t",
+      "_type": "subject",
+      "name": "Digital Electronics & Architecture"
+     },
+     {
+      "_key": "k1u",
+      "_type": "subject",
+      "name": "Discrete Mathematics & Logic"
+     },
+     {
+      "_key": "k1v",
+      "_type": "subject",
+      "name": "Web Technologies (HTML, CSS, JavaScript)"
+     }
+    ]
+   },
+   {
+    "_key": "k22",
+    "_type": "semesterBlock",
+    "semester": "Year 2 (Sem 3 & 4)",
+    "subjects": [
+     {
+      "_key": "k1x",
+      "_type": "subject",
+      "name": "Object-Oriented Programming with Java"
+     },
+     {
+      "_key": "k1y",
+      "_type": "subject",
+      "name": "Database Management Systems & SQL"
+     },
+     {
+      "_key": "k1z",
+      "_type": "subject",
+      "name": "Operating Systems & Linux Administration"
+     },
+     {
+      "_key": "k20",
+      "_type": "subject",
+      "name": "Computer Networks & Security"
+     },
+     {
+      "_key": "k21",
+      "_type": "subject",
+      "name": "Python for Modern Applications"
+     }
+    ]
+   },
+   {
+    "_key": "k28",
+    "_type": "semesterBlock",
+    "semester": "Year 3 (Sem 5 & 6)",
+    "subjects": [
+     {
+      "_key": "k23",
+      "_type": "subject",
+      "name": "Cloud Computing & Virtualization"
+     },
+     {
+      "_key": "k24",
+      "_type": "subject",
+      "name": "Full Stack Web Frameworks (React / Node)"
+     },
+     {
+      "_key": "k25",
+      "_type": "subject",
+      "name": "Software Engineering & Agile Methodologies"
+     },
+     {
+      "_key": "k26",
+      "_type": "subject",
+      "name": "Elective: Data Science / AI Basics"
+     },
+     {
+      "_key": "k27",
+      "_type": "subject",
+      "name": "Major Capstone Software Project"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Full-Stack Software Engineering",
+   "Data Analytics & Machine Learning",
+   "Cloud Infrastructure & DevOps",
+   "Cybersecurity & Threat Defense"
+  ],
+  "averageSalary": "₹4.5 LPA - ₹9.0 LPA",
+  "careerRoles": [
+   "Full Stack Web Developer",
+   "Software Engineer",
+   "Data Analyst",
+   "Cloud & DevOps Engineer",
+   "Database Administrator (DBA)",
+   "Cybersecurity Associate",
+   "QA / Automation Tester"
+  ],
+  "eligibility": "10+2 (Higher Secondary) in any stream with minimum 50% aggregate marks (45% for reserved category) from any recognized board. Mathematics or Computer Science background is preferred.",
+  "faqs": [
+   {
+    "_key": "k29",
+    "_type": "faq",
+    "question": "Can I do BCA online without Mathematics in 12th?",
+    "answer": "Yes! Most online universities (Amity, MUJ, Uttaranchal) allow 12th graduates from Arts, Commerce, or Science to enroll in Online BCA with introductory bridge courses in computing math."
+   },
+   {
+    "_key": "k2a",
+    "_type": "faq",
+    "question": "Is Online BCA eligible for MCA or master's degrees?",
+    "answer": "Yes, an Online BCA from a UGC-entitled university is 100% eligible for MCA, M.Sc IT, MBA, and government tech recruitment tests like SSC CGL and IBPS IT Officer."
+   },
+   {
+    "_key": "k2b",
+    "_type": "faq",
+    "question": "Are practical coding assignments included in Online BCA?",
+    "answer": "Yes, students receive cloud-hosted coding sandboxes to write, debug, and submit assignments in C++, Java, Python, SQL, and Web stacks."
+   }
+  ]
+ },
+ {
+  "_key": "k2t",
+  "_id": "degree-mca-online",
+  "_type": "degree",
+  "title": "Online Master of Computer Applications (MCA)",
+  "shortTitle": "Online MCA",
+  "slug": {
+   "_type": "slug",
+   "current": "mca-online"
+  },
+  "aliases": [
+   "mca",
+   "online-mca",
+   "master-of-computer-applications"
+  ],
+  "order": 3,
+  "degreeType": "Postgraduate",
+  "category": "technology",
+  "categoryLabel": "Computer & IT",
+  "duration": "2 Years",
+  "mode": "100% Online (Virtual Labs)",
+  "tagline": "Advance into Lead Software Architect, Cloud DevOps, and AI / Machine Learning Roles",
+  "description": "Compare top UGC & AICTE recognized Online MCA programs from Amity, Manipal Jaipur, SMU and Uttaranchal.",
+  "fullDescription": "Online MCA is a specialized 2-year postgraduate program designed to transform graduates and junior developers into senior software architects, cloud leaders, and AI specialists. It blends advanced algorithmic thinking with cutting-edge industry frameworks.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-6a06e9983743ed40"
+   },
+   "alt": "Online MCA"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k2h",
+    "_type": "semesterBlock",
+    "semester": "Semester 1",
+    "subjects": [
+     {
+      "_key": "k2d",
+      "_type": "subject",
+      "name": "Advanced Data Structures & Algorithms"
+     },
+     {
+      "_key": "k2e",
+      "_type": "subject",
+      "name": "Advanced Database Management & Distributed SQL"
+     },
+     {
+      "_key": "k2f",
+      "_type": "subject",
+      "name": "Object Oriented Software Design (Java / Python)"
+     },
+     {
+      "_key": "k2g",
+      "_type": "subject",
+      "name": "Computer Systems Architecture & Networks"
+     }
+    ]
+   },
+   {
+    "_key": "k2m",
+    "_type": "semesterBlock",
+    "semester": "Semester 2",
+    "subjects": [
+     {
+      "_key": "k2i",
+      "_type": "subject",
+      "name": "Cloud Infrastructure & DevOps Pipeline (AWS/GCP)"
+     },
+     {
+      "_key": "k2j",
+      "_type": "subject",
+      "name": "Full Stack Web Applications & Microservices"
+     },
+     {
+      "_key": "k2k",
+      "_type": "subject",
+      "name": "Software Quality Assurance & Automated Testing"
+     },
+     {
+      "_key": "k2l",
+      "_type": "subject",
+      "name": "Artificial Intelligence & Machine Learning Foundations"
+     }
+    ]
+   },
+   {
+    "_key": "k2q",
+    "_type": "semesterBlock",
+    "semester": "Semester 3 & 4",
+    "subjects": [
+     {
+      "_key": "k2n",
+      "_type": "subject",
+      "name": "Advanced Elective Modules (Cybersecurity / AI / Data Analytics)"
+     },
+     {
+      "_key": "k2o",
+      "_type": "subject",
+      "name": "Research Methodologies & Technical Papers"
+     },
+     {
+      "_key": "k2p",
+      "_type": "subject",
+      "name": "Industry Capstone Software Dissertation & Live Project"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Cloud Computing & DevOps",
+   "Artificial Intelligence & Machine Learning",
+   "Cyber Security & Ethical Hacking",
+   "Full Stack Development"
+  ],
+  "averageSalary": "₹6.8 LPA - ₹15.5 LPA",
+  "careerRoles": [
+   "Senior Software Engineer",
+   "Cloud Architect",
+   "Data Scientist / AI Engineer",
+   "Full Stack Tech Lead",
+   "Cybersecurity Consultant",
+   "Enterprise Systems Architect"
+  ],
+  "eligibility": "Bachelor's degree in BCA / Computer Science / B.Sc IT or any Bachelor's degree with Mathematics at 10+2 level or graduation level with minimum 50% marks (45% for reserved category).",
+  "faqs": [
+   {
+    "_key": "k2r",
+    "_type": "faq",
+    "question": "Is Online MCA degree equivalent to regular campus MCA?",
+    "answer": "Yes. Under UGC regulations, online MCA degrees from accredited universities are 100% equivalent to full-time on-campus MCA degrees for IT hiring and government jobs."
+   },
+   {
+    "_key": "k2s",
+    "_type": "faq",
+    "question": "What is the duration of Online MCA for BCA graduates?",
+    "answer": "As per updated AICTE regulations, the Online MCA program is 2 years (4 semesters) for BCA and Computer Science graduates."
+   }
+  ]
+ },
+ {
+  "_key": "k2u",
+  "_id": "image-seed-332fc9ac02e2e301",
+  "_type": "sanity.imageAsset",
+  "url": "/courses/bba_premium.jpg",
+  "originalPath": "/courses/bba_premium.jpg"
+ },
+ {
+  "_key": "k3b",
+  "_id": "degree-bba-online",
+  "_type": "degree",
+  "title": "Online Bachelor of Business Administration (BBA)",
+  "shortTitle": "Online BBA",
+  "slug": {
+   "_type": "slug",
+   "current": "bba-online"
+  },
+  "aliases": [
+   "bba",
+   "online-bba",
+   "bachelor-of-business-administration"
+  ],
+  "order": 4,
+  "degreeType": "Undergraduate",
+  "category": "business",
+  "categoryLabel": "Management",
+  "duration": "3 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tagline": "Build solid business leadership, marketing, and finance fundamentals right after 12th",
+  "description": "Compare accredited Online BBA degrees from Amity, Manipal Jaipur, SMU and Uttaranchal with zero-cost EMI plans.",
+  "fullDescription": "Online BBA is a 3-year undergraduate management program designed to instill critical business acumen, marketing strategies, financial analysis, organizational leadership, and entrepreneurial problem-solving.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-332fc9ac02e2e301"
+   },
+   "alt": "Online BBA"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k2z",
+    "_type": "semesterBlock",
+    "semester": "Year 1",
+    "subjects": [
+     {
+      "_key": "k2v",
+      "_type": "subject",
+      "name": "Principles of Management & Organization"
+     },
+     {
+      "_key": "k2w",
+      "_type": "subject",
+      "name": "Business Economics (Micro & Macro)"
+     },
+     {
+      "_key": "k2x",
+      "_type": "subject",
+      "name": "Financial Accounting Principles"
+     },
+     {
+      "_key": "k2y",
+      "_type": "subject",
+      "name": "Business Communication & Soft Skills"
+     }
+    ]
+   },
+   {
+    "_key": "k34",
+    "_type": "semesterBlock",
+    "semester": "Year 2",
+    "subjects": [
+     {
+      "_key": "k30",
+      "_type": "subject",
+      "name": "Marketing Management & Consumer Insights"
+     },
+     {
+      "_key": "k31",
+      "_type": "subject",
+      "name": "Human Resource Management"
+     },
+     {
+      "_key": "k32",
+      "_type": "subject",
+      "name": "Corporate Financial Management"
+     },
+     {
+      "_key": "k33",
+      "_type": "subject",
+      "name": "Operations & Logistics Management"
+     }
+    ]
+   },
+   {
+    "_key": "k39",
+    "_type": "semesterBlock",
+    "semester": "Year 3",
+    "subjects": [
+     {
+      "_key": "k35",
+      "_type": "subject",
+      "name": "Strategic Business Planning"
+     },
+     {
+      "_key": "k36",
+      "_type": "subject",
+      "name": "International Business & Trade"
+     },
+     {
+      "_key": "k37",
+      "_type": "subject",
+      "name": "Entrepreneurship & Startup Management"
+     },
+     {
+      "_key": "k38",
+      "_type": "subject",
+      "name": "Final Year Business Research Project"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Digital Marketing",
+   "Finance & Banking",
+   "Human Resource Management",
+   "Data Analytics for Business",
+   "Retail & E-Commerce"
+  ],
+  "averageSalary": "₹4.0 LPA - ₹8.0 LPA",
+  "careerRoles": [
+   "Business Analyst Associate",
+   "Marketing & Brand Executive",
+   "Financial Operations Associate",
+   "Human Resource Coordinator",
+   "Sales & Client Success Manager",
+   "Digital Marketing Specialist"
+  ],
+  "eligibility": "10+2 from a recognized educational board (CBSE, ICSE, State Board) in any stream with minimum 50% marks (45% for reserved category).",
+  "faqs": [
+   {
+    "_key": "k3a",
+    "_type": "faq",
+    "question": "Can I prepare for government exams while doing an Online BBA?",
+    "answer": "Yes! Online BBA has a flexible schedule that allows students to prepare for UPSC, SSC, Banking, or CAT simultaneously."
+   }
+  ]
+ },
+ {
+  "_key": "k3c",
+  "_id": "image-seed-8b29f65007b587c0",
+  "_type": "sanity.imageAsset",
+  "url": "/courses/bcom_premium.jpg",
+  "originalPath": "/courses/bcom_premium.jpg"
+ },
+ {
+  "_key": "k3l",
+  "_id": "degree-bcom-online",
+  "_type": "degree",
+  "title": "Online Bachelor of Commerce (B.Com)",
+  "shortTitle": "Online B.Com",
+  "slug": {
+   "_type": "slug",
+   "current": "bcom-online"
+  },
+  "aliases": [
+   "bcom",
+   "b-com",
+   "online-bcom",
+   "online-b-com",
+   "bachelor-of-commerce"
+  ],
+  "order": 5,
+  "degreeType": "Undergraduate",
+  "category": "commerce",
+  "categoryLabel": "Commerce",
+  "duration": "3 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tagline": "Master Financial Accounting, Corporate Taxation, Auditing, and Corporate Law",
+  "description": "Compare UGC-approved Online B.Com degrees from Amity, Manipal Jaipur and SMU, with total fees from ₹75,000.",
+  "fullDescription": "Online B.Com is a rigorous 3-year commerce program offering comprehensive knowledge in Financial Accounting, Auditing Standards, Income Tax & GST laws, Corporate Finance, and Banking Operations.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-8b29f65007b587c0"
+   },
+   "alt": "Online B.Com"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k3j",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k3d",
+      "_type": "subject",
+      "name": "Financial Accounting & Reporting Standards"
+     },
+     {
+      "_key": "k3e",
+      "_type": "subject",
+      "name": "Business Law & Company Governance"
+     },
+     {
+      "_key": "k3f",
+      "_type": "subject",
+      "name": "Direct Tax & Goods and Services Tax (GST)"
+     },
+     {
+      "_key": "k3g",
+      "_type": "subject",
+      "name": "Cost & Management Accounting"
+     },
+     {
+      "_key": "k3h",
+      "_type": "subject",
+      "name": "Auditing & Assurance Principles"
+     },
+     {
+      "_key": "k3i",
+      "_type": "subject",
+      "name": "Banking & Financial Services"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Accounting & Finance",
+   "Auditing & Taxation",
+   "Banking & Insurance",
+   "International Finance (ACCA)"
+  ],
+  "averageSalary": "₹3.8 LPA - ₹7.0 LPA",
+  "careerRoles": [
+   "Accountant",
+   "Tax Consultant",
+   "Audit Associate",
+   "Financial Analyst",
+   "Banking Operations Executive"
+  ],
+  "eligibility": "10+2 from a recognized board in Commerce, Science, or Arts with minimum 50% marks.",
+  "faqs": [
+   {
+    "_key": "k3k",
+    "_type": "faq",
+    "question": "Can I pursue CA or CS alongside Online B.Com?",
+    "answer": "Yes, many students pursue CA / CMA / CS articleship and exams while completing their UGC-approved Online B.Com degree without attendance clashes."
+   }
+  ]
+ },
+ {
+  "_key": "k3t",
+  "_id": "degree-mcom-online",
+  "_type": "degree",
+  "title": "Online Master of Commerce (M.Com)",
+  "shortTitle": "Online M.Com",
+  "slug": {
+   "_type": "slug",
+   "current": "mcom-online"
+  },
+  "aliases": [
+   "mcom",
+   "m-com",
+   "online-mcom",
+   "online-m-com",
+   "master-of-commerce"
+  ],
+  "order": 6,
+  "degreeType": "Postgraduate",
+  "category": "commerce",
+  "categoryLabel": "Commerce",
+  "duration": "2 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tagline": "Advance your career in Corporate Finance, Financial Modeling, and International Taxation",
+  "description": "Compare accredited Online M.Com programs from Amity, Manipal Jaipur and SMU for Ph.D. & NET eligibility.",
+  "fullDescription": "Online M.Com is a specialized 2-year postgraduate program offering deep mastery in International Accounting Standards (IFRS), Financial Risk Management, Corporate Tax Laws, and Capital Markets.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-8b29f65007b587c0"
+   },
+   "alt": "Online M.Com"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k3r",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k3m",
+      "_type": "subject",
+      "name": "Advanced Financial Accounting & IFRS"
+     },
+     {
+      "_key": "k3n",
+      "_type": "subject",
+      "name": "Corporate Financial Management & Strategy"
+     },
+     {
+      "_key": "k3o",
+      "_type": "subject",
+      "name": "Direct & Indirect Taxation Systems"
+     },
+     {
+      "_key": "k3p",
+      "_type": "subject",
+      "name": "Research Methodology & Statistical Analysis"
+     },
+     {
+      "_key": "k3q",
+      "_type": "subject",
+      "name": "Master's Project Dissertation"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Corporate Accounting & Taxation",
+   "Banking & Financial Services",
+   "International Finance"
+  ],
+  "averageSalary": "₹5.0 LPA - ₹9.5 LPA",
+  "careerRoles": [
+   "Senior Financial Analyst",
+   "Corporate Tax Consultant",
+   "Finance Manager",
+   "Auditor",
+   "Lecturer / Professor (with UGC-NET)"
+  ],
+  "eligibility": "Bachelor's degree in Commerce (B.Com / BBA / Economics) with minimum 50% marks from a recognized university.",
+  "faqs": [
+   {
+    "_key": "k3s",
+    "_type": "faq",
+    "question": "Is Online M.Com eligible for UGC NET and Ph.D.?",
+    "answer": "Yes, UGC recognizes online master's degrees from DEB-entitled universities as fully eligible for UGC-NET, State SET, and Ph.D. admissions."
+   }
+  ]
+ },
+ {
+  "_key": "k41",
+  "_id": "degree-ba-online",
+  "_type": "degree",
+  "title": "Online Bachelor of Arts (BA)",
+  "shortTitle": "Online BA",
+  "slug": {
+   "_type": "slug",
+   "current": "ba-online"
+  },
+  "aliases": [
+   "ba",
+   "online-ba",
+   "bachelor-of-arts"
+  ],
+  "order": 7,
+  "degreeType": "Undergraduate",
+  "category": "arts",
+  "categoryLabel": "Arts & Humanities",
+  "duration": "3 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tagline": "Strong foundation in Political Science, English Literature, History, and Sociology for Civil Services",
+  "description": "Compare affordable Online BA degrees from Amity, Uttaranchal and SMU starting from ₹10,200/sem.",
+  "fullDescription": "Online BA is a flexible 3-year humanities program ideal for students preparing for UPSC, State PSC, SSC, or looking to build careers in content, public policy, and social sectors.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Online BA"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k3z",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k3u",
+      "_type": "subject",
+      "name": "English Literature & Composition"
+     },
+     {
+      "_key": "k3v",
+      "_type": "subject",
+      "name": "Indian Polity & Political Theory"
+     },
+     {
+      "_key": "k3w",
+      "_type": "subject",
+      "name": "Indian & World History"
+     },
+     {
+      "_key": "k3x",
+      "_type": "subject",
+      "name": "Sociology & Social Institutions"
+     },
+     {
+      "_key": "k3y",
+      "_type": "subject",
+      "name": "Public Administration Basics"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "Political Science",
+   "English Literature",
+   "Sociology",
+   "History"
+  ],
+  "averageSalary": "₹3.5 LPA - ₹6.5 LPA",
+  "careerRoles": [
+   "Civil Services / Govt Aspirant",
+   "Content Specialist",
+   "Public Relations Executive",
+   "Social Work Coordinator",
+   "Research Assistant"
+  ],
+  "eligibility": "10+2 from a recognized board in any stream with minimum 50% marks.",
+  "faqs": [
+   {
+    "_key": "k40",
+    "_type": "faq",
+    "question": "Is Online BA valid for UPSC Civil Services Examination?",
+    "answer": "Yes, UGC approved online degrees fulfill all eligibility criteria for UPSC Civil Services, State PSC, and Banking examinations."
+   }
+  ]
+ },
+ {
+  "_key": "k48",
+  "_id": "degree-ma-online",
+  "_type": "degree",
+  "title": "Online Master of Arts (MA)",
+  "shortTitle": "Online MA",
+  "slug": {
+   "_type": "slug",
+   "current": "ma-online"
+  },
+  "aliases": [
+   "ma",
+   "online-ma",
+   "master-of-arts"
+  ],
+  "order": 8,
+  "degreeType": "Postgraduate",
+  "category": "arts",
+  "categoryLabel": "Arts & Humanities",
+  "duration": "2 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tagline": "Master advanced research in English Literature, Sociology, and Journalism",
+  "description": "Compare accredited Online MA programs from Amity, Manipal Jaipur, and SMU for UGC-NET and higher academic careers.",
+  "fullDescription": "Online MA is a 2-year postgraduate humanities program structured for students seeking higher research credentials, editorial leadership, or teaching and lectureship careers.",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Online MA"
+  },
+  "curriculumSemesters": [
+   {
+    "_key": "k46",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k42",
+      "_type": "subject",
+      "name": "Literary Theory & Critical Analysis"
+     },
+     {
+      "_key": "k43",
+      "_type": "subject",
+      "name": "Sociological Theories & Social Research"
+     },
+     {
+      "_key": "k44",
+      "_type": "subject",
+      "name": "Public Policy & Cultural Studies"
+     },
+     {
+      "_key": "k45",
+      "_type": "subject",
+      "name": "Master's Thesis & Dissertation Project"
+     }
+    ]
+   }
+  ],
+  "specializations": [
+   "English Literature",
+   "Sociology",
+   "Journalism & Mass Comm (J&MC)"
+  ],
+  "averageSalary": "₹4.5 LPA - ₹8.0 LPA",
+  "careerRoles": [
+   "College Lecturer (with NET)",
+   "Editorial & Publishing Lead",
+   "Public Policy Analyst",
+   "Communications Specialist"
+  ],
+  "eligibility": "Bachelor's degree in any discipline with minimum 50% marks from a recognized university.",
+  "faqs": [
+   {
+    "_key": "k47",
+    "_type": "faq",
+    "question": "Is Online MA degree valid for government lecturer and NET exam?",
+    "answer": "Yes, online master's degrees from UGC-DEB recognized universities are valid for UGC-NET and collegiate lectureship."
+   }
+  ]
+ },
+ {
+  "_key": "k4s",
+  "_id": "offering-mba-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mba-online"
+  },
+  "title": "Master of Business Administration (MBA) - Amity University",
+  "shortTitle": "Online MBA",
+  "slug": {
+   "_type": "slug",
+   "current": "mba-amity-university"
+  },
+  "feeLabel": "Online MBA",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 225000,
+   "oneTime": 207000,
+   "semester": 56300,
+   "semesters": 4,
+   "annual": 106880,
+   "emiFrom": 4690
+  },
+  "variants": [
+   {
+    "_key": "k49",
+    "_type": "feeRow",
+    "name": "Online MBA (Dual Specialization)",
+    "total": 329000,
+    "oneTime": 302680,
+    "semester": 82300,
+    "annual": 156280
+   },
+   {
+    "_key": "k4a",
+    "_type": "feeRow",
+    "name": "Online MBA (International Finance – ACCA)",
+    "total": 329000,
+    "oneTime": 302680,
+    "semester": 82300,
+    "annual": 156280
+   },
+   {
+    "_key": "k4b",
+    "_type": "feeRow",
+    "name": "Online MBA (Hospital & Healthcare Management)",
+    "total": 329000,
+    "oneTime": 302680,
+    "semester": 82300,
+    "annual": 156280
+   }
+  ],
+  "duration": "2 Years",
+  "mode": "100% Online (Live & Recorded)",
+  "tag": "QS #1 Ranked",
+  "rating": 4.9,
+  "reviewsCount": 1420,
+  "students": "15,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Master of Business Administration (MBA) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "QS Ranked #1",
+   "WES Accredited",
+   "AIU"
+  ],
+  "description": "Premier MBA program designed to develop business leaders with global perspective, strategic thinking, and dual specialization options.",
+  "fullDescription": "The Online MBA program from Amity University Online is accredited by UGC-DEB and NAAC A+, ranked #1 in India by QS World University Rankings. Over 2 years, students master strategic management, corporate finance, marketing analytics, and operations. The flexible format includes weekend live sessions with international faculty, recorded lectures on a world-class LMS, and networking with over 50,000+ peers worldwide.",
+  "highlights": [
+   "QS Ranked #1 Online MBA in India & #37 Globally",
+   "WES Accredited in US & Canada",
+   "12+ Industry in-demand dual specializations",
+   "300+ Corporate hiring partners & virtual job fairs"
+  ],
+  "specializations": [
+   "Marketing",
+   "Finance",
+   "HR",
+   "Analytics",
+   "International Business",
+   "Operations"
+  ],
+  "careerRoles": [
+   "Product Manager",
+   "Management Consultant",
+   "Finance Director",
+   "Marketing Head",
+   "Operations Lead"
+  ],
+  "programStructure": [
+   {
+    "_key": "k4h",
+    "_type": "semesterBlock",
+    "semester": "Semester 1",
+    "subjects": [
+     {
+      "_key": "k4c",
+      "_type": "subject",
+      "name": "Management Theory & Practice",
+      "credits": 4
+     },
+     {
+      "_key": "k4d",
+      "_type": "subject",
+      "name": "Organizational Behavior",
+      "credits": 4
+     },
+     {
+      "_key": "k4e",
+      "_type": "subject",
+      "name": "Business Economics & Decision Making",
+      "credits": 4
+     },
+     {
+      "_key": "k4f",
+      "_type": "subject",
+      "name": "Corporate Communication & Strategy",
+      "credits": 4
+     },
+     {
+      "_key": "k4g",
+      "_type": "subject",
+      "name": "Information Systems for Managers",
+      "credits": 4
+     }
+    ]
+   },
+   {
+    "_key": "k4n",
+    "_type": "semesterBlock",
+    "semester": "Semester 2",
+    "subjects": [
+     {
+      "_key": "k4i",
+      "_type": "subject",
+      "name": "Marketing Management",
+      "credits": 4
+     },
+     {
+      "_key": "k4j",
+      "_type": "subject",
+      "name": "Financial Accounting & Analysis",
+      "credits": 4
+     },
+     {
+      "_key": "k4k",
+      "_type": "subject",
+      "name": "Human Resource Management",
+      "credits": 4
+     },
+     {
+      "_key": "k4l",
+      "_type": "subject",
+      "name": "Strategic Management",
+      "credits": 4
+     },
+     {
+      "_key": "k4m",
+      "_type": "subject",
+      "name": "Business Analytics & Statistics",
+      "credits": 4
+     }
+    ]
+   },
+   {
+    "_key": "k4r",
+    "_type": "semesterBlock",
+    "semester": "Semester 3 & 4",
+    "subjects": [
+     {
+      "_key": "k4o",
+      "_type": "subject",
+      "name": "Dual Specialization Electives (16 Credits)",
+      "credits": 16
+     },
+     {
+      "_key": "k4p",
+      "_type": "subject",
+      "name": "Global Business Strategy",
+      "credits": 4
+     },
+     {
+      "_key": "k4q",
+      "_type": "subject",
+      "name": "Industry Capstone Master's Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Bachelor's Degree (10+2+3) in any discipline from any recognized University with minimum 50% marks (45% for reserved category)."
+ },
+ {
+  "_key": "k53",
+  "_id": "offering-online-mba-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mba-online"
+  },
+  "title": "Online MBA - Manipal University Jaipur (MUJ)",
+  "shortTitle": "Online MBA (MUJ)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mba-manipal-university-jaipur"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 180000,
+   "semester": 45000,
+   "semesters": 4,
+   "emiFrom": 3750
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online (Coursera Bundle)",
+  "tag": "NAAC A++",
+  "rating": 4.8,
+  "reviewsCount": 1250,
+  "students": "12,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Online MBA - Manipal University Jaipur (MUJ)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE",
+   "WES"
+  ],
+  "description": "NAAC A++ accredited online MBA with 13 specialized electives, Coursera for Campus certifications, and global alumni network.",
+  "fullDescription": "Manipal University Jaipur Online MBA is designed for ambitious professionals. It blends academic rigor with practical case studies from Harvard and Stanford business reviews. Learners receive complimentary access to 10,000+ Coursera courses, faculty-led live discussions, and access to Manipal's prestigious global alumni network.",
+  "highlights": [
+   "Highest NAAC A++ accreditation rating",
+   "13 Specialization electives with Coursera access",
+   "Prestigious Manipal global alumni network of 3,00,000+",
+   "Dedicated mock interviews & placement bootcamp"
+  ],
+  "specializations": [
+   "Finance",
+   "Marketing",
+   "HR",
+   "Analytics & Data Science",
+   "FinTech",
+   "Retail"
+  ],
+  "careerRoles": [
+   "Business Development Manager",
+   "Strategy Consultant",
+   "Data & Analytics Manager",
+   "Investment Banking Associate"
+  ],
+  "programStructure": [
+   {
+    "_key": "k4y",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 & 2",
+    "subjects": [
+     {
+      "_key": "k4t",
+      "_type": "subject",
+      "name": "Management Process & Organizational Behavior",
+      "credits": 4
+     },
+     {
+      "_key": "k4u",
+      "_type": "subject",
+      "name": "Managerial Economics",
+      "credits": 4
+     },
+     {
+      "_key": "k4v",
+      "_type": "subject",
+      "name": "Accounting for Managers",
+      "credits": 4
+     },
+     {
+      "_key": "k4w",
+      "_type": "subject",
+      "name": "Business Statistics & Financial Management",
+      "credits": 8
+     },
+     {
+      "_key": "k4x",
+      "_type": "subject",
+      "name": "Marketing Management",
+      "credits": 4
+     }
+    ]
+   },
+   {
+    "_key": "k52",
+    "_type": "semesterBlock",
+    "semester": "Semester 3 & 4",
+    "subjects": [
+     {
+      "_key": "k4z",
+      "_type": "subject",
+      "name": "Elective Specialization Subjects",
+      "credits": 16
+     },
+     {
+      "_key": "k50",
+      "_type": "subject",
+      "name": "Strategic Management & Innovation",
+      "credits": 4
+     },
+     {
+      "_key": "k51",
+      "_type": "subject",
+      "name": "Live Industry Capstone Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Graduate degree (10+2+3) in any discipline from a recognized University with at least 50% aggregate marks (45% for reserved category)."
+ },
+ {
+  "_key": "k5c",
+  "_id": "offering-online-mba-sikkim-manipal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-sikkim-manipal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mba-online"
+  },
+  "title": "Online MBA - Sikkim Manipal University (SMU)",
+  "shortTitle": "Online MBA (SMU)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mba-sikkim-manipal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 120000,
+   "semester": 30000,
+   "semesters": 4,
+   "annual": 60000,
+   "emiFrom": 2500
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tag": "High Value",
+  "rating": 4.7,
+  "reviewsCount": 980,
+  "students": "18,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Online MBA - Sikkim Manipal University (SMU)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "AICTE",
+   "AIU"
+  ],
+  "description": "Established distance & online MBA program with over 28 years of academic heritage and affordable semester fee plans.",
+  "fullDescription": "Sikkim Manipal University's Online MBA has empowered over 500,000 alumni across India and abroad. Designed for working executives, this program offers affordable semester installment schedules, self-paced recorded lessons, and digital study materials.",
+  "highlights": [
+   "Over 28 years of academic excellence and distance heritage",
+   "Pocket-friendly semester fee of ₹30,000",
+   "5,00,000+ Alumni network worldwide",
+   "AI-proctored flexible weekend online examinations"
+  ],
+  "specializations": [
+   "Marketing Management",
+   "Financial Management",
+   "Human Resource",
+   "Systems & IT"
+  ],
+  "careerRoles": [
+   "Operations Manager",
+   "Branch Manager",
+   "Marketing Executive",
+   "Finance Executive"
+  ],
+  "programStructure": [
+   {
+    "_key": "k58",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 & 2",
+    "subjects": [
+     {
+      "_key": "k54",
+      "_type": "subject",
+      "name": "Management Principles",
+      "credits": 4
+     },
+     {
+      "_key": "k55",
+      "_type": "subject",
+      "name": "Financial Accounting",
+      "credits": 4
+     },
+     {
+      "_key": "k56",
+      "_type": "subject",
+      "name": "Marketing Essentials",
+      "credits": 4
+     },
+     {
+      "_key": "k57",
+      "_type": "subject",
+      "name": "Quantitative Techniques",
+      "credits": 4
+     }
+    ]
+   },
+   {
+    "_key": "k5b",
+    "_type": "semesterBlock",
+    "semester": "Semester 3 & 4",
+    "subjects": [
+     {
+      "_key": "k59",
+      "_type": "subject",
+      "name": "Specialization Electives",
+      "credits": 16
+     },
+     {
+      "_key": "k5a",
+      "_type": "subject",
+      "name": "Project Dissertation",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Graduation in any stream from recognized university with minimum 50% aggregate marks."
+ },
+ {
+  "_key": "k5h",
+  "_id": "offering-online-mba-uttaranchal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-uttaranchal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mba-online"
+  },
+  "title": "Online MBA - Uttaranchal University",
+  "shortTitle": "Online MBA (UU)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mba-uttaranchal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "examPerSemester": 2500,
+   "total": 140000,
+   "semester": 24500,
+   "semesters": 4,
+   "annual": 47000,
+   "oneTime": 94000,
+   "emiFrom": 2910
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online (AICTE Approved)",
+  "tag": "Affordable",
+  "rating": 4.7,
+  "reviewsCount": 820,
+  "students": "8,500+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-fab4cce17a04361a"
+   },
+   "alt": "Online MBA - Uttaranchal University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "AICTE",
+   "NAAC A+",
+   "AIU"
+  ],
+  "description": "Cost-effective online MBA designed for ambitious professionals with AICTE approval and comprehensive digital learning materials.",
+  "fullDescription": "Uttaranchal University Online MBA offers recognized management training with NAAC A+ standards, covering Finance, Marketing, HR, and Information Technology.",
+  "highlights": [
+   "AICTE & UGC Recognized program with NAAC A+ standards",
+   "Affordable semester installments from ₹24,500",
+   "Special one-time payment option at ₹94,000",
+   "Full placement cell support with resume & interview mentoring"
+  ],
+  "specializations": [
+   "Marketing",
+   "Finance",
+   "Human Resources",
+   "Information Technology",
+   "Business Analytics"
+  ],
+  "careerRoles": [
+   "HR Executive",
+   "Finance Officer",
+   "Corporate Planner",
+   "Operations Manager"
+  ],
+  "programStructure": [
+   {
+    "_key": "k5g",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k5d",
+      "_type": "subject",
+      "name": "Core Business Principles",
+      "credits": 16
+     },
+     {
+      "_key": "k5e",
+      "_type": "subject",
+      "name": "Specialized Concentration Subjects",
+      "credits": 16
+     },
+     {
+      "_key": "k5f",
+      "_type": "subject",
+      "name": "Final Capstone Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Graduation with minimum 50% marks from a recognized university."
+ },
+ {
+  "_key": "k5i",
+  "_id": "image-seed-e494dadd18ad8bac",
+  "_type": "sanity.imageAsset",
+  "url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+  "originalPath": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80"
+ },
+ {
+  "_key": "k61",
+  "_id": "offering-online-bca-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bca-online"
+  },
+  "title": "Bachelor of Computer Applications (BCA) - Amity University",
+  "shortTitle": "Online BCA (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bca-amity-university"
+  },
+  "feeLabel": "BCA (Computer Applications)",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 175000,
+   "oneTime": 154000,
+   "semester": 29200,
+   "semesters": 6,
+   "annual": 55420,
+   "emiFrom": 2430
+  },
+  "variants": [
+   {
+    "_key": "k5j",
+    "_type": "feeRow",
+    "name": "BCA (HCLTech / TCS iON specialisations)",
+    "total": 250000,
+    "oneTime": 220000,
+    "semester": 41700,
+    "annual": 79170
+   },
+   {
+    "_key": "k5k",
+    "_type": "feeRow",
+    "name": "BCA (KPMG Applied Data Engineering)",
+    "total": 230000,
+    "oneTime": 202400,
+    "semester": 38400,
+    "annual": 72840
+   },
+   {
+    "_key": "k5l",
+    "_type": "feeRow",
+    "name": "BCA (FinTech & AI)",
+    "total": 275000,
+    "oneTime": 242000,
+    "semester": 45900,
+    "annual": 87090
+   }
+  ],
+  "duration": "3 Years",
+  "mode": "100% Online (Hands-on Labs)",
+  "tag": "Top Tech UG",
+  "rating": 4.8,
+  "reviewsCount": 1450,
+  "students": "14,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-e494dadd18ad8bac"
+   },
+   "alt": "Bachelor of Computer Applications (BCA) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "WES",
+   "AIU"
+  ],
+  "description": "Comprehensive computing degree teaching Python, Java, Web Development, Data Structures, and Cloud Computing.",
+  "fullDescription": "The Online BCA program is a 3-year undergraduate course offering rigorous foundations in coding, database design, and web architecture. Perfect for aspiring software developers seeking flexible, affordable education.",
+  "highlights": [
+   "Specializations co-developed with TCS iON & HCLTech",
+   "Hands-on virtual coding sandbox and live mentor hours",
+   "WES Accredited in US and Canada for overseas master's",
+   "Placement drives with 300+ tech hiring partners"
+  ],
+  "specializations": [
+   "Cloud Security",
+   "Data Analytics",
+   "Full Stack"
+  ],
+  "careerRoles": [
+   "Junior Software Developer",
+   "Web Developer",
+   "Database Administrator",
+   "Tech Support Engineer"
+  ],
+  "programStructure": [
+   {
+    "_key": "k5q",
+    "_type": "semesterBlock",
+    "semester": "Year 1",
+    "subjects": [
+     {
+      "_key": "k5m",
+      "_type": "subject",
+      "name": "Programming in C & C++",
+      "credits": 4
+     },
+     {
+      "_key": "k5n",
+      "_type": "subject",
+      "name": "Data Structures & Algorithms",
+      "credits": 4
+     },
+     {
+      "_key": "k5o",
+      "_type": "subject",
+      "name": "Computer Architecture",
+      "credits": 4
+     },
+     {
+      "_key": "k5p",
+      "_type": "subject",
+      "name": "Discrete Mathematics",
+      "credits": 3
+     }
+    ]
+   },
+   {
+    "_key": "k5v",
+    "_type": "semesterBlock",
+    "semester": "Year 2",
+    "subjects": [
+     {
+      "_key": "k5r",
+      "_type": "subject",
+      "name": "Java & Object Oriented Programming",
+      "credits": 4
+     },
+     {
+      "_key": "k5s",
+      "_type": "subject",
+      "name": "Database Management Systems (MySQL)",
+      "credits": 4
+     },
+     {
+      "_key": "k5t",
+      "_type": "subject",
+      "name": "Web Technologies (HTML, CSS, JS)",
+      "credits": 4
+     },
+     {
+      "_key": "k5u",
+      "_type": "subject",
+      "name": "Operating Systems",
+      "credits": 4
+     }
+    ]
+   },
+   {
+    "_key": "k60",
+    "_type": "semesterBlock",
+    "semester": "Year 3",
+    "subjects": [
+     {
+      "_key": "k5w",
+      "_type": "subject",
+      "name": "Python for Data Science",
+      "credits": 4
+     },
+     {
+      "_key": "k5x",
+      "_type": "subject",
+      "name": "Cloud Computing Fundamentals",
+      "credits": 4
+     },
+     {
+      "_key": "k5y",
+      "_type": "subject",
+      "name": "Software Engineering Principles",
+      "credits": 4
+     },
+     {
+      "_key": "k5z",
+      "_type": "subject",
+      "name": "Major Project Development",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from a recognized board in any stream with minimum 50% aggregate marks."
+ },
+ {
+  "_key": "k67",
+  "_id": "offering-online-bca-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bca-online"
+  },
+  "title": "Online BCA - Manipal University Jaipur (MUJ)",
+  "shortTitle": "Online BCA (MUJ)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bca-manipal-university-jaipur"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 139500,
+   "semester": 23250,
+   "semesters": 6,
+   "emiFrom": 1940
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A++",
+  "rating": 4.8,
+  "reviewsCount": 1100,
+  "students": "10,500+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-e494dadd18ad8bac"
+   },
+   "alt": "Online BCA - Manipal University Jaipur (MUJ)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE",
+   "WES"
+  ],
+  "description": "NAAC A++ accredited BCA offering Coursera certificates, full-stack software coding, and cloud development.",
+  "fullDescription": "MUJ Online BCA provides deep computing fundamentals including algorithms, system design, python scripting, and web technologies.",
+  "highlights": [
+   "Prestigious NAAC A++ grade curriculum",
+   "Free access to Coursera for Campus tech certifications",
+   "Industry live coding assignments and cloud sandbox",
+   "Dedicated technical interview bootcamps"
+  ],
+  "specializations": [
+   "Cloud Computing",
+   "Web & Mobile App Development",
+   "Data Science"
+  ],
+  "careerRoles": [
+   "Software Engineer",
+   "Full Stack Developer",
+   "QA Analyst",
+   "Data Specialist"
+  ],
+  "programStructure": [
+   {
+    "_key": "k66",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k62",
+      "_type": "subject",
+      "name": "Programming Foundations (C, C++, Java)",
+      "credits": 16
+     },
+     {
+      "_key": "k63",
+      "_type": "subject",
+      "name": "Database & Web Development",
+      "credits": 16
+     },
+     {
+      "_key": "k64",
+      "_type": "subject",
+      "name": "Cloud Architecture & Python",
+      "credits": 16
+     },
+     {
+      "_key": "k65",
+      "_type": "subject",
+      "name": "Capstone Major Software Project",
+      "credits": 8
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from a recognized board with minimum 50% marks."
+ },
+ {
+  "_key": "k6d",
+  "_id": "offering-online-bca-uttaranchal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-uttaranchal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bca-online"
+  },
+  "title": "Online BCA - Uttaranchal University",
+  "shortTitle": "Online BCA (Uttaranchal)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bca-uttaranchal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "examPerSemester": 2500,
+   "total": 120000,
+   "semester": 17000,
+   "semesters": 6,
+   "annual": 32000,
+   "oneTime": 96000,
+   "emiFrom": 1420
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "Budget Tech",
+  "rating": 4.7,
+  "reviewsCount": 780,
+  "students": "7,500+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-e494dadd18ad8bac"
+   },
+   "alt": "Online BCA - Uttaranchal University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "AICTE",
+   "NAAC A+"
+  ],
+  "description": "Pocket-friendly 3-year online BCA degree with NAAC A+ accreditation and comprehensive programming modules.",
+  "fullDescription": "Uttaranchal University Online BCA teaches core coding languages, computer networks, relational databases, and software testing at an accessible semester fee of ₹17,000.",
+  "highlights": [
+   "Super pocket-friendly fee of ₹17,000 per semester",
+   "Special one-time full fee discount at ₹96,000",
+   "AICTE approved software curriculum",
+   "Career guidance with resume preparation"
+  ],
+  "specializations": [
+   "Software Engineering",
+   "Web Technologies",
+   "Database Management"
+  ],
+  "careerRoles": [
+   "Programmer",
+   "Web Designer",
+   "IT Support Analyst",
+   "Database Coordinator"
+  ],
+  "programStructure": [
+   {
+    "_key": "k6c",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k68",
+      "_type": "subject",
+      "name": "C & Data Structures",
+      "credits": 8
+     },
+     {
+      "_key": "k69",
+      "_type": "subject",
+      "name": "Java & DBMS",
+      "credits": 8
+     },
+     {
+      "_key": "k6a",
+      "_type": "subject",
+      "name": "Web Technologies & Python",
+      "credits": 8
+     },
+     {
+      "_key": "k6b",
+      "_type": "subject",
+      "name": "Final Capstone Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from a recognized board with minimum 50% marks."
+ },
+ {
+  "_key": "k6n",
+  "_id": "offering-online-mca-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mca-online"
+  },
+  "title": "Master of Computer Applications (MCA) - Amity University",
+  "shortTitle": "Online MCA (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mca-amity-university"
+  },
+  "feeLabel": "Online MCA",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 199000,
+   "oneTime": 183080,
+   "semester": 49800,
+   "semesters": 4,
+   "annual": 94530,
+   "emiFrom": 4150
+  },
+  "variants": [
+   {
+    "_key": "k6e",
+    "_type": "feeRow",
+    "name": "Online MCA (Cyber Security / Software Engg / ML & AI / FinTech / AR-VR)",
+    "total": 275000,
+    "oneTime": 253000,
+    "semester": 68800,
+    "annual": 130630
+   }
+  ],
+  "duration": "2 Years",
+  "mode": "100% Online with Virtual Labs",
+  "tag": "Most Popular MCA",
+  "rating": 4.9,
+  "reviewsCount": 1320,
+  "students": "11,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-6a06e9983743ed40"
+   },
+   "alt": "Master of Computer Applications (MCA) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "AICTE",
+   "NAAC A+",
+   "WES"
+  ],
+  "description": "Advanced computing program covering Cloud Architecture, AI & ML, Full-Stack Software Engineering, and Cyber Security.",
+  "fullDescription": "Amity's Online MCA equips graduates with modern enterprise software development skills. Featuring curriculum curated with industry leaders like TCS iON and HCLTech, students master Cloud Infrastructure, Python, Advanced Data Structures, and Machine Learning.",
+  "highlights": [
+   "Specializations in AI, Machine Learning & Cloud",
+   "Curriculum co-created with TCS iON & HCLTech",
+   "300+ Tech recruitment partners",
+   "AI-proctored online exams"
+  ],
+  "careerRoles": [
+   "Full Stack Developer",
+   "Cloud Architect",
+   "Data Engineer",
+   "Software Engineer",
+   "Systems Architect"
+  ],
+  "programStructure": [
+   {
+    "_key": "k6j",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 & 2",
+    "subjects": [
+     {
+      "_key": "k6f",
+      "_type": "subject",
+      "name": "Advanced Data Structures & Algorithms",
+      "credits": 4
+     },
+     {
+      "_key": "k6g",
+      "_type": "subject",
+      "name": "Cloud Computing & DevOps",
+      "credits": 4
+     },
+     {
+      "_key": "k6h",
+      "_type": "subject",
+      "name": "Full Stack Web Engineering",
+      "credits": 4
+     },
+     {
+      "_key": "k6i",
+      "_type": "subject",
+      "name": "AI & Machine Learning Foundations",
+      "credits": 4
+     }
+    ]
+   },
+   {
+    "_key": "k6m",
+    "_type": "semesterBlock",
+    "semester": "Semester 3 & 4",
+    "subjects": [
+     {
+      "_key": "k6k",
+      "_type": "subject",
+      "name": "Advanced Electives",
+      "credits": 16
+     },
+     {
+      "_key": "k6l",
+      "_type": "subject",
+      "name": "Industry Live Project Dissertation",
+      "credits": 8
+     }
+    ]
+   }
+  ],
+  "eligibility": "Bachelor's Degree in BCA / Computer Science / B.Sc IT or any Bachelor's degree with Mathematics with minimum 50% marks."
+ },
+ {
+  "_key": "k6s",
+  "_id": "offering-online-mca-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mca-online"
+  },
+  "title": "Online MCA - Manipal University Jaipur (MUJ)",
+  "shortTitle": "Online MCA (MUJ)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mca-manipal-university-jaipur"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 158000,
+   "semester": 39500,
+   "semesters": 4,
+   "emiFrom": 3290
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A++",
+  "rating": 4.8,
+  "reviewsCount": 1050,
+  "students": "9,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-6a06e9983743ed40"
+   },
+   "alt": "Online MCA - Manipal University Jaipur (MUJ)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE",
+   "WES"
+  ],
+  "description": "NAAC A++ accredited MCA featuring Coursera certifications, cloud microservices, and AI computing.",
+  "fullDescription": "Manipal Jaipur Online MCA offers master-level software architecture, microservices, and full stack engineering.",
+  "highlights": [
+   "Highest NAAC A++ accreditation rating",
+   "Free Coursera for Campus certification access",
+   "Advanced cloud computing and microservices electives",
+   "Dedicated technical placement bootcamps"
+  ],
+  "careerRoles": [
+   "Senior Developer",
+   "Cloud Engineer",
+   "Solutions Architect",
+   "Data Engineer"
+  ],
+  "programStructure": [
+   {
+    "_key": "k6r",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k6o",
+      "_type": "subject",
+      "name": "Advanced Software Paradigms",
+      "credits": 16
+     },
+     {
+      "_key": "k6p",
+      "_type": "subject",
+      "name": "Cloud & Distributed Computing",
+      "credits": 16
+     },
+     {
+      "_key": "k6q",
+      "_type": "subject",
+      "name": "Capstone Project",
+      "credits": 8
+     }
+    ]
+   }
+  ],
+  "eligibility": "BCA / B.Sc IT / Bachelor's with Math with minimum 50% marks."
+ },
+ {
+  "_key": "k6x",
+  "_id": "offering-online-mca-uttaranchal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-uttaranchal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mca-online"
+  },
+  "title": "Online MCA - Uttaranchal University",
+  "shortTitle": "Online MCA (Uttaranchal)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mca-uttaranchal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "examPerSemester": 2500,
+   "total": 120000,
+   "semester": 24000,
+   "semesters": 4,
+   "annual": 46000,
+   "oneTime": 92000,
+   "emiFrom": 2500
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online",
+  "tag": "Affordable MCA",
+  "rating": 4.7,
+  "reviewsCount": 620,
+  "students": "5,800+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-6a06e9983743ed40"
+   },
+   "alt": "Online MCA - Uttaranchal University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "AICTE",
+   "NAAC A+"
+  ],
+  "description": "AICTE approved 2-year Online MCA with NAAC A+ standards, practical virtual coding sessions, and placement mentoring.",
+  "fullDescription": "Uttaranchal University Online MCA covers enterprise Java, Python, Cloud computing, and Machine learning at an affordable ₹24,000/sem fee.",
+  "highlights": [
+   "AICTE & UGC Recognized program",
+   "Special one-time payment discount at ₹92,000",
+   "High ROI and placement counseling support",
+   "Hands-on coding labs"
+  ],
+  "careerRoles": [
+   "Software Engineer",
+   "Backend Developer",
+   "DevOps Engineer",
+   "Data Specialist"
+  ],
+  "programStructure": [
+   {
+    "_key": "k6w",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k6t",
+      "_type": "subject",
+      "name": "Advanced Algorithms & Java",
+      "credits": 12
+     },
+     {
+      "_key": "k6u",
+      "_type": "subject",
+      "name": "Cloud Infrastructure & Database",
+      "credits": 12
+     },
+     {
+      "_key": "k6v",
+      "_type": "subject",
+      "name": "Major Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Graduation in BCA/B.Sc Computer Science or equivalent with minimum 50% marks."
+ },
+ {
+  "_key": "k72",
+  "_id": "offering-online-mca-sikkim-manipal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-sikkim-manipal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mca-online"
+  },
+  "title": "Online MCA - Sikkim Manipal University (SMU)",
+  "shortTitle": "Online MCA (SMU)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mca-sikkim-manipal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 110000,
+   "semester": 27500,
+   "semesters": 4,
+   "annual": 55000,
+   "emiFrom": 2290
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online",
+  "tag": "Value Pick",
+  "rating": 4.7,
+  "reviewsCount": 810,
+  "students": "8,500+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-6a06e9983743ed40"
+   },
+   "alt": "Online MCA - Sikkim Manipal University (SMU)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "AICTE"
+  ],
+  "description": "UGC-DEB recognized 2-year Online MCA with over 28 years legacy, semester fee of ₹27,500, and proctored exams.",
+  "fullDescription": "SMU Online MCA prepares learners for senior software roles with modular e-learning and dedicated faculty mentoring.",
+  "highlights": [
+   "Total programme fee ₹1,10,000",
+   "28+ Years legacy in distance technical education",
+   "Proctored weekend examinations",
+   "5 Lakh+ alumni network"
+  ],
+  "careerRoles": [
+   "Software Developer",
+   "System Administrator",
+   "Data Analyst",
+   "Database Manager"
+  ],
+  "programStructure": [
+   {
+    "_key": "k71",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k6y",
+      "_type": "subject",
+      "name": "Advanced Computing Systems",
+      "credits": 12
+     },
+     {
+      "_key": "k6z",
+      "_type": "subject",
+      "name": "Enterprise Programming & DB",
+      "credits": 12
+     },
+     {
+      "_key": "k70",
+      "_type": "subject",
+      "name": "Project Dissertation",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Graduation in BCA or with Math at 10+2 level with minimum 50% marks."
+ },
+ {
+  "_key": "k79",
+  "_id": "offering-online-bba-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bba-online"
+  },
+  "title": "Bachelor of Business Administration (BBA) - Amity University",
+  "shortTitle": "Online BBA (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bba-amity-university"
+  },
+  "feeLabel": "BBA (Bachelor of Business Admin)",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 199000,
+   "oneTime": 175120,
+   "semester": 33200,
+   "semesters": 6,
+   "annual": 63020,
+   "emiFrom": 2760
+  },
+  "variants": [
+   {
+    "_key": "k73",
+    "_type": "feeRow",
+    "name": "BBA (HCLTech Data Analytics)",
+    "total": 250000,
+    "oneTime": 220000,
+    "semester": 41700,
+    "annual": 79170
+   },
+   {
+    "_key": "k74",
+    "_type": "feeRow",
+    "name": "BBA (KPMG Business Analytics)",
+    "total": 230000,
+    "oneTime": 202400,
+    "semester": 38400,
+    "annual": 72840
+   }
+  ],
+  "duration": "3 Years",
+  "mode": "100% Online (UGC Approved)",
+  "tag": "Top UG Business",
+  "rating": 4.8,
+  "reviewsCount": 1100,
+  "students": "9,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-332fc9ac02e2e301"
+   },
+   "alt": "Bachelor of Business Administration (BBA) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "WES",
+   "AIU"
+  ],
+  "description": "Foundational 3-year undergraduate degree in modern business administration, finance, marketing, and entrepreneurship.",
+  "fullDescription": "Amity Online BBA builds strong management fundamentals for high school graduates and working professionals. Learn marketing fundamentals, micro & macroeconomics, business law, and data analytics with flexible online modules.",
+  "highlights": [
+   "Industry-oriented curriculum with HCLTech analytics options",
+   "WES Accredited in US and Canada",
+   "Live case studies from Harvard and Stanford cases",
+   "Virtual placement drives with 300+ hiring partners"
+  ],
+  "careerRoles": [
+   "Business Analyst",
+   "Marketing Coordinator",
+   "Operations Associate",
+   "Sales Manager"
+  ],
+  "programStructure": [
+   {
+    "_key": "k78",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k75",
+      "_type": "subject",
+      "name": "Principles of Management",
+      "credits": 12
+     },
+     {
+      "_key": "k76",
+      "_type": "subject",
+      "name": "Marketing & Financial Management",
+      "credits": 16
+     },
+     {
+      "_key": "k77",
+      "_type": "subject",
+      "name": "Strategic Management & Project",
+      "credits": 12
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from a recognized educational board with minimum 50% aggregate marks."
+ },
+ {
+  "_key": "k7e",
+  "_id": "offering-online-bba-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bba-online"
+  },
+  "title": "Online BBA - Manipal University Jaipur (MUJ)",
+  "shortTitle": "Online BBA (MUJ)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bba-manipal-university-jaipur"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 139500,
+   "semester": 23250,
+   "semesters": 6,
+   "emiFrom": 1940
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A++",
+  "rating": 4.8,
+  "reviewsCount": 950,
+  "students": "8,500+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-332fc9ac02e2e301"
+   },
+   "alt": "Online BBA - Manipal University Jaipur (MUJ)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE"
+  ],
+  "description": "NAAC A++ accredited BBA program with Coursera certificates, industry projects, and high placement value.",
+  "fullDescription": "Manipal University Jaipur Online BBA delivers world-class management education with Harvard case studies and Coursera certifications.",
+  "highlights": [
+   "NAAC A++ accredited premier degree",
+   "Coursera for Campus professional certificate bundle",
+   "Alumni network across top multinational firms",
+   "0% Interest EMI available"
+  ],
+  "careerRoles": [
+   "Business Associate",
+   "Marketing Specialist",
+   "Sales Lead",
+   "HR Coordinator"
+  ],
+  "programStructure": [
+   {
+    "_key": "k7d",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k7a",
+      "_type": "subject",
+      "name": "Core Business Principles",
+      "credits": 16
+     },
+     {
+      "_key": "k7b",
+      "_type": "subject",
+      "name": "Marketing & Finance Strategy",
+      "credits": 16
+     },
+     {
+      "_key": "k7c",
+      "_type": "subject",
+      "name": "Capstone Project",
+      "credits": 8
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 in any stream with minimum 50% marks."
+ },
+ {
+  "_key": "k7j",
+  "_id": "offering-online-bba-uttaranchal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-uttaranchal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bba-online"
+  },
+  "title": "Online BBA - Uttaranchal University",
+  "shortTitle": "Online BBA (Uttaranchal)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bba-uttaranchal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "examPerSemester": 2500,
+   "total": 120000,
+   "semester": 17000,
+   "semesters": 6,
+   "annual": 32000,
+   "oneTime": 96000,
+   "emiFrom": 1420
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "Affordable BBA",
+  "rating": 4.7,
+  "reviewsCount": 680,
+  "students": "6,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-332fc9ac02e2e301"
+   },
+   "alt": "Online BBA - Uttaranchal University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "AICTE"
+  ],
+  "description": "Cost effective 3-year Online BBA with NAAC A+ accreditation and complete digital learning.",
+  "fullDescription": "Uttaranchal University Online BBA provides affordable business management training with flexible semester payments of ₹17,000.",
+  "highlights": [
+   "Budget semester fee starting at ₹17,000",
+   "One-time full payment discount at ₹96,000",
+   "High quality LMS and recorded lectures",
+   "Placement assistance cell"
+  ],
+  "careerRoles": [
+   "Business Executive",
+   "Sales Trainee",
+   "Accounts Associate",
+   "HR Trainee"
+  ],
+  "programStructure": [
+   {
+    "_key": "k7i",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k7f",
+      "_type": "subject",
+      "name": "Management Fundamentals",
+      "credits": 12
+     },
+     {
+      "_key": "k7g",
+      "_type": "subject",
+      "name": "Functional Business Areas",
+      "credits": 16
+     },
+     {
+      "_key": "k7h",
+      "_type": "subject",
+      "name": "Final Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from recognized board with minimum 50% marks."
+ },
+ {
+  "_key": "k7r",
+  "_id": "offering-online-bcom-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bcom-online"
+  },
+  "title": "Bachelor of Commerce (B.Com) - Amity University",
+  "shortTitle": "Online B.Com (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bcom-amity-university"
+  },
+  "feeLabel": "B.Com (Bachelor of Commerce)",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 115000,
+   "oneTime": 101200,
+   "semester": 19200,
+   "semesters": 6,
+   "annual": 36420,
+   "emiFrom": 1600
+  },
+  "variants": [
+   {
+    "_key": "k7k",
+    "_type": "feeRow",
+    "name": "B.Com (Honours)",
+    "total": 175000,
+    "oneTime": 154000,
+    "semester": 29200,
+    "annual": 55420
+   },
+   {
+    "_key": "k7l",
+    "_type": "feeRow",
+    "name": "B.Com (ACCA – International Finance & Accounting)",
+    "total": 275000,
+    "oneTime": 242000,
+    "semester": 45900,
+    "annual": 87090
+   }
+  ],
+  "duration": "3 Years",
+  "mode": "100% Online (UGC Approved)",
+  "tag": "ACCA Option",
+  "rating": 4.7,
+  "reviewsCount": 1280,
+  "students": "12,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-8b29f65007b587c0"
+   },
+   "alt": "Bachelor of Commerce (B.Com) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "WES"
+  ],
+  "description": "Rigorous 3-year commerce education covering financial accounting, auditing, corporate governance, and digital commerce.",
+  "fullDescription": "Amity Online B.Com gives students deep foundational knowledge in business arithmetic, commercial law, corporate financial management, and taxation.",
+  "highlights": [
+   "ACCA aligned curriculum options",
+   "One-time payment option at ₹1,01,200",
+   "WES recognized degree",
+   "0% EMI starts at ₹1,600/month"
+  ],
+  "careerRoles": [
+   "Accountant",
+   "Audit Assistant",
+   "Financial Analyst",
+   "Tax Consultant"
+  ],
+  "programStructure": [
+   {
+    "_key": "k7q",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k7m",
+      "_type": "subject",
+      "name": "Financial Accounting & Reporting",
+      "credits": 12
+     },
+     {
+      "_key": "k7n",
+      "_type": "subject",
+      "name": "Business Law & Company Law",
+      "credits": 8
+     },
+     {
+      "_key": "k7o",
+      "_type": "subject",
+      "name": "Income Tax & GST",
+      "credits": 8
+     },
+     {
+      "_key": "k7p",
+      "_type": "subject",
+      "name": "Auditing & Corporate Governance",
+      "credits": 8
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from a recognized board with minimum 50% aggregate marks."
+ },
+ {
+  "_key": "k7w",
+  "_id": "offering-online-bcom-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bcom-online"
+  },
+  "title": "Online B.Com - Manipal University Jaipur (MUJ)",
+  "shortTitle": "Online B.Com (MUJ)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bcom-manipal-university-jaipur"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 99000,
+   "semester": 16500,
+   "semesters": 6,
+   "emiFrom": 1375
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A++",
+  "rating": 4.8,
+  "reviewsCount": 890,
+  "students": "8,200+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-8b29f65007b587c0"
+   },
+   "alt": "Online B.Com - Manipal University Jaipur (MUJ)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE"
+  ],
+  "description": "NAAC A++ accredited B.Com degree with comprehensive accounting, taxation, and corporate governance curriculum.",
+  "fullDescription": "Manipal Jaipur Online B.Com blends academic commerce training with digital Coursera certifications and placement guidance.",
+  "highlights": [
+   "NAAC A++ highest accredited university",
+   "Comprehensive Coursera for Campus access",
+   "Dedicated placement assistance",
+   "Flexible online exam slots"
+  ],
+  "careerRoles": [
+   "Accountant",
+   "Tax Associate",
+   "Banking Officer",
+   "Audit Analyst"
+  ],
+  "programStructure": [
+   {
+    "_key": "k7v",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k7s",
+      "_type": "subject",
+      "name": "Accounting & Commercial Law",
+      "credits": 16
+     },
+     {
+      "_key": "k7t",
+      "_type": "subject",
+      "name": "Taxation & Auditing",
+      "credits": 16
+     },
+     {
+      "_key": "k7u",
+      "_type": "subject",
+      "name": "Corporate Finance Project",
+      "credits": 8
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 in any stream with minimum 50% marks."
+ },
+ {
+  "_key": "k7x",
+  "_id": "image-seed-630f0a89aba02910",
+  "_type": "sanity.imageAsset",
+  "url": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80",
+  "originalPath": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80"
+ },
+ {
+  "_key": "k83",
+  "_id": "offering-online-mcom-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mcom-online"
+  },
+  "title": "Master of Commerce (M.Com) - Amity University",
+  "shortTitle": "Online M.Com (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mcom-amity-university"
+  },
+  "feeLabel": "Online M.Com (Financial Management)",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 150000,
+   "oneTime": 138000,
+   "semester": 37500,
+   "semesters": 4,
+   "annual": 71250,
+   "emiFrom": 3120
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tag": "Finance Special",
+  "rating": 4.6,
+  "reviewsCount": 650,
+  "students": "6,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-630f0a89aba02910"
+   },
+   "alt": "Master of Commerce (M.Com) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "WES"
+  ],
+  "description": "Specialized postgraduate program in Corporate Finance, International Taxation, Financial Reporting, and Banking Operations.",
+  "fullDescription": "Amity Online M.Com provides in-depth mastery over accounting standards (IFRS/Ind AS), financial risk analysis, taxation laws, and investment strategies.",
+  "highlights": [
+   "UGC-DEB approved degree eligible for UGC-NET & Ph.D.",
+   "Advanced IFRS and financial modeling modules",
+   "Flexible online exam scheduling",
+   "Zero percent interest EMI available"
+  ],
+  "careerRoles": [
+   "Senior Financial Analyst",
+   "Tax Consultant",
+   "Accounts Manager",
+   "Auditor"
+  ],
+  "programStructure": [
+   {
+    "_key": "k82",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k7y",
+      "_type": "subject",
+      "name": "Advanced Financial Accounting",
+      "credits": 4
+     },
+     {
+      "_key": "k7z",
+      "_type": "subject",
+      "name": "Direct & Indirect Tax Laws",
+      "credits": 4
+     },
+     {
+      "_key": "k80",
+      "_type": "subject",
+      "name": "Corporate Financial Analysis",
+      "credits": 4
+     },
+     {
+      "_key": "k81",
+      "_type": "subject",
+      "name": "Research Methodology & Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Bachelor's Degree in Commerce (B.Com / BBA / Economics) with minimum 50% aggregate marks."
+ },
+ {
+  "_key": "k88",
+  "_id": "offering-online-mcom-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-mcom-online"
+  },
+  "title": "Online M.Com - Manipal University Jaipur (MUJ)",
+  "shortTitle": "Online M.Com (MUJ)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-mcom-manipal-university-jaipur"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 108000,
+   "semester": 27000,
+   "semesters": 4,
+   "emiFrom": 2250
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online",
+  "tag": "High Value",
+  "rating": 4.8,
+  "reviewsCount": 520,
+  "students": "4,200+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-630f0a89aba02910"
+   },
+   "alt": "Online M.Com - Manipal University Jaipur (MUJ)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE"
+  ],
+  "description": "NAAC A++ accredited M.Com program with financial risk analysis, taxation laws, and Coursera certifications.",
+  "fullDescription": "Manipal Jaipur Online M.Com is structured for commerce graduates aiming for corporate finance leadership or NET lectureship.",
+  "highlights": [
+   "NAAC A++ Grade curriculum with Coursera bundle",
+   "Pocket-friendly semester fee of ₹27,000",
+   "Dedicated career services and placement drives",
+   "AI-proctored online exams"
+  ],
+  "careerRoles": [
+   "Finance Manager",
+   "Corporate Tax Consultant",
+   "Account Lead",
+   "Lecturer"
+  ],
+  "programStructure": [
+   {
+    "_key": "k87",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k84",
+      "_type": "subject",
+      "name": "Advanced Accounting & Tax",
+      "credits": 16
+     },
+     {
+      "_key": "k85",
+      "_type": "subject",
+      "name": "Financial Risk & Strategy",
+      "credits": 16
+     },
+     {
+      "_key": "k86",
+      "_type": "subject",
+      "name": "Dissertation",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "B.Com / BBA / Economics graduation with minimum 50% marks."
+ },
+ {
+  "_key": "k89",
+  "_id": "image-seed-9de8fa1edaa93233",
+  "_type": "sanity.imageAsset",
+  "url": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80",
+  "originalPath": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&q=80"
+ },
+ {
+  "_key": "k8f",
+  "_id": "offering-online-ba-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-ba-online"
+  },
+  "title": "Bachelor of Arts (BA) - Amity University",
+  "shortTitle": "Online BA (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-ba-amity-university"
+  },
+  "feeLabel": "BA (Bachelor of Arts)",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 115000,
+   "oneTime": 101200,
+   "semester": 19200,
+   "semesters": 6,
+   "annual": 36420,
+   "emiFrom": 1600
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online (UGC Entitled)",
+  "tag": "Civil Services",
+  "rating": 4.6,
+  "reviewsCount": 750,
+  "students": "7,000+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-9de8fa1edaa93233"
+   },
+   "alt": "Bachelor of Arts (BA) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "WES"
+  ],
+  "description": "Interdisciplinary bachelor's degree in humanities, political science, sociology, and English literature.",
+  "fullDescription": "The Online BA program offers a flexible foundation in humanities, making it an excellent choice for students preparing for civil services and government competitive exams.",
+  "highlights": [
+   "Ideal for UPSC / Govt exam aspirants",
+   "WES recognized globally",
+   "Self-paced study modules",
+   "0% EMI options"
+  ],
+  "careerRoles": [
+   "Content Writer",
+   "Civil Services Aspirant",
+   "Public Relations Officer",
+   "Social Worker"
+  ],
+  "programStructure": [
+   {
+    "_key": "k8e",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k8a",
+      "_type": "subject",
+      "name": "English Literature & Communication",
+      "credits": 12
+     },
+     {
+      "_key": "k8b",
+      "_type": "subject",
+      "name": "Political Science & Indian Polity",
+      "credits": 12
+     },
+     {
+      "_key": "k8c",
+      "_type": "subject",
+      "name": "Sociology & Social Thought",
+      "credits": 12
+     },
+     {
+      "_key": "k8d",
+      "_type": "subject",
+      "name": "History & Cultural Heritage",
+      "credits": 12
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 in any stream with minimum 50% marks from a recognized board."
+ },
+ {
+  "_key": "k8j",
+  "_id": "offering-online-ba-uttaranchal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-uttaranchal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-ba-online"
+  },
+  "title": "Online BA - Uttaranchal University",
+  "shortTitle": "Online BA (Uttaranchal)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-ba-uttaranchal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "examPerSemester": 2500,
+   "total": 72000,
+   "semester": 10200,
+   "semesters": 6,
+   "annual": 18400,
+   "oneTime": 55200,
+   "emiFrom": 850
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "Lowest Fee",
+  "rating": 4.7,
+  "reviewsCount": 580,
+  "students": "5,200+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-9de8fa1edaa93233"
+   },
+   "alt": "Online BA - Uttaranchal University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+"
+  ],
+  "description": "Most affordable online BA degree starting at ₹10,200/sem, ideal for civil services aspirants.",
+  "fullDescription": "Uttaranchal University Online BA offers UGC recognized quality education in English, Political Science, and Sociology.",
+  "highlights": [
+   "Low semester fee of ₹10,200",
+   "One-time special fee ₹55,200",
+   "NAAC A+ University",
+   "Full digital LMS"
+  ],
+  "careerRoles": [
+   "Government Job Aspirant",
+   "Public Relations",
+   "Content Associate"
+  ],
+  "programStructure": [
+   {
+    "_key": "k8i",
+    "_type": "semesterBlock",
+    "semester": "Year 1 to 3",
+    "subjects": [
+     {
+      "_key": "k8g",
+      "_type": "subject",
+      "name": "English & Political Theory",
+      "credits": 16
+     },
+     {
+      "_key": "k8h",
+      "_type": "subject",
+      "name": "Sociology & History",
+      "credits": 16
+     }
+    ]
+   }
+  ],
+  "eligibility": "10+2 from recognized board."
+ },
+ {
+  "_key": "k8k",
+  "_id": "image-seed-84b64890c5eba332",
+  "_type": "sanity.imageAsset",
+  "url": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
+  "originalPath": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80"
+ },
+ {
+  "_key": "k8r",
+  "_id": "offering-online-ma-amity-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-amity-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-ma-online"
+  },
+  "title": "Master of Arts (MA) - Amity University",
+  "shortTitle": "Online MA (Amity)",
+  "slug": {
+   "_type": "slug",
+   "current": "online-ma-amity-university"
+  },
+  "feeLabel": "Online MA (Public Policy & Governance)",
+  "fees": {
+   "_type": "fees",
+   "registration": 0,
+   "total": 150000,
+   "oneTime": 138000,
+   "semester": 37500,
+   "semesters": 4,
+   "annual": 71250,
+   "emiFrom": 3120
+  },
+  "variants": [
+   {
+    "_key": "k8l",
+    "_type": "feeRow",
+    "name": "Online MA (Journalism & Mass Communication)",
+    "total": 190000,
+    "oneTime": 174800,
+    "semester": 47500,
+    "annual": 90250
+   }
+  ],
+  "duration": "2 Years",
+  "mode": "100% Online (UGC Approved)",
+  "tag": "Higher Studies",
+  "rating": 4.6,
+  "reviewsCount": 680,
+  "students": "5,500+",
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-84b64890c5eba332"
+   },
+   "alt": "Master of Arts (MA) - Amity University"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "WES"
+  ],
+  "description": "Online MA in Public Policy & Governance (₹1,50,000) or Journalism & Mass Communication (₹1,90,000).",
+  "fullDescription": "Amity Online MA is structured for students seeking higher research credentials, academic careers, or specialization in literature, sociology, and governance.",
+  "highlights": [
+   "Public Policy & Governance or Journalism & Mass Communication",
+   "UGC-NET & Ph.D. eligible",
+   "WES accredited",
+   "Digital LMS"
+  ],
+  "careerRoles": [
+   "Lecturer / Academician",
+   "Editorial Lead",
+   "Policy Analyst",
+   "NGO Project Manager"
+  ],
+  "programStructure": [
+   {
+    "_key": "k8q",
+    "_type": "semesterBlock",
+    "semester": "Semester 1 to 4",
+    "subjects": [
+     {
+      "_key": "k8m",
+      "_type": "subject",
+      "name": "Literary Theory & Criticism",
+      "credits": 8
+     },
+     {
+      "_key": "k8n",
+      "_type": "subject",
+      "name": "Sociological Theories & Research",
+      "credits": 8
+     },
+     {
+      "_key": "k8o",
+      "_type": "subject",
+      "name": "Public Policy & Administration",
+      "credits": 8
+     },
+     {
+      "_key": "k8p",
+      "_type": "subject",
+      "name": "Master's Thesis Project",
+      "credits": 6
+     }
+    ]
+   }
+  ],
+  "eligibility": "Bachelor's Degree in any discipline with minimum 50% marks from a recognized university."
+ },
+ {
+  "_key": "k8s",
+  "_id": "offering-online-bcom-sikkim-manipal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-sikkim-manipal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-bcom-online"
+  },
+  "title": "Online B.Com (Sikkim Manipal University)",
+  "shortTitle": "Online B.Com — SMU",
+  "slug": {
+   "_type": "slug",
+   "current": "online-bcom-sikkim-manipal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 75000,
+   "semester": 12500,
+   "semesters": 6,
+   "annual": 25000,
+   "emiFrom": 1050
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A+",
+  "rating": 4.6,
+  "reviewsCount": 750,
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-71cb135b85553981"
+   },
+   "alt": "Online B.Com (Sikkim Manipal University)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "AIU"
+  ],
+  "description": "Online B.Com at Sikkim Manipal University — 3 Years, 100% Online, total fee ₹75,000.",
+  "highlights": [
+   "Most economical semester fee at ₹12,500",
+   "UGC and AIU recognized commerce curriculum",
+   "Flexible AI proctored weekend exams",
+   "28+ Years legacy"
+  ]
+ },
+ {
+  "_key": "k8t",
+  "_id": "offering-online-ba-sikkim-manipal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-sikkim-manipal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-ba-online"
+  },
+  "title": "Online BA (Sikkim Manipal University)",
+  "shortTitle": "Online BA — SMU",
+  "slug": {
+   "_type": "slug",
+   "current": "online-ba-sikkim-manipal-university"
+  },
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 75000,
+   "semester": 12500,
+   "semesters": 6,
+   "annual": 25000,
+   "emiFrom": 1050
+  },
+  "variants": [],
+  "duration": "3 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A+",
+  "rating": 4.6,
+  "reviewsCount": 490,
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-71cb135b85553981"
+   },
+   "alt": "Online BA (Sikkim Manipal University)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "AIU"
+  ],
+  "description": "Online BA at Sikkim Manipal University — 3 Years, 100% Online, total fee ₹75,000.",
+  "highlights": [
+   "Affordable ₹12,500/semester",
+   "Decades of academic heritage",
+   "Online weekend exams",
+   "UGC recognized"
+  ]
+ },
+ {
+  "_key": "k8u",
+  "_id": "offering-online-ma-manipal-university-jaipur",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-manipal-university-jaipur"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-ma-online"
+  },
+  "title": "Online MA in Journalism & Mass Communication (J&MC)",
+  "shortTitle": "Online MA — MUJ Online",
+  "slug": {
+   "_type": "slug",
+   "current": "online-ma-manipal-university-jaipur"
+  },
+  "feeLabel": "MA (J&MC)",
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 140000,
+   "semester": 35000,
+   "semesters": 4,
+   "emiFrom": 2920
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A++",
+  "rating": 4.8,
+  "reviewsCount": 450,
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-65564f2281b97ee1"
+   },
+   "alt": "Online MA in Journalism & Mass Communication (J&MC)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A++",
+   "AICTE"
+  ],
+  "description": "Online MA at Manipal University Jaipur — 2 Years, 100% Online, total fee ₹1,40,000.",
+  "highlights": [
+   "Specialized Journalism & Media track",
+   "NAAC A++ university",
+   "Industry masterclasses",
+   "Placement support"
+  ]
+ },
+ {
+  "_key": "k8v",
+  "_id": "offering-online-ma-sikkim-manipal-university",
+  "_type": "offering",
+  "university": {
+   "_type": "reference",
+   "_ref": "university-sikkim-manipal-university"
+  },
+  "degree": {
+   "_type": "reference",
+   "_ref": "degree-ma-online"
+  },
+  "title": "Online MA (English / Sociology)",
+  "shortTitle": "Online MA — SMU",
+  "slug": {
+   "_type": "slug",
+   "current": "online-ma-sikkim-manipal-university"
+  },
+  "feeLabel": "MA (English / Sociology / Political Science)",
+  "fees": {
+   "_type": "fees",
+   "registration": 500,
+   "total": 75000,
+   "semester": 18750,
+   "semesters": 4,
+   "annual": 37500,
+   "emiFrom": 1560
+  },
+  "variants": [],
+  "duration": "2 Years",
+  "mode": "100% Online",
+  "tag": "NAAC A+",
+  "rating": 4.6,
+  "reviewsCount": 390,
+  "image": {
+   "_type": "image",
+   "asset": {
+    "_type": "reference",
+    "_ref": "image-seed-71cb135b85553981"
+   },
+   "alt": "Online MA (English / Sociology)"
+  },
+  "approvals": [
+   "UGC-DEB",
+   "NAAC A+",
+   "AIU"
+  ],
+  "description": "Online MA at Sikkim Manipal University — 2 Years, 100% Online, total fee ₹75,000.",
+  "highlights": [
+   "Cost effective ₹18,750/semester",
+   "UGC-DEB approved",
+   "Weekend online exams",
+   "28+ Yr legacy"
+  ]
+ },
+ {
+  "_key": "k8w",
+  "_id": "city-delhi",
+  "_type": "city",
+  "name": "Delhi",
+  "slug": {
+   "_type": "slug",
+   "current": "delhi"
+  },
+  "region": "Delhi NCR",
+  "order": 1
+ },
+ {
+  "_key": "k8x",
+  "_id": "city-mumbai",
+  "_type": "city",
+  "name": "Mumbai",
+  "slug": {
+   "_type": "slug",
+   "current": "mumbai"
+  },
+  "region": "Maharashtra",
+  "order": 2
+ },
+ {
+  "_key": "k8y",
+  "_id": "city-bangalore",
+  "_type": "city",
+  "name": "Bangalore",
+  "slug": {
+   "_type": "slug",
+   "current": "bangalore"
+  },
+  "region": "Karnataka",
+  "order": 3
+ },
+ {
+  "_key": "k8z",
+  "_id": "city-hyderabad",
+  "_type": "city",
+  "name": "Hyderabad",
+  "slug": {
+   "_type": "slug",
+   "current": "hyderabad"
+  },
+  "region": "Telangana",
+  "order": 4
+ },
+ {
+  "_key": "k90",
+  "_id": "city-pune",
+  "_type": "city",
+  "name": "Pune",
+  "slug": {
+   "_type": "slug",
+   "current": "pune"
+  },
+  "region": "Maharashtra",
+  "order": 5
+ },
+ {
+  "_key": "k91",
+  "_id": "city-chennai",
+  "_type": "city",
+  "name": "Chennai",
+  "slug": {
+   "_type": "slug",
+   "current": "chennai"
+  },
+  "region": "Tamil Nadu",
+  "order": 6
+ },
+ {
+  "_key": "k92",
+  "_id": "city-kolkata",
+  "_type": "city",
+  "name": "Kolkata",
+  "slug": {
+   "_type": "slug",
+   "current": "kolkata"
+  },
+  "region": "West Bengal",
+  "order": 7
+ },
+ {
+  "_key": "k93",
+  "_id": "city-lucknow",
+  "_type": "city",
+  "name": "Lucknow",
+  "slug": {
+   "_type": "slug",
+   "current": "lucknow"
+  },
+  "region": "Uttar Pradesh",
+  "order": 8
+ },
+ {
+  "_key": "k94",
+  "_id": "city-jaipur",
+  "_type": "city",
+  "name": "Jaipur",
+  "slug": {
+   "_type": "slug",
+   "current": "jaipur"
+  },
+  "region": "Rajasthan",
+  "order": 9
+ },
+ {
+  "_key": "k95",
+  "_id": "city-ahmedabad",
+  "_type": "city",
+  "name": "Ahmedabad",
+  "slug": {
+   "_type": "slug",
+   "current": "ahmedabad"
+  },
+  "region": "Gujarat",
+  "order": 10
+ },
+ {
+  "_key": "k9i",
+  "_id": "homePage",
+  "_type": "homePage",
+  "hero": {
+   "_type": "hero",
+   "badge": "Admissions open for {year}",
+   "heading": "Compare India’s top",
+   "headingHighlight": "UGC-approved online degrees",
+   "intro": "Online MBA, MCA, BBA and more from {universityCount} UGC-DEB entitled universities — with published fees, accreditation and eligibility side by side. Counselling is free: we’re paid by the universities, never by you.",
+   "bullets": [
+    "100% online classes & exams",
+    "0% interest EMI available",
+    "Degrees valid for government jobs"
+   ],
+   "primaryCta": {
+    "_type": "cta",
+    "label": "Compare universities",
+    "href": "/universities"
+   },
+   "secondaryCta": {
+    "_type": "cta",
+    "label": "Browse degrees",
+    "href": "/courses"
+   },
+   "whatsappLabel": "Ask on WhatsApp",
+   "whatsappMessage": "Hi, I'd like help choosing an online degree.",
+   "stats": [
+    {
+     "_key": "k96",
+     "_type": "stat",
+     "value": "{universityCount}",
+     "label": "Universities"
+    },
+    {
+     "_key": "k97",
+     "_type": "stat",
+     "value": "{degreeCount}",
+     "label": "Degree programmes"
+    },
+    {
+     "_key": "k98",
+     "_type": "stat",
+     "value": "{studentsHelped}",
+     "label": "Students advised"
+    },
+    {
+     "_key": "k99",
+     "_type": "stat",
+     "value": "₹0",
+     "label": "Cost to you"
+    }
+   ],
+   "form": {
+    "_type": "formBlock",
+    "heading": "Get a free shortlist",
+    "subheading": "Tell us your goal — we'll send matching programmes and fees on WhatsApp.",
+    "submitLabel": "Get my shortlist"
+   }
+  },
+  "universities": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "eyebrow": "Partner universities",
+    "heading": "Where most students start",
+    "intro": "The universities most of our students choose. All are UGC-DEB entitled."
+   },
+   "linkLabel": "See all {universityCount} universities →",
+   "limit": 3
+  },
+  "degrees": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "eyebrow": "Degrees",
+    "heading": "Popular degree programmes",
+    "intro": "Each page compares every university offering that degree."
+   },
+   "linkLabel": "All {degreeCount} degrees →",
+   "limit": 4
+  },
+  "whyOnline": {
+   "_type": "cardsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "eyebrow": "Why online",
+    "heading": "An online degree is not a lesser degree",
+    "intro": "Provided the university is UGC-DEB entitled, the qualification you earn is the same one awarded on campus — at a fraction of the cost, without leaving your job."
+   },
+   "cards": [
+    {
+     "_key": "k9a",
+     "_type": "iconCard",
+     "icon": "💰",
+     "title": "Lower total cost",
+     "text": "No hostel fees, no relocation, no daily commute — and tuition is typically well below the on-campus equivalent, with EMI available."
+    },
+    {
+     "_key": "k9b",
+     "_type": "iconCard",
+     "icon": "💼",
+     "title": "Keep earning while you study",
+     "text": "Weekend live sessions and recorded lectures are built around a full-time job, so you don't trade income for a qualification."
+    },
+    {
+     "_key": "k9c",
+     "_type": "iconCard",
+     "icon": "🏛️",
+     "title": "The same degree validity",
+     "text": "A UGC-DEB entitled online degree carries identical standing to an on-campus one for employment, government exams and further study."
+    }
+   ]
+  },
+  "budgetCallout": {
+   "enabled": true,
+   "heading": "Working to a budget? Start with {university}",
+   "text": "At {fee} total it has the lowest published Online MBA fee here, and it is {naac} and UGC-DEB entitled — so the degree carries the same standing as far more expensive options.",
+   "buttonLabel": "See {shortName} fees"
+  },
+  "faq": {
+   "_type": "faqSection",
+   "eyebrow": "Answers",
+   "heading": "Frequently asked questions",
+   "faqs": [
+    {
+     "_key": "k9d",
+     "_type": "faq",
+     "question": "Are online degrees from these universities valid for government and MNC jobs?",
+     "answer": "Yes. Under UGC-DEB rules, online degrees from entitled universities hold the same status as regular on-campus degrees for Central and State government exams (UPSC, SSC, banking), higher study, and corporate hiring."
+    },
+    {
+     "_key": "k9e",
+     "_type": "faq",
+     "question": "Does SuccessMentorix charge students for counselling or admission support?",
+     "answer": "No. Counselling, university fee comparison, scholarship assistance and admission processing are free for students. We are authorised admission partners and are paid by the universities on enrolment."
+    },
+    {
+     "_key": "k9f",
+     "_type": "faq",
+     "question": "How do online classes and exams work?",
+     "answer": "Lectures are delivered live, usually at weekends, and recorded to your LMS for self-paced viewing. Semester examinations are conducted online through AI-proctored software, which you can sit from home."
+    },
+    {
+     "_key": "k9g",
+     "_type": "faq",
+     "question": "Can I pay my degree fee in monthly installments?",
+     "answer": "Yes. Every partner university offers semester installment plans, and most offer 0% interest no-cost EMI. Paying the full fee upfront usually attracts a discount."
+    },
+    {
+     "_key": "k9h",
+     "_type": "faq",
+     "question": "How do I know a university is genuinely approved?",
+     "answer": "Check that it is UGC-DEB entitled for online mode specifically — not simply 'UGC recognised' for on-campus programmes. Each university page here lists its accreditations, and you can verify them on the UGC DEB public list."
+    }
+   ]
+  },
+  "autoCheapestMbaFaq": true,
+  "sideCta": {
+   "_type": "ctaSection",
+   "heading": "Still weighing options?",
+   "text": "A counsellor will go through eligibility, fees and timing with you — free, with no obligation to apply.",
+   "button": {
+    "_type": "cta",
+    "label": "Book free counselling",
+    "href": "/career-counselling"
+   }
+  }
+ },
+ {
+  "_key": "k9v",
+  "_id": "aboutPage",
+  "_type": "aboutPage",
+  "hero": {
+   "_type": "hero",
+   "heading": "Bridging ambition and accredited universities",
+   "intro": "{siteName} is an admission discovery service for online and distance higher education. We help students and working professionals compare UGC-DEB entitled degrees across {universityCount} universities and enrol in the one that actually fits — with free counselling throughout.",
+   "primaryCta": {
+    "_type": "cta",
+    "label": "Explore universities",
+    "href": "/universities"
+   },
+   "secondaryCta": {
+    "_type": "cta",
+    "label": "Browse degrees",
+    "href": "/courses"
+   }
+  },
+  "story": {
+   "_type": "textSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "Transforming how Indians choose a degree"
+   },
+   "paragraphs": [
+    "Choosing a degree online is a pivotal decision made badly by most portals. Students face inconsistent fee information, unclear accreditation claims and admission funnels designed to convert rather than advise.",
+    "We simplify that: career profiling, side-by-side fee comparison, 0% EMI options and complete application support for India’s UGC-DEB entitled universities. Every fee on this site is the published figure, and every accreditation badge is one the university actually holds."
+   ],
+   "quote": "Democratising access to prestigious higher education for everyone, everywhere.",
+   "stats": [
+    {
+     "_key": "k9j",
+     "_type": "stat",
+     "value": "{foundingYear}",
+     "label": "Founded"
+    },
+    {
+     "_key": "k9k",
+     "_type": "stat",
+     "value": "{universityCount}",
+     "label": "Universities"
+    },
+    {
+     "_key": "k9l",
+     "_type": "stat",
+     "value": "{studentsHelped}",
+     "label": "Students advised"
+    },
+    {
+     "_key": "k9m",
+     "_type": "stat",
+     "value": "₹0",
+     "label": "Cost to students"
+    }
+   ]
+  },
+  "values": {
+   "_type": "cardsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "How we work"
+   },
+   "cards": [
+    {
+     "_key": "k9n",
+     "_type": "iconCard",
+     "icon": "🎯",
+     "title": "Student-first, and paid accordingly",
+     "text": "We're paid by universities on enrolment, never by students. That's why counselling, fee comparison and application support cost you nothing — and why we'll tell you when a cheaper university is the better fit."
+    },
+    {
+     "_key": "k9o",
+     "_type": "iconCard",
+     "icon": "🏛️",
+     "title": "Accredited institutions only",
+     "text": "We work exclusively with universities that are UGC-DEB entitled for online mode and hold NAAC accreditation. If a degree wouldn't be accepted for a government job or further study, we won't place you in it."
+    },
+    {
+     "_key": "k9p",
+     "_type": "iconCard",
+     "icon": "💳",
+     "title": "Fees shown in full",
+     "text": "Published total fee, semester fee and EMI on every programme page — before you speak to anyone. No hidden processing charges."
+    },
+    {
+     "_key": "k9q",
+     "_type": "iconCard",
+     "icon": "🧭",
+     "title": "Guidance past enrolment",
+     "text": "Document verification, LMS access, exam scheduling and re-registration questions don't stop after admission, so neither do we."
+    }
+   ]
+  },
+  "team": {
+   "_type": "cardsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "Who you’ll deal with",
+    "intro": "The functions that handle your application, from first call to final semester."
+   },
+   "cards": [
+    {
+     "_key": "k9r",
+     "_type": "iconCard",
+     "icon": "🏛️",
+     "title": "Academic advisory",
+     "text": "Curriculum and accreditation specialists who verify that a programme is entitled for the mode it's sold in."
+    },
+    {
+     "_key": "k9s",
+     "_type": "iconCard",
+     "icon": "🎓",
+     "title": "Student counsellors",
+     "text": "Advisors who take you through course fit, eligibility and fee planning one-to-one."
+    },
+    {
+     "_key": "k9t",
+     "_type": "iconCard",
+     "icon": "💼",
+     "title": "Placement liaison",
+     "text": "The team that connects students to university career services and hiring partners."
+    },
+    {
+     "_key": "k9u",
+     "_type": "iconCard",
+     "icon": "💻",
+     "title": "Student support",
+     "text": "Help with document processing, portal verification and online exam access."
+    }
+   ]
+  },
+  "cta": {
+   "_type": "ctaSection",
+   "heading": "Start with a conversation, not a form",
+   "text": "Tell us what you want your degree to do for you. We’ll shortlist the universities that fit — and say so if none of them do.",
+   "form": {
+    "_type": "formBlock",
+    "heading": "Free counselling",
+    "subheading": "No charge, no obligation.",
+    "submitLabel": "Request a callback"
+   }
+  }
+ },
+ {
+  "_key": "ka0",
+  "_id": "contactPage",
+  "_type": "contactPage",
+  "hero": {
+   "_type": "hero",
+   "heading": "Talk to an admission counsellor",
+   "whatsappMessage": "Hi, I'd like admission guidance.",
+   "intro": "Questions about eligibility, accreditation, or semester fee installments? Reach us on any channel below. Counselling is free — we’re paid by the universities, never by students."
+  },
+  "channels": {
+   "callTitle": "Call our advisors",
+   "whatsappTitle": "WhatsApp",
+   "whatsappNote": "Fastest way to get fee sheets",
+   "emailTitle": "Email",
+   "emailNote": "Replies within one working day",
+   "officeTitle": "Office",
+   "hoursNote": "Sunday appointments on request."
+  },
+  "map": {
+   "heading": "Visit our Noida office",
+   "linkLabel": "Open in Google Maps →"
+  },
+  "form": {
+   "_type": "formBlock",
+   "heading": "Send us your question",
+   "subheading": "We'll call you back, usually within 15 minutes during working hours.",
+   "submitLabel": "Request a callback"
+  },
+  "faq": {
+   "_type": "faqSection",
+   "heading": "Admission counselling — frequently asked questions",
+   "faqs": [
+    {
+     "_key": "k9w",
+     "_type": "faq",
+     "question": "How soon will I receive a call from an admission counsellor?",
+     "answer": "Our advisors usually call back within 15 minutes during working hours (10:00 AM to 7:00 PM IST, Monday to Saturday). Enquiries sent outside those hours are answered the next working morning."
+    },
+    {
+     "_key": "k9x",
+     "_type": "faq",
+     "question": "Can I get a detailed brochure with semester-by-semester fees?",
+     "answer": "Yes. Mention your preferred university and degree in the form and we'll send the complete curriculum, semester fee breakdown and EMI options to your WhatsApp."
+    },
+    {
+     "_key": "k9y",
+     "_type": "faq",
+     "question": "Are the consultation and admission services really free?",
+     "answer": "Yes. We are authorised admission partners with the universities and are paid by them. We do not charge students any counselling or processing fee."
+    },
+    {
+     "_key": "k9z",
+     "_type": "faq",
+     "question": "Which universities can you help me apply to?",
+     "answer": "Amity University Online, Manipal University Jaipur, Sikkim Manipal University and Uttaranchal University — all UGC-DEB entitled for online mode."
+    }
+   ]
+  }
+ },
+ {
+  "_key": "kaa",
+  "_id": "careerCounsellingPage",
+  "_type": "careerCounsellingPage",
+  "hero": {
+   "_type": "hero",
+   "badge": "✓ Free for students",
+   "heading": "Free career counselling",
+   "intro": "Talk to a counsellor before you pick a degree. We’ll go through eligibility, accreditation, published fees and how the programme fits around your job — and tell you honestly if none of them suit you.",
+   "primaryCta": {
+    "_type": "cta",
+    "label": "Book a free session",
+    "href": "#book"
+   },
+   "whatsappLabel": "Chat on WhatsApp",
+   "whatsappMessage": "Hi, I'd like a free career counselling session.",
+   "form": {
+    "_type": "formBlock",
+    "heading": "Book your free session",
+    "subheading": "Tell us a little, and a counsellor will call you back.",
+    "submitLabel": "Book free counselling"
+   }
+  },
+  "help": {
+   "_type": "cardsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "What we’ll work through with you"
+   },
+   "cards": [
+    {
+     "_key": "ka1",
+     "_type": "iconCard",
+     "icon": "🎯",
+     "title": "Which degree actually fits",
+     "text": "An MBA is not automatically the answer. We start from the role you want and work backwards to the qualification that gets you there."
+    },
+    {
+     "_key": "ka2",
+     "_type": "iconCard",
+     "icon": "🏛️",
+     "title": "Whether the degree will be accepted",
+     "text": "UGC-DEB entitlement, NAAC grade, AICTE approval and WES recognition each decide something different. We check them against your plans, including government exams and study abroad."
+    },
+    {
+     "_key": "ka3",
+     "_type": "iconCard",
+     "icon": "💳",
+     "title": "What it really costs",
+     "text": "Total fee, semester fee, one-time-payment discounts and EMI, compared across universities before you commit to anything."
+    },
+    {
+     "_key": "ka4",
+     "_type": "iconCard",
+     "icon": "📅",
+     "title": "Whether you can sustain it",
+     "text": "Live class timings, recorded lecture access and online exam scheduling, matched against your working week."
+    }
+   ]
+  },
+  "steps": {
+   "_type": "stepsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "How it works"
+   },
+   "steps": [
+    "Share your background, working hours and what you want the degree to change.",
+    "A counsellor calls you back — usually within 15 minutes during working hours.",
+    "We shortlist programmes that fit your eligibility, budget and schedule.",
+    "You compare published fees and EMI options side by side, with no pressure.",
+    "If you choose to apply, we handle documentation and the university application."
+   ]
+  },
+  "browse": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "Or start browsing yourself",
+    "intro": "Every fee and accreditation on this site is published up front, so you can do your own comparison before you talk to anyone."
+   },
+   "limit": 4
+  },
+  "faq": {
+   "_type": "faqSection",
+   "heading": "Counselling — frequently asked questions",
+   "faqs": [
+    {
+     "_key": "ka5",
+     "_type": "faq",
+     "question": "Is career counselling really free?",
+     "answer": "Yes. We are authorised admission partners and are paid by the universities when a student enrols. Students pay us nothing for counselling, comparison or application support."
+    },
+    {
+     "_key": "ka6",
+     "_type": "faq",
+     "question": "What happens on the counselling call?",
+     "answer": "The counsellor asks about your qualifications, current work, budget and what you want the degree to do for you, then shortlists programmes that match. You get the published fee structure and eligibility criteria for each, in writing on WhatsApp."
+    },
+    {
+     "_key": "ka7",
+     "_type": "faq",
+     "question": "Will you push me toward the most expensive university?",
+     "answer": "No. Several of the most affordable programmes on this site — Sikkim Manipal and Uttaranchal in particular — are the right answer for many students, and we say so. The comparison tables show published fees precisely so you can check our advice."
+    },
+    {
+     "_key": "ka8",
+     "_type": "faq",
+     "question": "I'm working full time. Can I manage an online degree?",
+     "answer": "Most students on these programmes are working professionals. Live sessions are usually at weekends and all lectures are recorded for later viewing; examinations are conducted online with flexible scheduling."
+    },
+    {
+     "_key": "ka9",
+     "_type": "faq",
+     "question": "How quickly can I start?",
+     "answer": "Admissions run in cycles through the year. Once your documents are ready, an application typically takes a few days to process, and LMS access follows fee confirmation. A counsellor can tell you the current intake dates for your chosen university."
+    }
+   ]
+  }
+ },
+ {
+  "_key": "kam",
+  "_id": "collaboratePage",
+  "_type": "collaboratePage",
+  "hero": {
+   "_type": "hero",
+   "badge": "B2B partner programme",
+   "heading": "Partner with us",
+   "intro": "If you already advise students, add a portfolio of UGC-DEB entitled online degrees from {universityCount} universities — with the systems, collateral and support to place them properly. No joining fee.",
+   "primaryCta": {
+    "_type": "cta",
+    "label": "Apply to partner",
+    "href": "#apply"
+   },
+   "whatsappLabel": "Ask on WhatsApp",
+   "whatsappMessage": "Hi, I'd like to know more about the partner programme."
+  },
+  "benefits": {
+   "_type": "cardsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "What partners get"
+   },
+   "cards": [
+    {
+     "_key": "kab",
+     "_type": "iconCard",
+     "icon": "💰",
+     "title": "Transparent commission payouts",
+     "text": "Competitive, on-time payouts for every verified admission, with real-time tracking in the partner portal."
+    },
+    {
+     "_key": "kac",
+     "_type": "iconCard",
+     "icon": "📊",
+     "title": "Partner CRM & lead tracking",
+     "text": "Track lead status, documentation and payouts live, so you always know where each application stands."
+    },
+    {
+     "_key": "kad",
+     "_type": "iconCard",
+     "icon": "🏛️",
+     "title": "{universityCount} UGC-DEB entitled universities",
+     "text": "Offer NAAC A+ and A++ programmes from Amity, Manipal Jaipur, Sikkim Manipal and Uttaranchal."
+    },
+    {
+     "_key": "kae",
+     "_type": "iconCard",
+     "icon": "🚀",
+     "title": "Marketing collateral",
+     "text": "Digital brochures, fee comparison sheets, social media creatives and campaign-ready landing pages."
+    },
+    {
+     "_key": "kaf",
+     "_type": "iconCard",
+     "icon": "🤝",
+     "title": "Dedicated account manager",
+     "text": "Direct access to a senior relationship manager to expedite application processing and counselling."
+    },
+    {
+     "_key": "kag",
+     "_type": "iconCard",
+     "icon": "💳",
+     "title": "Student EMI support",
+     "text": "Close more admissions with 0% interest no-cost EMI options and semester installment plans for students."
+    }
+   ]
+  },
+  "universities": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "The universities you’ll represent",
+    "intro": "Every one is UGC-DEB entitled for online mode."
+   }
+  },
+  "steps": {
+   "_type": "stepsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "How onboarding works"
+   },
+   "steps": [
+    "Submit the partner application form with your business details.",
+    "Our partnership team reviews and calls you, usually within one working day.",
+    "Sign the partner agreement and receive your portal credentials.",
+    "Get onboarded with collateral, fee sheets and your account manager.",
+    "Start submitting student applications and tracking payouts."
+   ]
+  },
+  "faq": {
+   "_type": "faqSection",
+   "heading": "Partner programme FAQs",
+   "faqs": [
+    {
+     "_key": "kah",
+     "_type": "faq",
+     "question": "Who can become an admission partner?",
+     "answer": "Education consultants, coaching institutes, training centres, career counsellors and individual advisors with access to students seeking higher education. You need a legitimate business presence and the ability to counsel students honestly."
+    },
+    {
+     "_key": "kai",
+     "_type": "faq",
+     "question": "Is there a joining fee?",
+     "answer": "No. There is no fee to join the partner programme. You earn on verified admissions."
+    },
+    {
+     "_key": "kaj",
+     "_type": "faq",
+     "question": "Which programmes can I offer?",
+     "answer": "All UGC-DEB entitled online degrees from our {universityCount} partner universities — MBA, MCA, BBA, BCA, B.Com, M.Com, BA and MA, across management, technology, commerce and humanities."
+    },
+    {
+     "_key": "kak",
+     "_type": "faq",
+     "question": "How are payouts calculated and released?",
+     "answer": "Payouts are tied to verified admissions and confirmed fee payment by the student. Rates and the payout cycle are set out in the partner agreement, and every transaction is visible in the partner portal."
+    },
+    {
+     "_key": "kal",
+     "_type": "faq",
+     "question": "Do you provide training and support?",
+     "answer": "Yes. Partners receive onboarding on programme details, fee structures and eligibility, plus continuing support from a dedicated account manager."
+    }
+   ]
+  }
+ },
+ {
+  "_key": "kas",
+  "_id": "coursesPage",
+  "_type": "coursesPage",
+  "hero": {
+   "_type": "hero",
+   "heading": "Online degree courses in India",
+   "intro": "{degreeCount} UGC-DEB entitled degrees, offered across {universityCount} universities. Start with the degree, then compare which university offers it best — on published fee, curriculum and accreditation."
+  },
+  "degrees": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "Choose your online degree",
+    "intro": "Each degree page compares every university offering it, with fees side by side."
+   }
+  },
+  "allProgrammes": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "All {programmeCount} online degree programmes & fees",
+    "intro": "Every degree-and-university combination we handle admissions for."
+   }
+  },
+  "faq": {
+   "_type": "faqSection",
+   "heading": "Online degree courses — frequently asked questions",
+   "faqs": [
+    {
+     "_key": "kan",
+     "_type": "faq",
+     "question": "Which online degree should I choose?",
+     "answer": "Match the degree to the role you want. An MBA suits management and leadership tracks; MCA and BCA suit software, cloud and data roles; B.Com and M.Com suit finance, accounting and audit; BA and MA suit civil services preparation, teaching and communications. Every programme listed here is UGC-DEB entitled, so the difference is subject fit rather than validity."
+    },
+    {
+     "_key": "kao",
+     "_type": "faq",
+     "question": "Is an online degree treated the same as a regular degree?",
+     "answer": "Yes, provided the university is UGC-DEB entitled for online or distance mode. Under UGC rules the degree carries the same status as an on-campus degree for government recruitment, higher study and private employment."
+    },
+    {
+     "_key": "kap",
+     "_type": "faq",
+     "question": "How long do these programmes take?",
+     "answer": "Undergraduate programmes (BBA, BCA, B.Com, BA) run three years across six semesters. Postgraduate programmes (MBA, MCA, M.Com, MA) run two years across four semesters."
+    },
+    {
+     "_key": "kaq",
+     "_type": "faq",
+     "question": "What are the minimum eligibility requirements?",
+     "answer": "Undergraduate programmes require a 10+2 pass from a recognised board. Postgraduate programmes require a bachelor's degree, typically with at least 50% marks (45% for reserved categories). Some technical programmes expect mathematics at 10+2 level."
+    },
+    {
+     "_key": "kar",
+     "_type": "faq",
+     "question": "Can I pay the fee in installments?",
+     "answer": "Yes. Every university here offers semester-wise payment, and most offer 0% interest no-cost EMI. Paying the full fee upfront usually attracts a discount, which is shown on each university page."
+    }
+   ]
+  },
+  "form": {
+   "_type": "formBlock",
+   "heading": "Which degree fits your goal?",
+   "subheading": "Tell us where you want to be in three years. Free, no obligation.",
+   "submitLabel": "Get a recommendation"
+  }
+ },
+ {
+  "_key": "kb4",
+  "_id": "universitiesPage",
+  "_type": "universitiesPage",
+  "hero": {
+   "_type": "hero",
+   "heading": "Top online universities in India",
+   "intro": "{universityCount} UGC-DEB entitled universities, compared on the things that actually decide the outcome: accreditation, published fees, programmes offered and how admission works. {siteName} counselling is free — we are paid by the universities, never by students."
+  },
+  "table": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "Compare at a glance",
+    "intro": "Starting fee is the lowest published semester fee across that university’s programmes."
+   }
+  },
+  "cards": {
+   "_type": "listingSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "Every university in detail"
+   }
+  },
+  "glossary": {
+   "_type": "cardsSection",
+   "header": {
+    "_type": "sectionHeader",
+    "heading": "What the accreditations mean",
+    "intro": "These are the credentials that decide whether your degree is accepted for government jobs, further study, or work abroad. Check them before you check the fee."
+   },
+   "cards": [
+    {
+     "_key": "kat",
+     "_type": "iconCard",
+     "icon": "",
+     "title": "UGC-DEB",
+     "text": "Distance Education Bureau entitlement — required for a valid online degree."
+    },
+    {
+     "_key": "kau",
+     "_type": "iconCard",
+     "icon": "",
+     "title": "NAAC A+ / A++",
+     "text": "National assessment grade reflecting institutional quality."
+    },
+    {
+     "_key": "kav",
+     "_type": "iconCard",
+     "icon": "",
+     "title": "AICTE",
+     "text": "Approval for technical and management programmes."
+    },
+    {
+     "_key": "kaw",
+     "_type": "iconCard",
+     "icon": "",
+     "title": "AIU",
+     "text": "Association of Indian Universities — degree equivalence."
+    },
+    {
+     "_key": "kax",
+     "_type": "iconCard",
+     "icon": "",
+     "title": "WES",
+     "text": "Credential evaluation accepted in the USA and Canada."
+    },
+    {
+     "_key": "kay",
+     "_type": "iconCard",
+     "icon": "",
+     "title": "NIRF",
+     "text": "Government of India national institutional ranking framework."
+    }
+   ]
+  },
+  "faq": {
+   "_type": "faqSection",
+   "heading": "Frequently asked questions",
+   "faqs": [
+    {
+     "_key": "kaz",
+     "_type": "faq",
+     "question": "Are online degrees valid for government and private sector jobs?",
+     "answer": "Yes. As per UGC notification, online degrees awarded by UGC-DEB recognised universities hold equal value and validity to on-campus degrees for Central and State government jobs, higher studies, and corporate hiring."
+    },
+    {
+     "_key": "kb0",
+     "_type": "faq",
+     "question": "How are examinations conducted in online universities?",
+     "answer": "Examinations are conducted online through AI-proctored secure examination portals. You can take exams from home, with flexible scheduling options including weekends."
+    },
+    {
+     "_key": "kb1",
+     "_type": "faq",
+     "question": "Can I pay the fees in monthly installments or via EMI?",
+     "answer": "Yes. All partner universities provide semester payment plans and 0% interest no-cost EMI options through leading banking partners."
+    },
+    {
+     "_key": "kb2",
+     "_type": "faq",
+     "question": "Do online universities provide placement assistance?",
+     "answer": "Yes. Universities such as Amity, Manipal Jaipur and Sikkim Manipal offer career services including resume support, virtual job fairs, mock interviews and access to hiring partners."
+    },
+    {
+     "_key": "kb3",
+     "_type": "faq",
+     "question": "Which accreditation should I check before enrolling?",
+     "answer": "Check that the university is UGC-entitled for online or distance mode (UGC-DEB), and look at its NAAC grade. AICTE approval matters for technical and management programmes, and WES recognition matters if you plan to work or study abroad."
+    }
+   ]
+  },
+  "form": {
+   "_type": "formBlock",
+   "heading": "Not sure which university?",
+   "subheading": "Tell us your goal and budget — we'll shortlist the right fit, free.",
+   "submitLabel": "Get a free shortlist"
+  }
+ },
+ {
+  "_key": "kct",
+  "_id": "legal-privacy",
+  "_type": "legalPage",
+  "title": "Privacy Policy",
+  "lastUpdated": "2026-09-01",
+  "body": [
+   {
+    "_key": "kb6",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kb5",
+      "_type": "span",
+      "text": "1. Information We Collect",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kb8",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kb7",
+      "_type": "span",
+      "text": "We collect information you provide directly to us when you fill out forms on our website, such as:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kba",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kb9",
+      "_type": "span",
+      "text": "Full name and contact details (email address, phone number)",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbc",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbb",
+      "_type": "span",
+      "text": "Academic and professional background",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbe",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbd",
+      "_type": "span",
+      "text": "Course and university preferences",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbg",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbf",
+      "_type": "span",
+      "text": "Any messages or queries you send us",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbi",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbh",
+      "_type": "span",
+      "text": "2. How We Use Your Information",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbk",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbj",
+      "_type": "span",
+      "text": "We use the information we collect to:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbm",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbl",
+      "_type": "span",
+      "text": "Provide personalized education counselling and course recommendations",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbo",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbn",
+      "_type": "span",
+      "text": "Process admission-related enquiries and applications",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbq",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbp",
+      "_type": "span",
+      "text": "Communicate updates about courses, universities, and offers",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbs",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbr",
+      "_type": "span",
+      "text": "Improve our website and services",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbu",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbt",
+      "_type": "span",
+      "text": "Comply with legal obligations",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kbw",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbv",
+      "_type": "span",
+      "text": "3. Information Sharing",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kby",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbx",
+      "_type": "span",
+      "text": "We do not sell, trade, or rent your personal information to third parties. We may share your information with our partner universities solely for facilitating your admission, and only with your consent. We may also disclose information when required by law.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kc0",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kbz",
+      "_type": "span",
+      "text": "4. Data Security",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kc2",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kc1",
+      "_type": "span",
+      "text": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kc4",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kc3",
+      "_type": "span",
+      "text": "5. Cookies",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kc6",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kc5",
+      "_type": "span",
+      "text": "Our website uses cookies to enhance your browsing experience. You can control cookies through your browser settings. Disabling cookies may affect certain features of our website.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kc8",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kc7",
+      "_type": "span",
+      "text": "6. Your Rights",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kca",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kc9",
+      "_type": "span",
+      "text": "Access and review your personal information we hold",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kcc",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcb",
+      "_type": "span",
+      "text": "Request correction of inaccurate data",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kce",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcd",
+      "_type": "span",
+      "text": "Request deletion of your personal data",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kcg",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcf",
+      "_type": "span",
+      "text": "Withdraw consent at any time",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kci",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kch",
+      "_type": "span",
+      "text": "Opt out of marketing communications",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kck",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcj",
+      "_type": "span",
+      "text": "7. Contact Us",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kcs",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [
+     {
+      "_key": "l0",
+      "_type": "link",
+      "href": "mailto:info@successmentorix.com"
+     },
+     {
+      "_key": "l1",
+      "_type": "link",
+      "href": "/contact"
+     }
+    ],
+    "children": [
+     {
+      "_key": "kcn",
+      "_type": "span",
+      "text": "If you have any questions about this Privacy Policy, please contact us at ",
+      "marks": []
+     },
+     {
+      "_key": "kco",
+      "_type": "span",
+      "text": "info@successmentorix.com",
+      "marks": [
+       "l0"
+      ]
+     },
+     {
+      "_key": "kcp",
+      "_type": "span",
+      "text": " or visit our ",
+      "marks": []
+     },
+     {
+      "_key": "kcq",
+      "_type": "span",
+      "text": "Contact page",
+      "marks": [
+       "l1"
+      ]
+     },
+     {
+      "_key": "kcr",
+      "_type": "span",
+      "text": ".",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "_key": "kec",
+  "_id": "legal-terms",
+  "_type": "legalPage",
+  "title": "Terms of Service",
+  "lastUpdated": "2026-09-01",
+  "body": [
+   {
+    "_key": "kcv",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcu",
+      "_type": "span",
+      "text": "1. Acceptance of Terms",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kcx",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcw",
+      "_type": "span",
+      "text": "By accessing and using the SuccessMentorix website and services, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kcz",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kcy",
+      "_type": "span",
+      "text": "2. Services Description",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kd1",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kd0",
+      "_type": "span",
+      "text": "SuccessMentorix provides education counselling, admission assistance, and related services including:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kd3",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kd2",
+      "_type": "span",
+      "text": "University and course recommendations",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kd5",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kd4",
+      "_type": "span",
+      "text": "Admission process guidance",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kd7",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kd6",
+      "_type": "span",
+      "text": "Career counselling services",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kd9",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kd8",
+      "_type": "span",
+      "text": "Documentation and application support",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdb",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kda",
+      "_type": "span",
+      "text": "3. User Responsibilities",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdd",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdc",
+      "_type": "span",
+      "text": "You agree to:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdf",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kde",
+      "_type": "span",
+      "text": "Provide accurate and complete information when using our services",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdh",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdg",
+      "_type": "span",
+      "text": "Use our services only for lawful purposes",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdj",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdi",
+      "_type": "span",
+      "text": "Not misrepresent your identity or qualifications",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdl",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdk",
+      "_type": "span",
+      "text": "Not engage in any activity that disrupts our services",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdn",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdm",
+      "_type": "span",
+      "text": "4. Intellectual Property",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdp",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdo",
+      "_type": "span",
+      "text": "All content on this website, including text, graphics, logos, images, and software, is the property of SuccessMentorix and is protected by applicable intellectual property laws. You may not reproduce or distribute any content without our written permission.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdr",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdq",
+      "_type": "span",
+      "text": "5. Disclaimer of Warranties",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdt",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kds",
+      "_type": "span",
+      "text": "Our services are provided on an \"as is\" basis. SuccessMentorix makes no warranties, express or implied, regarding the accuracy, completeness, or suitability of information provided. Admission outcomes depend on individual eligibility and university criteria.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdv",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdu",
+      "_type": "span",
+      "text": "6. Limitation of Liability",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdx",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdw",
+      "_type": "span",
+      "text": "SuccessMentorix shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of our services. Our liability is limited to the amount you paid for our services.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kdz",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kdy",
+      "_type": "span",
+      "text": "7. Changes to Terms",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "ke1",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "ke0",
+      "_type": "span",
+      "text": "We reserve the right to modify these terms at any time. Changes will be posted on this page with an updated date. Continued use of our services constitutes acceptance of the revised terms.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "ke3",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "ke2",
+      "_type": "span",
+      "text": "8. Contact Us",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "keb",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [
+     {
+      "_key": "l2",
+      "_type": "link",
+      "href": "mailto:info@successmentorix.com"
+     },
+     {
+      "_key": "l3",
+      "_type": "link",
+      "href": "/contact"
+     }
+    ],
+    "children": [
+     {
+      "_key": "ke6",
+      "_type": "span",
+      "text": "For questions about these Terms of Service, contact us at ",
+      "marks": []
+     },
+     {
+      "_key": "ke7",
+      "_type": "span",
+      "text": "info@successmentorix.com",
+      "marks": [
+       "l2"
+      ]
+     },
+     {
+      "_key": "ke8",
+      "_type": "span",
+      "text": " or visit our ",
+      "marks": []
+     },
+     {
+      "_key": "ke9",
+      "_type": "span",
+      "text": "Contact page",
+      "marks": [
+       "l3"
+      ]
+     },
+     {
+      "_key": "kea",
+      "_type": "span",
+      "text": ".",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "_key": "kge",
+  "_id": "legal-refund",
+  "_type": "legalPage",
+  "title": "Refund Policy",
+  "lastUpdated": "2026-09-01",
+  "body": [
+   {
+    "_key": "kee",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "ked",
+      "_type": "span",
+      "text": "1. Overview",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "keg",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kef",
+      "_type": "span",
+      "text": "At SuccessMentorix, we are committed to providing quality education counselling services. This Refund Policy outlines the terms and conditions under which refunds may be granted for our services and partner university fees.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kei",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "keh",
+      "_type": "span",
+      "text": "2. Counselling Service Fees",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kek",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kej",
+      "_type": "span",
+      "text": "Our counselling and consultation service fees are generally non-refundable once the service has been rendered. However, refunds may be considered in the following situations:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kem",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kel",
+      "_type": "span",
+      "text": "Service not delivered due to reasons attributable to SuccessMentorix",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "keo",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "ken",
+      "_type": "span",
+      "text": "Duplicate payment made by the student",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "keq",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kep",
+      "_type": "span",
+      "text": "Cancellation made within 24 hours of booking, before the session begins",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kes",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "ker",
+      "_type": "span",
+      "text": "3. University Admission Fees",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "keu",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "ket",
+      "_type": "span",
+      "text": "Refund eligibility for university admission and course fees is determined by the respective university’s own refund policy. General guidelines:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kex",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kev",
+      "_type": "span",
+      "text": "Before enrollment confirmation:",
+      "marks": [
+       "strong"
+      ]
+     },
+     {
+      "_key": "kew",
+      "_type": "span",
+      "text": " Full refund may be applicable",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kf0",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "key",
+      "_type": "span",
+      "text": "Within 15 days of enrollment:",
+      "marks": [
+       "strong"
+      ]
+     },
+     {
+      "_key": "kez",
+      "_type": "span",
+      "text": " Partial refund (up to 50%) may be applicable",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kf3",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kf1",
+      "_type": "span",
+      "text": "After 15 days of enrollment:",
+      "marks": [
+       "strong"
+      ]
+     },
+     {
+      "_key": "kf2",
+      "_type": "span",
+      "text": " No refund, as per university policy",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kf5",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kf4",
+      "_type": "span",
+      "text": "Registration and processing fees are non-refundable in all cases",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kf7",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kf6",
+      "_type": "span",
+      "text": "4. How to Request a Refund",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kf9",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kf8",
+      "_type": "span",
+      "text": "To initiate a refund request, please follow these steps:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfe",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "number",
+    "level": 1,
+    "markDefs": [
+     {
+      "_key": "l4",
+      "_type": "link",
+      "href": "mailto:info@successmentorix.com"
+     }
+    ],
+    "children": [
+     {
+      "_key": "kfb",
+      "_type": "span",
+      "text": "Contact us at ",
+      "marks": []
+     },
+     {
+      "_key": "kfc",
+      "_type": "span",
+      "text": "info@successmentorix.com",
+      "marks": [
+       "l4"
+      ]
+     },
+     {
+      "_key": "kfd",
+      "_type": "span",
+      "text": " with the subject line \"Refund Request\"",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfg",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "number",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kff",
+      "_type": "span",
+      "text": "Provide your full name, contact number, and enrollment/payment details",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfi",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "number",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfh",
+      "_type": "span",
+      "text": "Clearly state the reason for the refund request",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfk",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "number",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfj",
+      "_type": "span",
+      "text": "Attach relevant supporting documents (payment receipt, enrollment confirmation, etc.)",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfm",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfl",
+      "_type": "span",
+      "text": "5. Refund Processing Time",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfo",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfn",
+      "_type": "span",
+      "text": "Once a refund request is approved, it will be processed within 7–10 business days. The refund will be credited to the original payment method. Processing time may vary depending on your bank or payment provider.",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfq",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfp",
+      "_type": "span",
+      "text": "6. Non-Refundable Items",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfs",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfr",
+      "_type": "span",
+      "text": "The following are strictly non-refundable:",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfu",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kft",
+      "_type": "span",
+      "text": "Registration and application fees",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfw",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfv",
+      "_type": "span",
+      "text": "Documentation and processing charges",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kfy",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfx",
+      "_type": "span",
+      "text": "Fees paid after the refund eligibility window",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kg0",
+    "_type": "block",
+    "style": "normal",
+    "listItem": "bullet",
+    "level": 1,
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kfz",
+      "_type": "span",
+      "text": "Fees for services already fully rendered",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kg2",
+    "_type": "block",
+    "style": "h2",
+    "markDefs": [],
+    "children": [
+     {
+      "_key": "kg1",
+      "_type": "span",
+      "text": "7. Contact Us",
+      "marks": []
+     }
+    ]
+   },
+   {
+    "_key": "kgd",
+    "_type": "block",
+    "style": "normal",
+    "markDefs": [
+     {
+      "_key": "l5",
+      "_type": "link",
+      "href": "mailto:info@successmentorix.com"
+     },
+     {
+      "_key": "l6",
+      "_type": "link",
+      "href": "tel:+918112592546"
+     },
+     {
+      "_key": "l7",
+      "_type": "link",
+      "href": "/contact"
+     }
+    ],
+    "children": [
+     {
+      "_key": "kg6",
+      "_type": "span",
+      "text": "For any questions about our Refund Policy, please contact us at ",
+      "marks": []
+     },
+     {
+      "_key": "kg7",
+      "_type": "span",
+      "text": "info@successmentorix.com",
+      "marks": [
+       "l5"
+      ]
+     },
+     {
+      "_key": "kg8",
+      "_type": "span",
+      "text": " or call us at ",
+      "marks": []
+     },
+     {
+      "_key": "kg9",
+      "_type": "span",
+      "text": "+91 81125 92546",
+      "marks": [
+       "l6"
+      ]
+     },
+     {
+      "_key": "kga",
+      "_type": "span",
+      "text": ". You can also visit our ",
+      "marks": []
+     },
+     {
+      "_key": "kgb",
+      "_type": "span",
+      "text": "Contact page",
+      "marks": [
+       "l7"
+      ]
+     },
+     {
+      "_key": "kgc",
+      "_type": "span",
+      "text": ".",
+      "marks": []
+     }
+    ]
+   }
+  ]
+ }
+]

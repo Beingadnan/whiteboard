@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { SITE_URL } from "../lib/site";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * AI crawlers are explicitly allowed.
@@ -11,14 +11,13 @@ import { SITE_URL } from "../lib/site";
  * cited. /llms.txt gives those crawlers a clean, structured summary.
  */
 export default function robots(): MetadataRoute.Robots {
-  
   const aiCrawlers = [
     "GPTBot",
     "OAI-SearchBot",
     "ChatGPT-User",
     "ClaudeBot",
     "Claude-User",
-    "Claude-SearchBot", 
+    "Claude-SearchBot",
     "anthropic-ai",
     "PerplexityBot",
     "Perplexity-User",
@@ -36,13 +35,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // /api/ holds lead-submission endpoints only — nothing to index.
-        disallow: ["/api/"],
+        // /api/ holds lead-submission endpoints only; /studio is the CMS login.
+        disallow: ["/api/", "/studio"],
       },
       ...aiCrawlers.map((userAgent) => ({
         userAgent,
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/studio"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { SITE_NAME, SITE_TAGLINE } from "../lib/site";
+import { getCatalog } from "@/lib/content";
 
 /**
  * Web app manifest.
@@ -9,10 +9,11 @@ import { SITE_NAME, SITE_TAGLINE } from "../lib/site";
  * `display: "browser"` rather than claiming standalone. The theme colour matches
  * the one already declared in the root layout's viewport export.
  */
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { settings } = await getCatalog();
   return {
-    name: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    short_name: SITE_NAME,
+    name: settings.tagline ? `${settings.siteName} — ${settings.tagline}` : settings.siteName,
+    short_name: settings.siteName,
     description:
       "Compare UGC-DEB entitled online degrees from accredited Indian universities. " +
       "Published fees, accreditation and eligibility side by side, with free admission counselling.",
