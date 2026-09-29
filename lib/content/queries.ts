@@ -9,7 +9,7 @@ const IMAGE = `{
 
 export const CATALOG_QUERY = `{
   "settings": *[_id == "siteSettings"][0]{
-    siteName, tagline, foundingYear, phone, whatsapp, email, address, hours, claims
+    siteName, tagline, foundingYear, phone, whatsapp, email, address, otherOffices, hours, claims
   },
   "universities": *[_type == "university"] | order(order asc, name asc){
     _id, "slug": slug.current, name, shortName, searchName, order, tagline, description,

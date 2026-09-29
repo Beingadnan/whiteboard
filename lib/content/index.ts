@@ -6,7 +6,7 @@ import { getCatalog } from "./catalog";
 import { formatPhone, inr, perSem, perYear } from "./format";
 import { DOC_BY_ID_QUERY } from "./queries";
 import { query } from "./source";
-import type { Catalog, Degree, FeeLevel, FeeRow, Offering, University } from "./types";
+import type { Catalog, Degree, FeeLevel, FeeRow, Office, Offering, University } from "./types";
 
 export { getCatalog } from "./catalog";
 export * from "./format";
@@ -201,11 +201,25 @@ export function whatsappHref(c: Catalog, message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-export function mapLinks(c: Catalog) {
-  const a = c.settings.address;
-  const q = a.mapQuery || [a.street, a.locality, a.region, a.postalCode].filter(Boolean).join(", ");
+/** Head office first, then the others — the order every page lists them in. */
+export function offices(c: Catalog): Office[] {
+  return [c.settings.address, ...c.settings.otherOffices].filter((o) => o.street || o.locality);
+}
+
+/** "A-84, …, Sector 4, Noida, Uttar Pradesh" */
+export function officeLine(o: Office, withRegion = true): string {
+  return [o.street, o.locality, withRegion ? o.region : undefined].filter(Boolean).join(", ");
+}
+
+export function officeMapLinks(o: Office) {
+  const q = o.mapQuery || [o.street, o.locality, o.region, o.postalCode].filter(Boolean).join(", ");
   return {
     embed: `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`,
     link: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`,
   };
+}
+
+/** Map links for the head office. */
+export function mapLinks(c: Catalog) {
+  return officeMapLinks(c.settings.address);
 }

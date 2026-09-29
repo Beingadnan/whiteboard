@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import WhatsAppIcon from "./WhatsAppIcon";
 import FooterWelcomePopup from "./FooterWelcomePopup";
-import { formatPhone, getCatalog, getComparisonPairs, mapLinks, whatsappHref } from "@/lib/content";
+import { formatPhone, getCatalog, getComparisonPairs, officeLine, officeMapLinks, offices, whatsappHref } from "@/lib/content";
 
 /**
  * Site footer — a server component.
@@ -35,7 +35,6 @@ export default async function Footer() {
   const currentYear = new Date().getFullYear();
   const catalog = await getCatalog();
   const { settings } = catalog;
-  const map = mapLinks(catalog);
   const phone = formatPhone(settings.phone);
 
   // The comparison and city routes appear in no navigation menu. Without these
@@ -65,17 +64,20 @@ export default async function Footer() {
             </p>
             <h3 className="footer-edukyu-heading">Contact Us</h3>
             <ul className="footer-edukyu-contact-list">
-              <li className="footer-edukyu-contact-address">
-                <span className="footer-edukyu-contact-icon" aria-hidden>📍</span>
-                <a
-                  href={map.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-edukyu-address-text footer-edukyu-link"
-                >
-                  {settings.address.street}, {settings.address.locality}
-                </a>
-              </li>
+              {offices(catalog).map((o) => (
+                <li key={officeLine(o)} className="footer-edukyu-contact-address">
+                  <span className="footer-edukyu-contact-icon" aria-hidden>📍</span>
+                  <a
+                    href={officeMapLinks(o).link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-edukyu-address-text footer-edukyu-link"
+                  >
+                    {o.label && <strong>{o.label}: </strong>}
+                    {officeLine(o, false)}
+                  </a>
+                </li>
+              ))}
               {[settings.whatsapp].map((number) => (
                 <li key={number}>
                   <a

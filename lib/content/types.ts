@@ -149,6 +149,16 @@ export interface City {
   seo?: Seo;
 }
 
+export interface Office {
+  label?: string;
+  street?: string;
+  locality?: string;
+  region?: string;
+  postalCode?: string;
+  country?: string;
+  mapQuery?: string;
+}
+
 export interface SiteSettings {
   siteName: string;
   tagline?: string;
@@ -156,14 +166,9 @@ export interface SiteSettings {
   phone: string;
   whatsapp: string;
   email: string;
-  address: {
-    street?: string;
-    locality?: string;
-    region?: string;
-    postalCode?: string;
-    country?: string;
-    mapQuery?: string;
-  };
+  /** Head office. */
+  address: Office;
+  otherOffices: Office[];
   hours: { days: string[]; opens: string; closes: string };
   claims: {
     studentsHelped?: string;

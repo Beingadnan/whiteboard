@@ -52,6 +52,18 @@ export function organizationSchema(s: SiteSettings): Json {
       postalCode: s.address.postalCode,
       addressCountry: s.address.country ?? "IN",
     },
+    location: [s.address, ...s.otherOffices].map((o) => ({
+      "@type": "Place",
+      name: o.label ? `${s.siteName} — ${o.label}` : s.siteName,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: o.street,
+        addressLocality: o.locality,
+        addressRegion: o.region,
+        postalCode: o.postalCode,
+        addressCountry: o.country ?? "IN",
+      },
+    })),
     contactPoint: [
       {
         "@type": "ContactPoint",

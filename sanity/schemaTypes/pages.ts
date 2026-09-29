@@ -86,7 +86,11 @@ export const contactPage = page("contactPage", "Contact page", [
     title: "Office map",
     type: "object",
     fields: [
-      defineField({ name: "heading", type: "string" }),
+      defineField({
+        name: "heading",
+        type: "string",
+        description: "One map per office. {office} becomes each office's name, e.g. 'Visit our {office}'.",
+      }),
       defineField({ name: "linkLabel", type: "string" }),
     ],
   }),

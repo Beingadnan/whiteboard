@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { formatPhone, getCatalog, getComparisonPairs, inr, perMonth } from "@/lib/content";
+import { formatPhone, getCatalog, getComparisonPairs, inr, officeLine, offices, perMonth } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -14,7 +14,8 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export async function GET() {
-  const { settings, universities, degrees: degreePrograms, offerings: everyCourse, cities } = await getCatalog();
+  const catalog = await getCatalog();
+  const { settings, universities, degrees: degreePrograms, offerings: everyCourse, cities } = catalog;
   const comparisonPairs = await getComparisonPairs();
   const SITE_NAME = settings.siteName;
   const hours = settings.hours;
@@ -37,9 +38,9 @@ export async function GET() {
   if (settings.foundingYear) L.push(`- Founded: ${settings.foundingYear}`);
   L.push(`- Email: ${settings.email}`);
   L.push(`- Phone: ${formatPhone(settings.phone)}`);
-  L.push(
-    `- Address: ${[settings.address.street, settings.address.locality, settings.address.region].filter(Boolean).join(", ")}, India`
-  );
+  for (const o of offices(catalog)) {
+    L.push(`- ${o.label ?? "Office"}: ${officeLine(o)}, India`);
+  }
   if (hours.days.length) {
     L.push(
       `- Counselling hours: ${hours.days[0]}–${hours.days[hours.days.length - 1]}, ${hours.opens}–${hours.closes} IST`

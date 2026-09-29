@@ -38,6 +38,7 @@ function settingsOf(raw: Partial<SiteSettings> | null): SiteSettings {
     whatsapp: raw?.whatsapp || phone.replace(/^\+/, ""),
     email: raw?.email ?? "",
     address: raw?.address ?? {},
+    otherOffices: arr(raw?.otherOffices),
     hours: {
       days: arr(raw?.hours?.days),
       opens: raw?.hours?.opens ?? "",

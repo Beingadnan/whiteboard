@@ -22,6 +22,16 @@ import { pageSeeds } from "./pages";
 type Doc = Record<string, unknown> & { _id: string; _type: string };
 
 const ROOT = process.cwd();
+
+export const KANPUR_OFFICE = {
+  _type: "office",
+  label: "Kanpur office",
+  street: "Building No. 12/279, Ground Floor, Gandhi Nagar, Shukla Ganj",
+  locality: "Kanpur",
+  region: "Uttar Pradesh",
+  country: "IN",
+  mapQuery: "12/279 Gandhi Nagar, Shuklaganj, Uttar Pradesh",
+};
 const docs: Doc[] = [];
 
 /* ── keys and images ─────────────────────────────────────────────────────── */
@@ -83,10 +93,12 @@ docs.push({
   whatsapp: org.whatsapp[0],
   email: org.email,
   address: {
+    label: "Noida office",
     ...org.address,
     postalCode: "201301",
     mapQuery: "A-84, Sector 4, Noida, Uttar Pradesh 201301",
   },
+  otherOffices: [KANPUR_OFFICE],
   hours: { days: [...businessHours.days], opens: businessHours.opens, closes: businessHours.closes },
   claims: { ...unverifiedMarketingClaims },
 });

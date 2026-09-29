@@ -154,10 +154,10 @@ export const pageSeeds: Record<string, Record<string, unknown>> = {
       whatsappNote: "Fastest way to get fee sheets",
       emailTitle: "Email",
       emailNote: "Replies within one working day",
-      officeTitle: "Office",
+      officeTitle: "Our offices",
       hoursNote: "Sunday appointments on request.",
     },
-    map: { heading: "Visit our Noida office", linkLabel: "Open in Google Maps →" },
+    map: { heading: "Visit our {office}", linkLabel: "Open in Google Maps →" },
     form: form("Send us your question", "We'll call you back, usually within 15 minutes during working hours.", "Request a callback"),
     faq: {
       _type: "faqSection",

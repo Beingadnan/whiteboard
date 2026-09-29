@@ -9,7 +9,9 @@ import {
   formatPhone,
   getCatalog,
   getPage,
-  mapLinks,
+  officeLine,
+  officeMapLinks,
+  offices,
   tokens,
   whatsappHref,
   type ContactPageContent,
@@ -78,7 +80,7 @@ export default async function ContactPage() {
   const settings = catalog.settings;
   const { address, hours } = settings;
   const { hero, channels: ch, map, form, faq } = page;
-  const maps = mapLinks(catalog);
+  const officeList = offices(catalog);
 
   const channels = [
     {
@@ -102,10 +104,8 @@ export default async function ContactPage() {
     {
       icon: "📍",
       title: fill(ch?.officeTitle, vars),
-      lines: [address.street, [address.locality, address.region].filter(Boolean).join(", ")].filter(
-        (l): l is string => !!l
-      ),
-      action: { label: "Get directions", href: maps.link },
+      lines: officeList.map((o) => (o.label ? `${o.label}: ${officeLine(o, false)}` : officeLine(o))),
+      action: { label: "Get directions", href: officeMapLinks(address).link },
     },
   ].filter((c) => c.title);
 
@@ -204,34 +204,45 @@ export default async function ContactPage() {
               </p>
             </div>
 
-            {/* Office map */}
-            <div className="mt-6 overflow-hidden rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] shadow-[var(--shadow-card)]">
-              <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  {map?.heading && <h3 className="text-sm font-bold">{fill(map.heading, vars)}</h3>}
-                  <p className="mt-1 text-sm text-[color:var(--text-secondary)]">
-                    {[address.street, address.locality, address.region].filter(Boolean).join(", ")}
-                  </p>
-                </div>
-                {map?.linkLabel && (
-                  <a
-                    href={maps.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline"
+            {/* Office maps — one per office */}
+            <div className={`mt-6 grid grid-cols-1 gap-6 ${officeList.length > 1 ? "lg:grid-cols-2" : ""}`}>
+              {officeList.map((o) => {
+                const links = officeMapLinks(o);
+                const name = o.label || o.locality || "office";
+                return (
+                  <div
+                    key={officeLine(o)}
+                    className="overflow-hidden rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-raised)] shadow-[var(--shadow-card)]"
                   >
-                    {fill(map.linkLabel, vars)}
-                  </a>
-                )}
-              </div>
-              <iframe
-                title={`Map showing the ${settings.siteName} office in ${address.locality ?? ""}`}
-                src={maps.embed}
-                className="block h-72 w-full border-0 sm:h-96"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+                    <div className="flex flex-col gap-1 p-5 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        {map?.heading && (
+                          <h3 className="text-sm font-bold">{fill(map.heading, { ...vars, office: name })}</h3>
+                        )}
+                        <p className="mt-1 text-sm text-[color:var(--text-secondary)]">{officeLine(o)}</p>
+                      </div>
+                      {map?.linkLabel && (
+                        <a
+                          href={links.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="shrink-0 text-xs font-semibold text-brand-700 hover:text-brand-800 hover:underline"
+                        >
+                          {fill(map.linkLabel, vars)}
+                        </a>
+                      )}
+                    </div>
+                    <iframe
+                      title={`Map showing the ${settings.siteName} ${name}`}
+                      src={links.embed}
+                      className={`block w-full border-0 ${officeList.length > 1 ? "h-72" : "h-72 sm:h-96"}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

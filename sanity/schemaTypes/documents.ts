@@ -27,6 +27,26 @@ const imageField = (name = "image", title = "Image") =>
 
 /* ─────────────────────────────── Site settings ─────────────────────────────── */
 
+const officeFields = [
+  defineField({
+    name: "label",
+    title: "Office name",
+    type: "string",
+    description: "Shown above the address and on the map, e.g. Noida office.",
+  }),
+  defineField({ name: "street", type: "string", description: "e.g. A-84, Office No. S6, 2nd Floor, Sector 4" }),
+  defineField({ name: "locality", title: "City", type: "string" }),
+  defineField({ name: "region", title: "State", type: "string" }),
+  defineField({ name: "postalCode", type: "string" }),
+  defineField({ name: "country", title: "Country code", type: "string", initialValue: "IN" }),
+  defineField({
+    name: "mapQuery",
+    title: "Google Maps search text",
+    type: "string",
+    description: "What the embedded map searches for. Paste a Google Maps place name or address.",
+  }),
+];
+
 export const siteSettings = defineType({
   name: "siteSettings",
   title: "Site settings",
@@ -59,19 +79,24 @@ export const siteSettings = defineType({
     defineField({ name: "email", type: "string", group: "contact", validation: (r) => r.required().email() }),
     defineField({
       name: "address",
+      title: "Head office",
       type: "object",
       group: "contact",
-      fields: [
-        defineField({ name: "street", type: "string", description: "e.g. A-84, Office No. S6, 2nd Floor, Sector 4" }),
-        defineField({ name: "locality", title: "City", type: "string" }),
-        defineField({ name: "region", title: "State", type: "string" }),
-        defineField({ name: "postalCode", type: "string" }),
-        defineField({ name: "country", title: "Country code", type: "string", initialValue: "IN" }),
-        defineField({
-          name: "mapQuery",
-          title: "Google Maps search text",
-          type: "string",
-          description: "What the embedded map searches for. Paste a Google Maps place name or address.",
+      description: "The main address — used for Google business data and listed first everywhere.",
+      fields: officeFields,
+    }),
+    defineField({
+      name: "otherOffices",
+      title: "Other offices",
+      type: "array",
+      group: "contact",
+      description: "Listed after the head office in the footer and on the contact page, each with its own map.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "office",
+          fields: officeFields,
+          preview: { select: { title: "label", subtitle: "street" } },
         }),
       ],
     }),
