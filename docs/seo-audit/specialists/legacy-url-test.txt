@@ -1,0 +1,143 @@
+308 https://www.successmentorix.com/universities/amity-university /amity-univeristy-online
+308 https://www.successmentorix.com/universities/amity-university /amity-university-online
+404  /courses/1
+404  /courses/10
+404  /courses/11
+404  /courses/12
+404  /courses/13
+404  /courses/14
+404  /courses/15
+404  /courses/16
+404  /courses/17
+404  /courses/18
+404  /courses/19
+404  /courses/2
+404  /courses/20
+404  /courses/21
+404  /courses/22
+404  /courses/23
+404  /courses/24
+404  /courses/25
+404  /courses/3
+404  /courses/4
+404  /courses/5
+404  /courses/6
+404  /courses/7
+404  /courses/8
+404  /courses/9
+404  /courses/amity-university
+308 https://www.successmentorix.com/courses/bcom-online /courses/b-com
+308 https://www.successmentorix.com/courses/ba-online /courses/ba
+200  /courses/ba-online
+308 https://www.successmentorix.com/courses/ba-online /courses/bachelor-of-arts
+308 https://www.successmentorix.com/courses/bba-online /courses/bachelor-of-business-administration
+308 https://www.successmentorix.com/courses/bcom-online /courses/bachelor-of-commerce
+308 https://www.successmentorix.com/courses/bca-online /courses/bachelor-of-computer-applications
+308 https://www.successmentorix.com/courses/bba-online /courses/bba
+200  /courses/bba-online
+308 https://www.successmentorix.com/courses/bca-online /courses/bca
+200  /courses/bca-online
+308 https://www.successmentorix.com/courses/bcom-online /courses/bcom
+200  /courses/bcom-online
+308 https://www.successmentorix.com/courses/mcom-online /courses/m-com
+308 https://www.successmentorix.com/courses/ma-online /courses/ma
+200  /courses/ma-online
+404  /courses/mangalayatan-university
+404  /courses/manipal-university-jaipur
+308 https://www.successmentorix.com/courses/ma-online /courses/master-of-arts
+308 https://www.successmentorix.com/courses/mba-online /courses/master-of-business-administration
+308 https://www.successmentorix.com/courses/mcom-online /courses/master-of-commerce
+308 https://www.successmentorix.com/courses/mca-online /courses/master-of-computer-applications
+308 https://www.successmentorix.com/courses/mba-online /courses/mba
+200  /courses/mba-amity-university
+200  /courses/mba-online
+308 https://www.successmentorix.com/courses/mca-online /courses/mca
+200  /courses/mca-online
+308 https://www.successmentorix.com/courses/mcom-online /courses/mcom
+200  /courses/mcom-online
+404  /courses/mit-university
+308 https://www.successmentorix.com/courses/bcom-online /courses/online-b-com
+308 https://www.successmentorix.com/courses/ba-online /courses/online-ba
+200  /courses/online-ba-amity-university
+200  /courses/online-ba-sikkim-manipal-university
+200  /courses/online-ba-uttaranchal-university
+308 https://www.successmentorix.com/courses/bba-online /courses/online-bba
+200  /courses/online-bba-amity-university
+308 https://www.successmentorix.com/courses/bba-online /courses/online-bba-mangalayatan-university
+200  /courses/online-bba-manipal-university-jaipur
+200  /courses/online-bba-uttaranchal-university
+308 https://www.successmentorix.com/courses/bca-online /courses/online-bca
+200  /courses/online-bca-amity-university
+308 https://www.successmentorix.com/courses/bca-online /courses/online-bca-mangalayatan-university
+200  /courses/online-bca-manipal-university-jaipur
+308 https://www.successmentorix.com/courses/bca-online /courses/online-bca-sikkim-manipal-university
+200  /courses/online-bca-uttaranchal-university
+308 https://www.successmentorix.com/courses/bcom-online /courses/online-bcom
+200  /courses/online-bcom-amity-university
+308 https://www.successmentorix.com/courses/bcom-online /courses/online-bcom-mangalayatan-university
+200  /courses/online-bcom-manipal-university-jaipur
+200  /courses/online-bcom-sikkim-manipal-university
+308 https://www.successmentorix.com/courses/mcom-online /courses/online-m-com
+308 https://www.successmentorix.com/courses/ma-online /courses/online-ma
+200  /courses/online-ma-amity-university
+200  /courses/online-ma-manipal-university-jaipur
+200  /courses/online-ma-sikkim-manipal-university
+308 https://www.successmentorix.com/courses/mba-online /courses/online-mba
+308 https://www.successmentorix.com/courses/mba-online /courses/online-mba-mangalayatan-university
+200  /courses/online-mba-manipal-university-jaipur
+308 https://www.successmentorix.com/courses/mba-online /courses/online-mba-mit-university
+200  /courses/online-mba-sikkim-manipal-university
+200  /courses/online-mba-uttaranchal-university
+308 https://www.successmentorix.com/courses/mca-online /courses/online-mca
+200  /courses/online-mca-amity-university
+200  /courses/online-mca-manipal-university-jaipur
+308 https://www.successmentorix.com/courses/mca-online /courses/online-mca-mit-university
+200  /courses/online-mca-sikkim-manipal-university
+200  /courses/online-mca-uttaranchal-university
+308 https://www.successmentorix.com/courses/mcom-online /courses/online-mcom
+200  /courses/online-mcom-amity-university
+308 https://www.successmentorix.com/courses/mcom-online /courses/online-mcom-mangalayatan-university
+200  /courses/online-mcom-manipal-university-jaipur
+404  /courses/sikkim-manipal-university
+404  /courses/uttaranchal-university
+308 https://www.successmentorix.com/universities /mangalayatan-university-online
+308 https://www.successmentorix.com/universities/manipal-university-jaipur /manipal-university-jaipur-online
+308 https://www.successmentorix.com/universities /mit-university-online
+308 https://www.successmentorix.com/universities/sikkim-manipal-university /sikkim-manipal-university-online
+404  /universities/1
+404  /universities/2
+404  /universities/3
+404  /universities/4
+404  /universities/5
+404  /universities/6
+200  /universities/amity-university
+308 https://www.successmentorix.com/universities /universities/mangalayatan-university
+200  /universities/manipal-university-jaipur
+404  /universities/mba-amity-university
+308 https://www.successmentorix.com/universities /universities/mit-university
+404  /universities/online-ba-amity-university
+404  /universities/online-ba-uttaranchal-university
+404  /universities/online-bba-amity-university
+404  /universities/online-bba-manipal-university-jaipur
+404  /universities/online-bba-uttaranchal-university
+404  /universities/online-bca-amity-university
+404  /universities/online-bca-mangalayatan-university
+404  /universities/online-bca-manipal-university-jaipur
+404  /universities/online-bca-sikkim-manipal-university
+404  /universities/online-bca-uttaranchal-university
+404  /universities/online-bcom-amity-university
+404  /universities/online-bcom-manipal-university-jaipur
+404  /universities/online-ma-amity-university
+404  /universities/online-mba-mangalayatan-university
+404  /universities/online-mba-manipal-university-jaipur
+404  /universities/online-mba-mit-university
+404  /universities/online-mba-sikkim-manipal-university
+404  /universities/online-mba-uttaranchal-university
+404  /universities/online-mca-amity-university
+404  /universities/online-mca-manipal-university-jaipur
+404  /universities/online-mca-sikkim-manipal-university
+404  /universities/online-mca-uttaranchal-university
+404  /universities/online-mcom-amity-university
+404  /universities/online-mcom-manipal-university-jaipur
+200  /universities/sikkim-manipal-university
+200  /universities/uttaranchal-university
