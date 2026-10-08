@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from "react";
 import JsonLd from "@/app/components/JsonLd";
 import EnquiryForm from "@/app/components/islands/EnquiryForm";
 import FaqAccordion from "@/app/components/islands/FaqAccordion";
-import InaugurationPopup from "@/app/components/islands/InaugurationPopup";
+// import InaugurationPopup from "@/app/components/islands/InaugurationPopup";
 import {
   cheapestOf,
   fill,
@@ -158,7 +158,9 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* Inauguration invite popup is hidden for now — uncomment to restore.
       <InaugurationPopup />
+      */}
 
       <div className="bg-[color:var(--surface-page)] text-[color:var(--text-primary)]">
         {/* ══ Hero — masked campus photo under a dark brand wash ══ */}
