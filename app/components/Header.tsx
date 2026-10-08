@@ -5,7 +5,9 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 
-export default function Header({ whatsappHref }: { whatsappHref: string }) {
+// Contact buttons are hidden for now — restore the `whatsappHref` prop with the button below.
+// export default function Header({ whatsappHref }: { whatsappHref: string }) {
+export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -91,6 +93,7 @@ export default function Header({ whatsappHref }: { whatsappHref: string }) {
           >
             Free Counselling
           </Link>
+          {/* Contact buttons are hidden for now — uncomment to restore.
           <a
             href={whatsappHref}
             target="_blank"
@@ -101,6 +104,7 @@ export default function Header({ whatsappHref }: { whatsappHref: string }) {
           >
             Enquire Now
           </a>
+          */}
           <button
             className={`mobile-menu-toggle ${isMenuOpen ? "active" : ""}`}
             onClick={toggleMenu}

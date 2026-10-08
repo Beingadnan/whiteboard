@@ -4,7 +4,8 @@ import { ToastContainer } from "react-toastify";
 import Header from "./Header";
 import Footer from "./Footer";
 import ScrollLeadPopup from "./ScrollLeadPopup";
-import { getCatalog, whatsappHref } from "@/lib/content";
+// import { whatsappHref } from "@/lib/content";
+import { getCatalog } from "@/lib/content";
 
 /**
  * Header, footer, lead popup and toasts around every public page.
@@ -16,7 +17,8 @@ export default async function SiteChrome({ children }: { children: React.ReactNo
   const catalog = await getCatalog();
   return (
     <>
-      <Header whatsappHref={whatsappHref(catalog)} />
+      {/* Contact buttons are hidden for now: <Header whatsappHref={whatsappHref(catalog)} /> */}
+      <Header />
       {children}
       <Footer />
       <ScrollLeadPopup

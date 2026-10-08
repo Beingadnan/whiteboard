@@ -11,7 +11,7 @@ import {
   getComparisonPairs,
   inr,
   naacRank,
-  whatsappHref,
+  // whatsappHref,
 } from "@/lib/content";
 import {
   breadcrumbSchema,
@@ -345,6 +345,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
                 submitLabel="Get an honest recommendation"
                 courseOptions={sharedPrograms}
               />
+              {/* Contact buttons are hidden for now — uncomment to restore.
               <a
                 href={whatsappHref(catalog, `Hi, I'm deciding between ${a.name} and ${b.name}.`)}
                 target="_blank" rel="noopener noreferrer"
@@ -352,6 +353,7 @@ export default async function ComparePage({ params }: { params: Promise<Params> 
               >
                 Ask on WhatsApp
               </a>
+              */}
             </div>
           </div>
         </section>

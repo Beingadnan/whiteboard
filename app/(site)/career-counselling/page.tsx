@@ -9,7 +9,7 @@ import {
   getCatalog,
   getPage,
   tokens,
-  whatsappHref,
+  // whatsappHref,
   type CareerCounsellingPageContent,
 } from "@/lib/content";
 import {
@@ -160,6 +160,7 @@ export default async function CareerCounsellingPage() {
                         {fill(hero.primaryCta.label, vars)}
                       </a>
                     )}
+                    {/* Contact buttons are hidden for now — uncomment to restore.
                     {hero?.whatsappLabel && (
                       <a
                         href={whatsappHref(catalog, fill(hero.whatsappMessage, vars))}
@@ -169,6 +170,7 @@ export default async function CareerCounsellingPage() {
                         {fill(hero.whatsappLabel, vars)}
                       </a>
                     )}
+                    */}
                   </div>
                 )}
               </div>

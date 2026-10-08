@@ -13,7 +13,7 @@ import {
   inr,
   planSummary,
   universityFeeTables,
-  whatsappHref,
+  // whatsappHref,
 } from "@/lib/content";
 import {
   breadcrumbSchema,
@@ -229,6 +229,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                   >
                     Get free counselling
                   </a>
+                  {/* Contact buttons are hidden for now — uncomment to restore.
                   <a
                     href={whatsappHref(catalog, `Hi, I'd like fees and admission details for ${u.name}.`)}
                     target="_blank"
@@ -237,6 +238,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                   >
                     Ask on WhatsApp
                   </a>
+                  */}
                 </div>
               </div>
 
@@ -484,6 +486,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                 >
                   Compare all universities
                 </Link>
+                {/* Contact buttons are hidden for now — uncomment to restore.
                 <a
                   href={whatsappHref(catalog)}
                   target="_blank"
@@ -492,6 +495,7 @@ export default async function UniversityPage({ params }: { params: Promise<Param
                 >
                   Talk to a counsellor
                 </a>
+                */}
               </div>
             </div>
           </div>

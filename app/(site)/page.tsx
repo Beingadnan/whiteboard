@@ -15,7 +15,7 @@ import {
   getPage,
   inr,
   tokens,
-  whatsappHref,
+  // whatsappHref,
   type Faq,
   type HomePageContent,
   type Offering,
@@ -238,6 +238,7 @@ export default async function HomePage() {
                       {fill(hero.secondaryCta.label, vars)}
                     </Link>
                   )}
+                  {/* Contact buttons are hidden for now — uncomment to restore.
                   {hero?.whatsappLabel && (
                     <a
                       href={whatsappHref(catalog, fill(hero.whatsappMessage, vars))}
@@ -248,6 +249,7 @@ export default async function HomePage() {
                       {fill(hero.whatsappLabel, vars)}
                     </a>
                   )}
+                  */}
                 </div>
 
                 {heroStats.length > 0 && (

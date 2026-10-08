@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/app/components/JsonLd";
 import EnquiryForm from "@/app/components/islands/EnquiryForm";
 import FaqAccordion from "@/app/components/islands/FaqAccordion";
-import { getCatalog, getCity, whatsappHref, type University } from "@/lib/content";
+// import { whatsappHref } from "@/lib/content";
+import { getCatalog, getCity, type University } from "@/lib/content";
 import {
   breadcrumbSchema,
   faqSchema,
@@ -175,6 +176,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                   <a href="#enquire" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Free counselling
                   </a>
+                  {/* Contact buttons are hidden for now — uncomment to restore.
                   <a
                     href={whatsappHref(catalog, `Hi, I'm in ${c.name} and would like online degree guidance.`)}
                     target="_blank" rel="noopener noreferrer"
@@ -182,6 +184,7 @@ export default async function CityPage({ params }: { params: Promise<Params> }) 
                   >
                     Ask on WhatsApp
                   </a>
+                  */}
                 </div>
               </div>
 

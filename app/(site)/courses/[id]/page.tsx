@@ -16,7 +16,7 @@ import {
   perSem,
   perYear,
   registrationLabel,
-  whatsappHref,
+  // whatsappHref,
   type Catalog,
   type Degree,
   type Offering,
@@ -272,6 +272,7 @@ function DegreeHub({ degree, catalog }: { degree: Degree; catalog: Catalog }) {
                   <a href="#enquire" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Get free counselling
                   </a>
+                  {/* Contact buttons are hidden for now — uncomment to restore.
                   <a
                     href={whatsappHref(catalog, `Hi, I'd like details about the ${degree.shortTitle} programme.`)}
                     target="_blank" rel="noopener noreferrer"
@@ -279,6 +280,7 @@ function DegreeHub({ degree, catalog }: { degree: Degree; catalog: Catalog }) {
                   >
                     Ask on WhatsApp
                   </a>
+                  */}
                 </div>
               </div>
 
@@ -593,6 +595,7 @@ function SingleCourse({ course, catalog }: { course: Offering; catalog: Catalog 
                   <a href="#enquire" className="px-5 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-[var(--shadow-card)] transition">
                     Apply with free guidance
                   </a>
+                  {/* Contact buttons are hidden for now — uncomment to restore.
                   <a
                     href={whatsappHref(catalog, `Hi, I'm interested in ${course.title}.`)}
                     target="_blank" rel="noopener noreferrer"
@@ -600,6 +603,7 @@ function SingleCourse({ course, catalog }: { course: Offering; catalog: Catalog 
                   >
                     Ask on WhatsApp
                   </a>
+                  */}
                 </div>
               </div>
 

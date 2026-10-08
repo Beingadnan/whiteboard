@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-import { formatPhone, getCatalog, getComparisonPairs, inr, officeLine, offices, perMonth } from "@/lib/content";
+// import { formatPhone, officeLine, offices } from "@/lib/content";
+import { getCatalog, getComparisonPairs, inr, perMonth } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -36,11 +37,12 @@ export async function GET() {
   L.push(`- Name: ${SITE_NAME}`);
   L.push(`- Website: ${SITE_URL}`);
   if (settings.foundingYear) L.push(`- Founded: ${settings.foundingYear}`);
-  L.push(`- Email: ${settings.email}`);
-  L.push(`- Phone: ${formatPhone(settings.phone)}`);
-  for (const o of offices(catalog)) {
-    L.push(`- ${o.label ?? "Office"}: ${officeLine(o)}, India`);
-  }
+  // Contact details and addresses are hidden for now — uncomment to restore.
+  // L.push(`- Email: ${settings.email}`);
+  // L.push(`- Phone: ${formatPhone(settings.phone)}`);
+  // for (const o of offices(catalog)) {
+  //   L.push(`- ${o.label ?? "Office"}: ${officeLine(o)}, India`);
+  // }
   if (hours.days.length) {
     L.push(
       `- Counselling hours: ${hours.days[0]}–${hours.days[hours.days.length - 1]}, ${hours.opens}–${hours.closes} IST`

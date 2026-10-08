@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 
-import WhatsAppIcon from "./WhatsAppIcon";
+// import WhatsAppIcon from "./WhatsAppIcon";
 import FooterWelcomePopup from "./FooterWelcomePopup";
-import { formatPhone, getCatalog, getComparisonPairs, officeLine, officeMapLinks, offices, whatsappHref } from "@/lib/content";
+// import { formatPhone, officeLine, officeMapLinks, offices, whatsappHref } from "@/lib/content";
+import { getCatalog, getComparisonPairs } from "@/lib/content";
 
 /**
  * Site footer — a server component.
@@ -35,7 +36,7 @@ export default async function Footer() {
   const currentYear = new Date().getFullYear();
   const catalog = await getCatalog();
   const { settings } = catalog;
-  const phone = formatPhone(settings.phone);
+  // const phone = formatPhone(settings.phone);
 
   // The comparison and city routes appear in no navigation menu. Without these
   // two blocks they are orphans — 25 indexable pages reachable only from the
@@ -62,6 +63,7 @@ export default async function Footer() {
             <p className="footer-edukyu-desc">
               {settings.siteName} – {settings.tagline}
             </p>
+            {/* Contact details and addresses are hidden for now — uncomment to restore.
             <h3 className="footer-edukyu-heading">Contact Us</h3>
             <ul className="footer-edukyu-contact-list">
               {offices(catalog).map((o) => (
@@ -99,6 +101,8 @@ export default async function Footer() {
                 </a>
               </li>
             </ul>
+            */}
+            {/* Contact buttons are hidden for now — uncomment to restore.
             <h3 className="footer-edukyu-heading">Follow us on</h3>
             <div className="footer-edukyu-social">
               {[settings.whatsapp].map((number) => (
@@ -116,6 +120,7 @@ export default async function Footer() {
                 </a>
               ))}
             </div>
+            */}
           </div>
 
           {/* Colleges */}
@@ -199,7 +204,7 @@ export default async function Footer() {
         </div>
       </div>
 
-      {/* Floating action buttons */}
+      {/* Floating action buttons. Contact buttons are hidden for now — uncomment to restore.
       <div className="footer-edukyu-fab-wrap">
         <a
           href={`tel:${settings.phone}`}
@@ -222,6 +227,7 @@ export default async function Footer() {
           </svg>
         </a>
       </div>
+      */}
 
       <FooterWelcomePopup siteName={settings.siteName} tagline={settings.tagline ?? ""} />
     </footer>
