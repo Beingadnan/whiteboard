@@ -3,7 +3,7 @@ import Image from "next/image";
 
 // import WhatsAppIcon from "./WhatsAppIcon";
 import FooterWelcomePopup from "./FooterWelcomePopup";
-// import { formatPhone, officeLine, officeMapLinks, offices, whatsappHref } from "@/lib/content";
+import { officeLine, officeMapLinks, offices } from "@/lib/content";
 import { getCatalog, getComparisonPairs } from "@/lib/content";
 
 /**
@@ -63,7 +63,6 @@ export default async function Footer() {
             <p className="footer-edukyu-desc">
               {settings.siteName} – {settings.tagline}
             </p>
-            {/* Contact details and addresses are hidden for now — uncomment to restore.
             <h3 className="footer-edukyu-heading">Contact Us</h3>
             <ul className="footer-edukyu-contact-list">
               {offices(catalog).map((o) => (
@@ -80,6 +79,7 @@ export default async function Footer() {
                   </a>
                 </li>
               ))}
+              {/* Phone and email contact details remain hidden.
               {[settings.whatsapp].map((number) => (
                 <li key={number}>
                   <a
@@ -100,8 +100,8 @@ export default async function Footer() {
                   {settings.email}
                 </a>
               </li>
+              */}
             </ul>
-            */}
             {/* Contact buttons are hidden for now — uncomment to restore.
             <h3 className="footer-edukyu-heading">Follow us on</h3>
             <div className="footer-edukyu-social">

@@ -39,33 +39,31 @@ export function organizationSchema(s: SiteSettings): Json {
     url: SITE_URL,
     logo: { "@type": "ImageObject", url: logo },
     image: logo,
-    // Contact details and addresses are hidden for now — uncomment to restore.
     // email: s.email,
     // telephone: s.phone,
     foundingDate: s.foundingYear,
     description:
       "Free admission counselling for UGC-DEB entitled online and distance degree programmes from accredited Indian universities.",
-    // Contact details and addresses are hidden for now — uncomment to restore.
-    // address: {
-    //   "@type": "PostalAddress",
-    //   streetAddress: s.address.street,
-    //   addressLocality: s.address.locality,
-    //   addressRegion: s.address.region,
-    //   postalCode: s.address.postalCode,
-    //   addressCountry: s.address.country ?? "IN",
-    // },
-    // location: [s.address, ...s.otherOffices].map((o) => ({
-    //   "@type": "Place",
-    //   name: o.label ? `${s.siteName} — ${o.label}` : s.siteName,
-    //   address: {
-    //     "@type": "PostalAddress",
-    //     streetAddress: o.street,
-    //     addressLocality: o.locality,
-    //     addressRegion: o.region,
-    //     postalCode: o.postalCode,
-    //     addressCountry: o.country ?? "IN",
-    //   },
-    // })),
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: s.address.street,
+      addressLocality: s.address.locality,
+      addressRegion: s.address.region,
+      postalCode: s.address.postalCode,
+      addressCountry: s.address.country ?? "IN",
+    },
+    location: [s.address, ...s.otherOffices].map((o) => ({
+      "@type": "Place",
+      name: o.label ? `${s.siteName} — ${o.label}` : s.siteName,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: o.street,
+        addressLocality: o.locality,
+        addressRegion: o.region,
+        postalCode: o.postalCode,
+        addressCountry: o.country ?? "IN",
+      },
+    })),
     // contactPoint: [
     //   {
     //     "@type": "ContactPoint",

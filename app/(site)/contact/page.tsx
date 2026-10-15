@@ -9,13 +9,13 @@ import {
   // formatPhone,
   getCatalog,
   getPage,
-  // officeLine,
-  // officeMapLinks,
-  // offices,
+  officeLine,
+  officeMapLinks,
+  offices,
   tokens,
   // whatsappHref,
   type ContactPageContent,
-  // type SiteSettings,
+  type SiteSettings,
 } from "@/lib/content";
 import {
   breadcrumbSchema,
@@ -35,18 +35,16 @@ function time12(hhmm: string): string {
   return m === "00" ? `${h12} ${suffix}` : `${h12}:${m} ${suffix}`;
 }
 
-/* Contact details and addresses are hidden for now — uncomment to restore.
 // "A-84, Office No. S6, 2nd Floor, Sector 4" + "Noida" -> "A-84, Sector 4, Noida".
 function shortAddress(a: SiteSettings["address"]): string {
   const parts = (a.street ?? "").split(",").map((p) => p.trim()).filter(Boolean);
   const street = parts.length > 1 ? [parts[0], parts[parts.length - 1]] : parts;
   return [...street, a.locality].filter(Boolean).join(", ");
 }
-*/
 
 export async function generateMetadata(): Promise<Metadata> {
   const [catalog, page] = await Promise.all([getCatalog(), getPage<ContactPageContent>("contactPage")]);
-  const { hours } = catalog.settings;
+  const { hours, address } = catalog.settings;
   const days = hours.days.length
     ? `${hours.days[0].slice(0, 3)}–${hours.days[hours.days.length - 1].slice(0, 3)}, `
     : "";
@@ -57,13 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     : pageTitle("Contact Us: Free Admission Counselling", "Contact Us");
   const description =
     page.seo?.description ||
-    // Contact details and addresses are hidden for now — uncomment to restore.
-    // pageDescription(
-    //   `Call or WhatsApp ${formatPhone(phone)} for free online degree admission counselling. Visit our office at ${shortAddress(address)}. ${when}`,
-    //   `Call or WhatsApp ${formatPhone(phone)} for free online degree admission counselling. Visit our office in ${address.locality ?? ""}. ${when}`,
-    //   `Call or WhatsApp ${formatPhone(phone)} for free online degree admission counselling, or visit our ${address.locality ?? ""} office. ${when}`
-    // );
-    pageDescription(`Get free online degree admission counselling from our advisors. ${when}`);
+    pageDescription(`Get free online degree admission counselling from our advisors. Visit our office at ${shortAddress(address)}. ${when}`);
 
   return {
     title,
@@ -85,12 +77,12 @@ export default async function ContactPage() {
   const { hours } = settings;
   const { hero, channels: ch, form, faq } = page;
 
-  /* Contact details and addresses are hidden for now — uncomment to restore.
   const { address } = settings;
   const { map } = page;
   const officeList = offices(catalog);
 
   const channels = [
+    /* Other contact channels remain hidden.
     {
       icon: "📞",
       title: fill(ch?.callTitle, vars),
@@ -109,6 +101,7 @@ export default async function ContactPage() {
       lines: [settings.email, fill(ch?.emailNote, vars)].filter(Boolean),
       action: { label: "Send email", href: `mailto:${settings.email}` },
     },
+    */
     {
       icon: "📍",
       title: fill(ch?.officeTitle, vars),
@@ -116,7 +109,6 @@ export default async function ContactPage() {
       action: { label: "Get directions", href: officeMapLinks(address).link },
     },
   ].filter((c) => c.title);
-  */
 
   const faqs = (faq?.faqs ?? [])
     .filter((f) => f?.question && f?.answer)
@@ -172,7 +164,6 @@ export default async function ContactPage() {
         <section className="py-12 sm:py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="sr-only">Ways to contact {settings.siteName}</h2>
-            {/* Contact details and addresses are hidden for now — uncomment to restore.
             {channels.length > 0 && (
               <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 list-none p-0 m-0">
                 {channels.map((c) => (
@@ -200,7 +191,6 @@ export default async function ContactPage() {
                 ))}
               </ul>
             )}
-            */}
 
             <div className="mt-6 rounded-2xl border border-[color:var(--border-subtle)] bg-[color:var(--surface-sunken)] p-5">
               <h3 className="text-sm font-bold">Counselling hours</h3>
@@ -215,7 +205,7 @@ export default async function ContactPage() {
               </p>
             </div>
 
-            {/* Office maps — one per office. Contact details and addresses are hidden for now — uncomment to restore.
+            {/* Office maps, one per office. */}
             <div className={`mt-6 grid grid-cols-1 gap-6 ${officeList.length > 1 ? "lg:grid-cols-2" : ""}`}>
               {officeList.map((o) => {
                 const links = officeMapLinks(o);
@@ -255,7 +245,6 @@ export default async function ContactPage() {
                 );
               })}
             </div>
-            */}
           </div>
         </section>
 
